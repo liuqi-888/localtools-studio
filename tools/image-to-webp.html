@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Batch Image to WebP, PNG &amp; JPG Converter (No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Convert and compress PNG, JPG, and WebP images in batches 100% locally in your browser. Zero server uploads, instant ZIP download, completely free and private." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/image-to-webp.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline Batch Image to WebP Converter",
+    "url": "https://localtoolsstudio.xyz/tools/image-to-webp.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="json-csv-to-excel.html">JSON/CSV → Excel</a>
+        <a href="pdf-merge-split.html">PDF Merge/Split</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline Batch Image to WebP / JPG / PNG Converter</h1>
+    <p class="lead">Compress and convert unlimited images right inside your browser. Files never leave your computer — ideal for web developers, Shopify stores, and privacy-conscious teams.</p>
+
+    <div class="tool-box">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Drop images here or click to select files</strong>
+        <span>Supports PNG, JPG, WebP, GIF, BMP · Batch convert multiple images at once</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="fmtSelect">Format:</label>
+          <select id="fmtSelect">
+            <option value="image/webp" selected>WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="qualityRange">Quality: <strong id="qualityVal">82%</strong></label>
+          <input type="range" id="qualityRange" min="10" max="100" value="82" />
+        </div>
+        <div class="ctrl-group">
+          <label for="maxWidthInput">Max width (px, optional):</label>
+          <input type="number" id="maxWidthInput" placeholder="Original" min="64" max="8000" style="width:110px;" />
+        </div>
+        <button id="btnConvert" class="btn" disabled>Convert Images</button>
+        <button id="btnDownloadZip" class="btn dark hidden">Download All (.zip)</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+      <div id="resultList" class="result-list"></div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Need full-page webpage screenshots &amp; offline PDF export?</h3>
+        <p>Install <strong>SnapFull</strong> on Chrome — 100% offline scrolling screenshots, privacy mosaic blur, and multi-page A4 PDF.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn">Install SnapFull Free →</a>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Are my images uploaded to any cloud server?</strong>
+      <p>No. Conversion uses your browser's native HTML5 Canvas API locally in RAM. You can even disconnect your internet after opening this page and it will still work.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Why convert PNG or JPG to WebP?</strong>
+      <p>WebP typically reduces image file sizes by 30%–75% at the same visual quality, improving Google Core Web Vitals and page load speed across Chrome, Safari, Firefox, and Edge.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is there a file count or file size limit?</strong>
+      <p>There are no artificial limits or watermarks. Batch speed depends solely on your computer's memory.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const CRC_T = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Bytes(u8) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createStoreZip(entries) {
+      const enc = new TextEncoder();
+      const locals = [], centrals = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameB = enc.encode(e.name);
+        const dataB = e.bytes;
+        const crc = crc32Bytes(dataB);
+        const sz = dataB.length;
+        const lh = new Uint8Array(30 + nameB.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, sz, true);
+        lv.setUint32(22, sz, true);
+        lv.setUint16(26, nameB.length, true);
+        lh.set(nameB, 30);
+        locals.push(lh, dataB);
+
+        const ch = new Uint8Array(46 + nameB.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, sz, true);
+        cv.setUint32(24, sz, true);
+        cv.setUint16(28, nameB.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameB, 46);
+        centrals.push(ch);
+        offset += lh.length + sz;
+      }
+      const cSize = centrals.reduce((s, b) => s + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
+    }
+
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+      return (b / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    let selectedFiles = [];
+    let convertedOutputs = [];
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fmtSelect = document.getElementById("fmtSelect");
+    const qualityRange = document.getElementById("qualityRange");
+    const qualityVal = document.getElementById("qualityVal");
+    const maxWidthInput = document.getElementById("maxWidthInput");
+    const btnConvert = document.getElementById("btnConvert");
+    const btnDownloadZip = document.getElementById("btnDownloadZip");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultList = document.getElementById("resultList");
+
+    qualityRange.addEventListener("input", () => {
+      qualityVal.textContent = qualityRange.value + "%";
+    });
+
+    function handleFiles(files) {
+      selectedFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+      btnConvert.disabled = selectedFiles.length === 0;
+      btnDownloadZip.classList.add("hidden");
+      resultList.innerHTML = "";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = selectedFiles.length
+        ? `Ready to convert ${selectedFiles.length} image(s) locally.`
+        : "Please select at least one valid image file.";
+    }
+
+    fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    function convertOne(file, mime, quality, maxW) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (maxW && w > maxW) {
+            h = Math.round((maxW / w) * h);
+            w = maxW;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          if (mime === "image/jpeg") {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(async (blob) => {
+            if (!blob) return reject(new Error("Conversion failed"));
+            const ext = mime === "image/webp" ? "webp" : mime === "image/jpeg" ? "jpg" : "png";
+            const base = file.name.replace(/\.[^.]+$/, "");
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            resolve({ name: `${base}.${ext}`, blob, bytes, origSize: file.size, newSize: blob.size, w, h });
+          }, mime, quality);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not decode " + file.name)); };
+        img.src = url;
+      });
+    }
+
+    btnConvert.addEventListener("click", async () => {
+      const mime = fmtSelect.value;
+      const quality = Number(qualityRange.value) / 100;
+      const maxW = parseInt(maxWidthInput.value, 10) || 0;
+      convertedOutputs = [];
+      resultList.innerHTML = "";
+      statusMsg.textContent = "Converting locally...";
+      btnConvert.disabled = true;
+
+      for (const file of selectedFiles) {
+        try {
+          const res = await convertOne(file, mime, quality, maxW);
+          convertedOutputs.push(res);
+          const pct = Math.round((1 - res.newSize / Math.max(1, res.origSize)) * 100);
+          const row = document.createElement("div");
+          row.className = "result-row";
+          const dlUrl = URL.createObjectURL(res.blob);
+          row.innerHTML = `
+            <div><strong></strong> <span style="color:#64748B;">(${res.w}×${res.h} · ${fmtBytes(res.origSize)} → ${fmtBytes(res.newSize)})</span></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="saved-pill">${pct >= 0 ? "-" + pct + "%" : "+" + Math.abs(pct) + "%"}</span>
+              <a class="btn btn-sm" download="">Download</a>
+            </div>
+          `;
+          row.querySelector("strong").textContent = res.name;
+          const a = row.querySelector("a");
+          a.href = dlUrl;
+          a.download = res.name;
+          resultList.appendChild(row);
+        } catch (err) {
+          const row = document.createElement("div");
+          row.className = "result-row";
+          row.textContent = `Error: ${file.name} — ${err.message}`;
+          resultList.appendChild(row);
+        }
+      }
+
+      btnConvert.disabled = false;
+      statusMsg.textContent = `Done! Converted ${convertedOutputs.length} image(s) 100% locally.`;
+      if (convertedOutputs.length > 1) btnDownloadZip.classList.remove("hidden");
+    });
+
+    btnDownloadZip.addEventListener("click", () => {
+      const zipBlob = createStoreZip(convertedOutputs);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = "localtools-converted-images.zip";
+      a.click();
+    });
+  </script>
+</body>
+</html>
