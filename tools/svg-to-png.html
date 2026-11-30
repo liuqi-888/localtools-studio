@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline SVG to High-Res PNG &amp; WebP Converter (No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Convert SVG files or raw SVG code into crisp 1x–4x PNG or WebP images 100% locally in your browser. Transparent or custom background, batch ZIP download, zero uploads." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/svg-to-png.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline SVG to High-Res PNG Converter",
+    "url": "https://localtoolsstudio.xyz/tools/svg-to-png.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="image-to-webp.html">Image → WebP</a>
+        <a href="images-to-pdf.html">Images → PDF</a>
+        <a href="csv-cleaner.html">CSV Cleaner</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline SVG to High-Res PNG &amp; WebP Converter</h1>
+    <p class="lead">Render vector SVG files or pasted SVG markup at crisp 1× to 4× resolution directly in your browser. Ideal for app icons, logos, and social assets with zero server uploads.</p>
+
+    <div class="tool-box">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Drop .svg files here or click to select</strong>
+        <span>Batch convert multiple SVG logos or paste raw &lt;svg&gt; code below</span>
+      </label>
+      <input type="file" id="fileInput" accept=".svg,image/svg+xml" multiple />
+
+      <textarea class="code-input" id="svgCodeInput" placeholder="Or paste raw &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 128 128&quot;&gt;...&lt;/svg&gt; markup here"></textarea>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="fmtSelect">Output:</label>
+          <select id="fmtSelect">
+            <option value="image/png" selected>PNG (Lossless)</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="scaleSelect">Scale:</label>
+          <select id="scaleSelect">
+            <option value="1">1× (Original)</option>
+            <option value="2" selected>2× (Retina)</option>
+            <option value="3">3×</option>
+            <option value="4">4× (Ultra Crisp)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="bgSelect">Background:</label>
+          <select id="bgSelect">
+            <option value="transparent" selected>Transparent</option>
+            <option value="#FFFFFF">White (#FFFFFF)</option>
+            <option value="#0F172A">Dark Slate (#0F172A)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnConvert">Convert SVG</button>
+        <button class="btn dark hidden" id="btnDownloadZip">Download All as ZIP</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="result-list" id="resultList"></div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Want to capture full websites &amp; annotate them offline?</h3>
+        <p>Try <strong>SnapFull</strong> — our offline Chrome &amp; Firefox extension for full-page Retina screenshots, privacy blur, and A4 PDF export.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn">Get SnapFull</a>
+    </div>
+
+    <h2>Why Convert SVG Locally?</h2>
+    <p>Unpublished brand logos, UI icons, and product diagrams are confidential intellectual property. This converter uses your browser's native SVG rasterizer and Canvas API — your vector files never touch an external server.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Does transparent background work for PNG and WebP?</strong>
+      <p>Yes. PNG and WebP preserve full alpha transparency. If you choose JPEG, a solid white background is applied automatically.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What if my SVG only has viewBox and no width/height attributes?</strong>
+      <p>The converter automatically reads the viewBox dimensions (or defaults to 512×512) and multiplies by your chosen 1×–4× scale factor.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const svgCodeInput = document.getElementById("svgCodeInput");
+    const fmtSelect = document.getElementById("fmtSelect");
+    const scaleSelect = document.getElementById("scaleSelect");
+    const bgSelect = document.getElementById("bgSelect");
+    const btnConvert = document.getElementById("btnConvert");
+    const btnDownloadZip = document.getElementById("btnDownloadZip");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultList = document.getElementById("resultList");
+
+    let selectedFiles = [];
+    let convertedOutputs = [];
+
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(2) + " MB";
+    }
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createStoreZip(entries) {
+      const enc = new TextEncoder();
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameB = enc.encode(e.name);
+        const data = e.bytes;
+        const crc = crc32(data);
+        const lh = new Uint8Array(30 + nameB.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameB.length, true);
+        lh.set(nameB, 30);
+        locals.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameB.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameB.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameB, 46);
+        centrals.push(ch);
+
+        offset += lh.length + data.length;
+      }
+      const cdSize = centrals.reduce((s, c) => s + c.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
+    }
+
+    function handleFiles(files) {
+      selectedFiles = Array.from(files).filter((f) => f.name.toLowerCase().endsWith(".svg") || f.type.includes("svg"));
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = selectedFiles.length ? `${selectedFiles.length} SVG file(s) ready.` : "Please select valid .svg files.";
+    }
+
+    fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    function parseSvgDimensions(svgText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgText, "image/svg+xml");
+      const svg = doc.querySelector("svg");
+      if (!svg || doc.querySelector("parsererror")) {
+        throw new Error("Invalid SVG markup.");
+      }
+      if (!svg.getAttribute("xmlns")) {
+        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      }
+      let w = parseFloat(svg.getAttribute("width") || "0");
+      let h = parseFloat(svg.getAttribute("height") || "0");
+      if ((!w || !h) && svg.getAttribute("viewBox")) {
+        const parts = svg.getAttribute("viewBox").trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+          w = w || parts[2];
+          h = h || parts[3];
+        }
+      }
+      w = Math.max(16, Math.round(w || 512));
+      h = Math.max(16, Math.round(h || 512));
+      svg.setAttribute("width", String(w));
+      svg.setAttribute("height", String(h));
+      const serialized = new XMLSerializer().serializeToString(svg);
+      return { serialized, w, h };
+    }
+
+    async function rasterizeSvg(svgText, nameBase, mime, scale, bgColor) {
+      const { serialized, w, h } = parseSvgDimensions(svgText);
+      const outW = Math.round(w * scale);
+      const outH = Math.round(h * scale);
+
+      const svgBlob = new Blob([serialized], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error("Browser could not render SVG."));
+          i.src = svgUrl;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+
+        if (mime === "image/jpeg" || bgColor !== "transparent") {
+          ctx.fillStyle = bgColor === "transparent" ? "#FFFFFF" : bgColor;
+          ctx.fillRect(0, 0, outW, outH);
+        }
+        ctx.drawImage(img, 0, 0, outW, outH);
+
+        const outBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, 0.94));
+        const ext = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
+        const buf = new Uint8Array(await outBlob.arrayBuffer());
+        return { name: `${nameBase}-${outW}x${outH}.${ext}`, blob: outBlob, bytes: buf, w: outW, h: outH };
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    }
+
+    btnConvert.addEventListener("click", async () => {
+      const rawCode = svgCodeInput.value.trim();
+      const tasks = [];
+
+      for (const f of selectedFiles) {
+        tasks.push({ name: f.name.replace(/\.svg$/i, ""), text: await f.text() });
+      }
+      if (rawCode) {
+        tasks.push({ name: "pasted-svg", text: rawCode });
+      }
+      if (!tasks.length) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Please drop an .svg file or paste SVG markup first.";
+        return;
+      }
+
+      btnConvert.disabled = true;
+      btnDownloadZip.classList.add("hidden");
+      resultList.replaceChildren();
+      convertedOutputs = [];
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = "Rendering locally...";
+
+      const mime = fmtSelect.value;
+      const scale = Number(scaleSelect.value) || 2;
+      const bg = bgSelect.value;
+
+      for (const task of tasks) {
+        try {
+          const res = await rasterizeSvg(task.text, task.name, mime, scale, bg);
+          convertedOutputs.push(res);
+          const dlUrl = URL.createObjectURL(res.blob);
+
+          const row = document.createElement("div");
+          row.className = "result-row";
+
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = res.name;
+          const meta = document.createElement("span");
+          meta.style.color = "#64748B";
+          meta.style.marginLeft = "8px";
+          meta.textContent = `(${res.w}×${res.h} · ${fmtBytes(res.blob.size)})`;
+          left.append(strong, meta);
+
+          const right = document.createElement("div");
+          const a = document.createElement("a");
+          a.className = "btn btn-sm";
+          a.href = dlUrl;
+          a.download = res.name;
+          a.textContent = "Download";
+          right.appendChild(a);
+
+          row.append(left, right);
+          resultList.appendChild(row);
+        } catch (err) {
+          const row = document.createElement("div");
+          row.className = "result-row";
+          row.textContent = `Error (${task.name}): ${err.message}`;
+          resultList.appendChild(row);
+        }
+      }
+
+      btnConvert.disabled = false;
+      statusMsg.textContent = `Done! Rendered ${convertedOutputs.length} image(s) 100% locally.`;
+      if (convertedOutputs.length > 1) btnDownloadZip.classList.remove("hidden");
+    });
+
+    btnDownloadZip.addEventListener("click", () => {
+      const zipBlob = createStoreZip(convertedOutputs);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = "localtools-svg-exports.zip";
+      a.click();
+    });
+  </script>
+</body>
+</html>

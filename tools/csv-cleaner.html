@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline CSV Cleaner, Deduplicator &amp; Excel Exporter (No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Clean messy CSV files 100% locally in your browser: remove duplicate rows, trim whitespace, normalize currency, prevent Excel ### date errors, and export CSV or .xlsx." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/csv-cleaner.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline CSV Cleaner & Deduplicator",
+    "url": "https://localtoolsstudio.xyz/tools/csv-cleaner.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="json-csv-to-excel.html">JSON/CSV → Excel</a>
+        <a href="images-to-pdf.html">Images → PDF</a>
+        <a href="svg-to-png.html">SVG → PNG</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline CSV Cleaner, Deduplicator &amp; Excel Exporter</h1>
+    <p class="lead">Remove duplicate rows, strip extra whitespace, normalize currency strings, and export clean UTF-8 CSV or native Excel (.xlsx) files strictly inside your browser.</p>
+
+    <div class="tool-box">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Drop a .csv / .tsv file here or click to load</strong>
+        <span>Or paste raw CSV / TSV data below — nothing leaves your device</span>
+      </label>
+      <input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv" />
+
+      <textarea class="code-input" id="rawInput" placeholder="Name,Email,Amount,Date&#10;Alice, alice@example.com ,&quot;$1,250.50&quot;,2026-11-29&#10;Alice, alice@example.com ,&quot;$1,250.50&quot;,2026-11-29"></textarea>
+
+      <div class="controls">
+        <label class="ctrl-group"><input type="checkbox" id="chkDedup" checked /> Remove duplicate rows</label>
+        <label class="ctrl-group"><input type="checkbox" id="chkTrim" checked /> Trim whitespace &amp; blank lines</label>
+        <label class="ctrl-group"><input type="checkbox" id="chkCurrency" checked /> Normalize currency ($1,250.50 → 1250.50)</label>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnClean">Clean &amp; Preview</button>
+        <button class="btn dark hidden" id="btnCsv">Download Clean CSV (UTF-8 BOM)</button>
+        <button class="btn hidden" id="btnXlsx">Download Excel (.xlsx)</button>
+        <button class="btn ghost hidden" id="btnMd">Copy Markdown</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="preview-wrap hidden" id="previewWrap"></div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Want 1-click HTML table extraction directly from any webpage?</h3>
+        <p>Try <strong>TableSnap</strong> — our offline Chrome &amp; Firefox extension that turns web tables into styled .xlsx workbooks with one click.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/apemhiljibgfmbhcdapepfpjflfklclo" target="_blank" rel="noopener noreferrer" class="btn dark">Get TableSnap</a>
+    </div>
+
+    <h2>Why Clean CSVs Locally in Your Browser?</h2>
+    <p>Customer lists, invoices, bank exports, and CRM dumps contain sensitive records that should never be pasted into cloud converters. All deduplication, normalization, and Excel workbook generation run strictly inside local browser memory.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Will my decimals like 1250.50 get turned into text or dates?</strong>
+      <p>No. Standard decimal amounts remain pure numbers in both CSV and .xlsx exports, while date strings (e.g. 2026-11-29 or 2026.11.29) and 12+ digit IDs are protected against Excel auto-mangling.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does the exported CSV open cleanly with CJK or accented characters in Excel?</strong>
+      <p>Yes. Every CSV export includes a UTF-8 BOM (\uFEFF) header so Excel displays Chinese, Japanese, German, and French characters without mojibake.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="xlsx-export.js"></script>
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const rawInput = document.getElementById("rawInput");
+    const chkDedup = document.getElementById("chkDedup");
+    const chkTrim = document.getElementById("chkTrim");
+    const chkCurrency = document.getElementById("chkCurrency");
+    const btnClean = document.getElementById("btnClean");
+    const btnCsv = document.getElementById("btnCsv");
+    const btnXlsx = document.getElementById("btnXlsx");
+    const btnMd = document.getElementById("btnMd");
+    const statusMsg = document.getElementById("statusMsg");
+    const previewWrap = document.getElementById("previewWrap");
+
+    let cleanedRows = [];
+
+    function parseDelimited(text) {
+      const firstLine = text.split(/\r?\n/)[0] || "";
+      const delim = (firstLine.split("\t").length > firstLine.split(",").length) ? "\t" : ",";
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === delim) { row.push(cell); cell = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    function cleanData(rows, opts) {
+      let out = rows.map((r) => r.map((c) => {
+        let s = String(c ?? "");
+        if (opts.trim) s = s.replace(/\s+/g, " ").trim();
+        if (opts.currency) {
+          const t = s.trim();
+          if (/^[$€£¥]?\s*-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) || /^[$€£¥]\s*-?\d+(\.\d+)?$/.test(t)) {
+            s = t.replace(/[$€£¥,\s]/g, "");
+          }
+        }
+        return s;
+      }));
+
+      let blankRemoved = 0;
+      if (opts.trim) {
+        const before = out.length;
+        out = out.filter((r) => r.some((c) => c !== ""));
+        blankRemoved = before - out.length;
+      }
+
+      let dupRemoved = 0;
+      if (opts.dedup && out.length > 1) {
+        const seen = new Set();
+        const deduped = [out[0]];
+        for (let i = 1; i < out.length; i++) {
+          const sig = JSON.stringify(out[i]);
+          if (seen.has(sig)) {
+            dupRemoved++;
+          } else {
+            seen.add(sig);
+            deduped.push(out[i]);
+          }
+        }
+        out = deduped;
+      }
+
+      return { rows: out, blankRemoved, dupRemoved };
+    }
+
+    function needsExcelTextGuard(str) {
+      const s = String(str ?? "").trim();
+      if (!s) return false;
+      if (/^\d{4}\s*[年/\-]\s*\d{1,2}(\s*[月/\-]\s*\d{1,2}\s*日?)?$/.test(s)) return true;
+      if (/^\d{4}\.(0?[1-9]|1[0-2])\.\d{1,2}$/.test(s)) return true;
+      if (/^\d{12,}$/.test(s) || /^0\d{2,}$/.test(s)) return true;
+      return false;
+    }
+
+    function renderPreview(rows) {
+      previewWrap.replaceChildren();
+      const tbl = document.createElement("table");
+      tbl.className = "preview-tbl";
+      rows.slice(0, 100).forEach((r, rIdx) => {
+        const tr = document.createElement("tr");
+        r.forEach((cell) => {
+          const el = document.createElement(rIdx === 0 ? "th" : "td");
+          el.textContent = cell;
+          tr.appendChild(el);
+        });
+        tbl.appendChild(tr);
+      });
+      previewWrap.appendChild(tbl);
+      previewWrap.classList.remove("hidden");
+    }
+
+    async function loadFile(file) {
+      if (!file) return;
+      rawInput.value = await file.text();
+      btnClean.click();
+    }
+
+    fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      loadFile(e.dataTransfer.files[0]);
+    });
+
+    btnClean.addEventListener("click", () => {
+      const text = rawInput.value.trim();
+      if (!text) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Please paste CSV data or drop a file first.";
+        return;
+      }
+      const rawRows = parseDelimited(text);
+      if (!rawRows.length) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Could not detect any rows.";
+        return;
+      }
+      const res = cleanData(rawRows, {
+        dedup: chkDedup.checked,
+        trim: chkTrim.checked,
+        currency: chkCurrency.checked
+      });
+      cleanedRows = res.rows;
+      const colCount = Math.max(...cleanedRows.map((r) => r.length));
+      renderPreview(cleanedRows);
+
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = `Cleaned ${rawRows.length} → ${cleanedRows.length} rows (${colCount} cols) · Removed ${res.dupRemoved} duplicate(s), ${res.blankRemoved} blank line(s).`;
+      btnCsv.classList.remove("hidden");
+      btnXlsx.classList.remove("hidden");
+      btnMd.classList.remove("hidden");
+    });
+
+    btnCsv.addEventListener("click", () => {
+      const esc = (v) => {
+        const s = String(v ?? "");
+        if (needsExcelTextGuard(s)) return '"=""' + s.replace(/"/g, '""') + '""' + '"';
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const csv = "\uFEFF" + cleanedRows.map((r) => r.map(esc).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "localtools-cleaned.csv";
+      a.click();
+    });
+
+    btnXlsx.addEventListener("click", () => {
+      const blob = buildXlsxBlob([{ name: "Cleaned Data", rows: cleanedRows }]);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "localtools-cleaned.xlsx";
+      a.click();
+    });
+
+    btnMd.addEventListener("click", async () => {
+      if (!cleanedRows.length) return;
+      const colCount = Math.max(...cleanedRows.map((r) => r.length));
+      const norm = cleanedRows.map((r) => {
+        const c = r.map((v) => String(v ?? "").replace(/\|/g, "\\|").trim());
+        while (c.length < colCount) c.push("");
+        return c;
+      });
+      const md = [
+        `| ${norm[0].join(" | ")} |`,
+        `| ${norm[0].map(() => "---").join(" | ")} |`,
+        ...norm.slice(1).map((r) => `| ${r.join(" | ")} |`)
+      ].join("\n");
+      await navigator.clipboard.writeText(md);
+      statusMsg.textContent = "Copied cleaned Markdown table to clipboard.";
+    });
+  </script>
+</body>
+</html>

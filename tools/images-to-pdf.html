@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Images to PDF Converter (JPG, PNG, WebP — No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Combine JPG, PNG, and WebP images into a single A4, US Letter, or fit-to-image PDF 100% locally in your browser. Zero server uploads, reorderable pages, completely free." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/images-to-pdf.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline Images to PDF Converter",
+    "url": "https://localtoolsstudio.xyz/tools/images-to-pdf.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="image-to-webp.html">Image → WebP</a>
+        <a href="svg-to-png.html">SVG → PNG</a>
+        <a href="pdf-merge-split.html">PDF Merge/Split</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline Images to PDF Converter</h1>
+    <p class="lead">Turn JPG, PNG, WebP, or GIF images into a clean multi-page PDF document right inside your browser. Zero cloud uploads, zero watermarks, and zero file count limits.</p>
+
+    <div class="tool-box">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Drop images here or click to select files</strong>
+        <span>Supports JPG, PNG, WebP, GIF, BMP · Reorder pages before exporting</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="pageSize">Page Size:</label>
+          <select id="pageSize">
+            <option value="a4" selected>A4 (210 × 297 mm)</option>
+            <option value="letter">US Letter (8.5 × 11 in)</option>
+            <option value="fit">Fit to Image Size</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="orientation">Orientation:</label>
+          <select id="orientation">
+            <option value="auto" selected>Auto (Per Image)</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="marginSelect">Margin:</label>
+          <select id="marginSelect">
+            <option value="0">None (0 pt)</option>
+            <option value="20" selected>Small (20 pt)</option>
+            <option value="36">Standard (36 pt)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="qualityRange">JPEG Quality: <strong id="qualityVal">90%</strong></label>
+          <input type="range" id="qualityRange" min="65" max="98" value="90" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnBuildPdf" disabled>Create PDF</button>
+        <button class="btn ghost hidden" id="btnClear">Clear All</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="result-list" id="fileList"></div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Need to capture an entire webpage straight into a multi-page PDF?</h3>
+        <p>Try <strong>SnapFull</strong> — our offline Chrome &amp; Firefox extension with sticky-header suppression, privacy blur, and A4 PDF export.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn">Get SnapFull</a>
+    </div>
+
+    <h2>Why Convert Images to PDF Offline?</h2>
+    <p>Receipts, ID scans, contracts, and design mockups should never be uploaded to unknown third-party servers just to combine them into a PDF. LocalTools Studio draws each image onto an in-memory HTML5 Canvas and assembles a standard binary PDF 1.4 file directly in RAM.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Does this tool upload my photos or scans?</strong>
+      <p>No. Everything runs 100% locally in your browser with zero network requests.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I reorder pages before generating the PDF?</strong>
+      <p>Yes. Use the Up and Down buttons next to each added image to arrange the exact page sequence.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What does "Fit to Image Size" do?</strong>
+      <p>Instead of forcing A4 or Letter margins, each PDF page automatically matches the exact aspect ratio and dimensions of its image.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const pageSizeEl = document.getElementById("pageSize");
+    const orientationEl = document.getElementById("orientation");
+    const marginEl = document.getElementById("marginSelect");
+    const qualityRange = document.getElementById("qualityRange");
+    const qualityVal = document.getElementById("qualityVal");
+    const btnBuildPdf = document.getElementById("btnBuildPdf");
+    const btnClear = document.getElementById("btnClear");
+    const statusMsg = document.getElementById("statusMsg");
+    const fileListEl = document.getElementById("fileList");
+
+    let queuedFiles = [];
+
+    qualityRange.addEventListener("input", () => {
+      qualityVal.textContent = qualityRange.value + "%";
+    });
+
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(2) + " MB";
+    }
+
+    function addFiles(files) {
+      const imgs = Array.from(files).filter((f) => f.type.startsWith("image/"));
+      if (!imgs.length) return;
+      queuedFiles.push(...imgs);
+      renderQueue();
+    }
+
+    function renderQueue() {
+      fileListEl.replaceChildren();
+      btnBuildPdf.disabled = queuedFiles.length === 0;
+      btnClear.classList.toggle("hidden", queuedFiles.length === 0);
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = queuedFiles.length
+        ? `${queuedFiles.length} image(s) queued — arrange order and click Create PDF.`
+        : "";
+
+      queuedFiles.forEach((file, idx) => {
+        const row = document.createElement("div");
+        row.className = "result-row";
+
+        const info = document.createElement("div");
+        const num = document.createElement("span");
+        num.className = "saved-pill";
+        num.textContent = `Page ${idx + 1}`;
+        const strong = document.createElement("strong");
+        strong.style.marginLeft = "8px";
+        strong.textContent = file.name;
+        const sizeSpan = document.createElement("span");
+        sizeSpan.style.color = "#64748B";
+        sizeSpan.style.marginLeft = "6px";
+        sizeSpan.textContent = `(${fmtBytes(file.size)})`;
+        info.append(num, strong, sizeSpan);
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+
+        const upBtn = document.createElement("button");
+        upBtn.className = "btn ghost btn-sm";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => {
+          [queuedFiles[idx - 1], queuedFiles[idx]] = [queuedFiles[idx], queuedFiles[idx - 1]];
+          renderQueue();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.className = "btn ghost btn-sm";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === queuedFiles.length - 1;
+        downBtn.addEventListener("click", () => {
+          [queuedFiles[idx + 1], queuedFiles[idx]] = [queuedFiles[idx], queuedFiles[idx + 1]];
+          renderQueue();
+        });
+
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "btn ghost btn-sm";
+        rmBtn.textContent = "Remove";
+        rmBtn.addEventListener("click", () => {
+          queuedFiles.splice(idx, 1);
+          renderQueue();
+        });
+
+        actions.append(upBtn, downBtn, rmBtn);
+        row.append(info, actions);
+        fileListEl.appendChild(row);
+      });
+    }
+
+    fileInput.addEventListener("change", () => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      addFiles(e.dataTransfer.files);
+    });
+    btnClear.addEventListener("click", () => {
+      queuedFiles = [];
+      renderQueue();
+    });
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Cannot decode image: " + file.name)); };
+        img.src = url;
+      });
+    }
+
+    function imageToJpegBytes(img, quality) {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      const bin = atob(dataUrl.split(",")[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return { bytes, width: canvas.width, height: canvas.height };
+    }
+
+    function buildPdfBlob(pages) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let bytePos = 0;
+
+      function pushStr(str) {
+        const b = encoder.encode(str);
+        chunks.push(b);
+        bytePos += b.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        bytePos += u8.length;
+      }
+      function startObj(id) {
+        offsets[id] = bytePos;
+        pushStr(`${id} 0 obj\n`);
+      }
+      function endObj() {
+        pushStr("\nendobj\n");
+      }
+
+      pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+      const pageIds = pages.map((_, i) => 5 + i * 3);
+
+      startObj(1);
+      pushStr("<< /Type /Catalog /Pages 2 0 R >>");
+      endObj();
+
+      startObj(2);
+      pushStr(`<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pages.length} >>`);
+      endObj();
+
+      pages.forEach((p, i) => {
+        const imgId = 3 + i * 3;
+        const contId = 4 + i * 3;
+        const pageId = 5 + i * 3;
+
+        startObj(imgId);
+        pushStr(
+          `<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`
+        );
+        pushBytes(p.bytes);
+        pushStr("\nendstream");
+        endObj();
+
+        const contentStream = `q\n${p.drawW.toFixed(2)} 0 0 ${p.drawH.toFixed(2)} ${p.xPt.toFixed(2)} ${p.yPt.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+        const contentBytes = encoder.encode(contentStream);
+
+        startObj(contId);
+        pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr("endstream");
+        endObj();
+
+        startObj(pageId);
+        pushStr(
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${p.pageW.toFixed(2)} ${p.pageH.toFixed(2)}] ` +
+          `/Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`
+        );
+        endObj();
+      });
+
+      const xrefPos = bytePos;
+      const totalObjs = 2 + pages.length * 3 + 1;
+      pushStr(`xref\n0 ${totalObjs}\n`);
+      pushStr("0000000000 65535 f \n");
+      for (let id = 1; id < totalObjs; id++) {
+        pushStr(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    btnBuildPdf.addEventListener("click", async () => {
+      if (!queuedFiles.length) return;
+      btnBuildPdf.disabled = true;
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = "Building PDF locally...";
+
+      try {
+        const sizeMode = pageSizeEl.value;
+        const orientMode = orientationEl.value;
+        const marginPt = Number(marginEl.value) || 0;
+        const quality = Number(qualityRange.value) / 100;
+
+        const pages = [];
+        for (const file of queuedFiles) {
+          const img = await loadImageFromFile(file);
+          const { bytes, width, height } = imageToJpegBytes(img, quality);
+
+          let pageW, pageH;
+          if (sizeMode === "fit") {
+            const ptPerPx = 72 / 96;
+            pageW = width * ptPerPx + marginPt * 2;
+            pageH = height * ptPerPx + marginPt * 2;
+          } else {
+            const baseW = sizeMode === "letter" ? 612 : 595.28;
+            const baseH = sizeMode === "letter" ? 792 : 841.89;
+            const isLandscape =
+              orientMode === "landscape" ||
+              (orientMode === "auto" && width > height);
+            pageW = isLandscape ? baseH : baseW;
+            pageH = isLandscape ? baseW : baseH;
+          }
+
+          const availW = Math.max(10, pageW - marginPt * 2);
+          const availH = Math.max(10, pageH - marginPt * 2);
+          const scale = Math.min(availW / width, availH / height);
+          const drawW = width * scale;
+          const drawH = height * scale;
+          const xPt = (pageW - drawW) / 2;
+          const yPt = (pageH - drawH) / 2;
+
+          pages.push({ bytes, imgW: width, imgH: height, pageW, pageH, drawW, drawH, xPt, yPt });
+        }
+
+        const pdfBlob = buildPdfBlob(pages);
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "localtools-images.pdf";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        statusMsg.textContent = `Success! Created ${pages.length}-page PDF (${fmtBytes(pdfBlob.size)}) 100% locally.`;
+      } catch (err) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Error: " + (err.message || err);
+      } finally {
+        btnBuildPdf.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
