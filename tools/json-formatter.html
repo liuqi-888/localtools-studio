@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline JSON Formatter, Validator &amp; Minifier (No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Format, validate, sort keys, minify JSON, and convert JSON arrays to CSV 100% locally in your browser. Zero server uploads for confidential API payloads and configs." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/json-formatter.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline JSON Formatter & Validator",
+    "url": "https://localtoolsstudio.xyz/tools/json-formatter.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="json-csv-to-excel.html">JSON/CSV → Excel</a>
+        <a href="csv-cleaner.html">CSV Cleaner</a>
+        <a href="qr-code-generator.html">QR Generator</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline JSON Formatter, Validator &amp; Minifier</h1>
+    <p class="lead">Beautify, validate, sort keys, or minify JSON payloads strictly inside your browser memory. Safe for API keys, customer records, and internal config files.</p>
+
+    <div class="tool-box">
+      <textarea class="code-input" id="jsonInput" style="min-height:220px;" placeholder='Paste JSON here, e.g. {"project":"LocalTools","offline":true,"items":[{"name":"SnapFull","price":14.99}]}'></textarea>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="indentSelect">Indent:</label>
+          <select id="indentSelect">
+            <option value="2" selected>2 Spaces</option>
+            <option value="4">4 Spaces</option>
+            <option value="tab">Tab</option>
+          </select>
+        </div>
+        <label class="ctrl-group"><input type="checkbox" id="chkSortKeys" /> Sort object keys A–Z</label>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnFormat">Format &amp; Validate</button>
+        <button class="btn dark" id="btnMinify">Minify</button>
+        <button class="btn ghost" id="btnCopy">Copy Output</button>
+        <button class="btn ghost" id="btnDownload">Download .json</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <textarea class="code-input hidden" id="jsonOutput" readonly style="min-height:220px;background:#F8FAFC;"></textarea>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Need to turn JSON or web tables directly into styled Excel (.xlsx)?</h3>
+        <p>Try our <a href="json-csv-to-excel.html" style="color:#0F766E;font-weight:600;">Offline JSON/CSV to Excel tool</a> or install <strong>TableSnap</strong> for 1-click HTML table extraction.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/apemhiljibgfmbhcdapepfpjflfklclo" target="_blank" rel="noopener noreferrer" class="btn dark">Get TableSnap</a>
+    </div>
+
+    <h2>Why Format JSON Offline?</h2>
+    <p>Pasting production API responses, JWT payloads, or internal database dumps into cloud JSON formatters risks leaking confidential data into third-party logs. LocalTools Studio runs pure native JavaScript parsing directly inside your browser tab.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Does "Sort object keys A–Z" work on nested objects?</strong>
+      <p>Yes. It recursively sorts keys across every nested object while keeping array element order untouched.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does this tool send any data over the network?</strong>
+      <p>Never. Zero external requests, zero analytics, and 100% offline capable.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const jsonInput = document.getElementById("jsonInput");
+    const jsonOutput = document.getElementById("jsonOutput");
+    const indentSelect = document.getElementById("indentSelect");
+    const chkSortKeys = document.getElementById("chkSortKeys");
+    const btnFormat = document.getElementById("btnFormat");
+    const btnMinify = document.getElementById("btnMinify");
+    const btnCopy = document.getElementById("btnCopy");
+    const btnDownload = document.getElementById("btnDownload");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function sortKeysRecursive(val) {
+      if (Array.isArray(val)) return val.map(sortKeysRecursive);
+      if (val && typeof val === "object") {
+        const sorted = {};
+        for (const k of Object.keys(val).sort()) {
+          sorted[k] = sortKeysRecursive(val[k]);
+        }
+        return sorted;
+      }
+      return val;
+    }
+
+    function countNodes(val) {
+      if (Array.isArray(val)) return val.reduce((acc, v) => acc + countNodes(v), 1);
+      if (val && typeof val === "object") {
+        return Object.values(val).reduce((acc, v) => acc + countNodes(v), 1);
+      }
+      return 1;
+    }
+
+    function processJson(minify) {
+      const raw = jsonInput.value.trim();
+      if (!raw) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Please paste JSON input first.";
+        return;
+      }
+      try {
+        let parsed = JSON.parse(raw);
+        if (chkSortKeys.checked) parsed = sortKeysRecursive(parsed);
+        const space = minify ? 0 : (indentSelect.value === "tab" ? "\t" : Number(indentSelect.value));
+        const out = JSON.stringify(parsed, null, space);
+        jsonOutput.value = out;
+        jsonOutput.classList.remove("hidden");
+
+        const kind = Array.isArray(parsed) ? `Array (${parsed.length} items)` : (parsed && typeof parsed === "object" ? `Object (${Object.keys(parsed).length} top keys)` : typeof parsed);
+        statusMsg.classList.remove("err");
+        statusMsg.textContent = `Valid JSON · ${kind} · ${countNodes(parsed)} nodes · ${new Blob([out]).size} bytes.`;
+      } catch (err) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Invalid JSON: " + err.message;
+      }
+    }
+
+    btnFormat.addEventListener("click", () => processJson(false));
+    btnMinify.addEventListener("click", () => processJson(true));
+
+    btnCopy.addEventListener("click", async () => {
+      if (!jsonOutput.value) processJson(false);
+      if (!jsonOutput.value) return;
+      await navigator.clipboard.writeText(jsonOutput.value);
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = "Copied formatted JSON to clipboard.";
+    });
+
+    btnDownload.addEventListener("click", () => {
+      if (!jsonOutput.value) processJson(false);
+      if (!jsonOutput.value) return;
+      const blob = new Blob([jsonOutput.value], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "localtools-formatted.json";
+      a.click();
+    });
+  </script>
+</body>
+</html>

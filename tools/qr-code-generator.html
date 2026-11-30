@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline QR Code Generator (PNG &amp; Vector SVG, No Tracking) — LocalTools Studio</title>
+  <meta name="description" content="Generate permanent, non-expiring QR codes as high-res PNG or crisp vector SVG 100% locally in your browser. Zero tracking redirects, zero sign-up, completely free." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/qr-code-generator.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline QR Code Generator (PNG & SVG)",
+    "url": "https://localtoolsstudio.xyz/tools/qr-code-generator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="svg-to-png.html">SVG → PNG</a>
+        <a href="image-resizer.html">Image Resizer</a>
+        <a href="json-formatter.html">JSON Formatter</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local · Permanent Static QR Codes</span>
+    <h1>Offline QR Code Generator (PNG &amp; Vector SVG)</h1>
+    <p class="lead">Create clean, permanent static QR codes for URLs, Wi-Fi logins, or text strictly inside your browser. Zero tracking links, never expires, and exports both PNG and print-ready SVG.</p>
+
+    <div class="tool-box">
+      <textarea class="code-input" id="qrText" style="min-height:90px;" placeholder="Enter a URL or text, e.g. https://localtoolsstudio.xyz">https://localtoolsstudio.xyz</textarea>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="sizeSelect">PNG Size:</label>
+          <select id="sizeSelect">
+            <option value="256">256 × 256 px</option>
+            <option value="512" selected>512 × 512 px</option>
+            <option value="1024">1024 × 1024 px</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="fgColor">Foreground:</label>
+          <input type="color" id="fgColor" value="#0F172A" />
+        </div>
+        <div class="ctrl-group">
+          <label for="bgColor">Background:</label>
+          <input type="color" id="bgColor" value="#FFFFFF" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnGenerate">Generate QR Code</button>
+        <button class="btn dark" id="btnDownloadPng">Download PNG</button>
+        <button class="btn ghost" id="btnDownloadSvg">Download Vector SVG</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div style="margin-top:20px;display:flex;justify-content:center;">
+        <canvas id="qrCanvas" width="280" height="280" style="border:1px solid #E2E8F0;border-radius:12px;background:#FFFFFF;max-width:280px;height:auto;"></canvas>
+      </div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Want more privacy-first offline browser utilities?</h3>
+        <p>Check out <strong>SnapFull</strong> (Full-Page Screenshot &amp; PDF) and <strong>TableSnap</strong> (Web Table to Excel) for Chrome, Edge &amp; Firefox.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn">SnapFull</a>
+        <a href="https://chromewebstore.google.com/detail/apemhiljibgfmbhcdapepfpjflfklclo" target="_blank" rel="noopener noreferrer" class="btn dark">TableSnap</a>
+      </div>
+    </div>
+
+    <h2>Why Generate Static QR Codes Offline?</h2>
+    <p>Many free online QR sites wrap your URL inside a tracking redirect that expires after 14 days unless you pay a monthly subscription. Every QR code generated here encodes your exact text directly into standard ISO/IEC 18004 modules — it works forever with zero external servers.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Will these QR codes ever expire?</strong>
+      <p>Never. They are 100% static QR codes encoding your exact URL or text directly, with no intermediary redirect server.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I print the SVG on posters or business cards?</strong>
+      <p>Yes. The exported SVG uses clean vector paths that scale infinitely without blur at any print resolution.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Self-contained ISO/IEC 18004 QR Code Encoder (Byte Mode, ECC Level M, Versions 1-10)
+    const QR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (const b of data) {
+          const factor = b ^ rem[0];
+          rem.copyWithin(0, 1);
+          rem[ecLen - 1] = 0;
+          for (let i = 0; i < ecLen; i++) {
+            rem[i] ^= gfMul(gen[i + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      // Version 1-10 ECC Level M specs: [ver, totalDataCW, ecPerBlock, numBlocks, alignCoords]
+      // Using single-group or standard dual-group definitions for M:
+      const SPECS = [
+        null,
+        { cap: 14, totalData: 16, ecPerBlk: 10, g1: [1, 16], g2: [0, 0], align: [] },
+        { cap: 26, totalData: 28, ecPerBlk: 16, g1: [1, 28], g2: [0, 0], align: [6, 18] },
+        { cap: 42, totalData: 44, ecPerBlk: 26, g1: [1, 44], g2: [0, 0], align: [6, 22] },
+        { cap: 62, totalData: 64, ecPerBlk: 18, g1: [2, 32], g2: [0, 0], align: [6, 26] },
+        { cap: 84, totalData: 86, ecPerBlk: 24, g1: [2, 43], g2: [0, 0], align: [6, 30] },
+        { cap: 106, totalData: 108, ecPerBlk: 16, g1: [4, 27], g2: [0, 0], align: [6, 34] },
+        { cap: 122, totalData: 124, ecPerBlk: 18, g1: [4, 31], g2: [0, 0], align: [6, 22, 38] },
+        { cap: 152, totalData: 154, ecPerBlk: 22, g1: [2, 38], g2: [2, 39], align: [6, 24, 42] },
+        { cap: 180, totalData: 182, ecPerBlk: 22, g1: [3, 36], g2: [2, 37], align: [6, 26, 46] },
+        { cap: 213, totalData: 216, ecPerBlk: 26, g1: [4, 43], g2: [1, 44], align: [6, 28, 50] }
+      ];
+
+      // Version info bits for v7..10
+      const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+
+      function formatInfoBits(mask) {
+        // ECC Level M = 00
+        const data = (0 << 3) | mask;
+        let rem = data << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function encode(text) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = -1;
+        for (let v = 1; v <= 10; v++) {
+          if (bytes.length <= SPECS[v].cap) { ver = v; break; }
+        }
+        if (ver === -1) throw new Error("Input exceeds 213 bytes (UTF-8). Please shorten your text.");
+        const spec = SPECS[ver];
+
+        // Build bit buffer: Mode 0100 (byte), length (8 bits for v1-9, 16 bits for v10)
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver >= 10 ? 16 : 8);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = spec.totalData * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCW.push(b);
+        }
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCW.length < spec.totalData) {
+          dataCW.push(padBytes[pIdx++ % 2]);
+        }
+
+        // Split into blocks & compute EC
+        const blocks = [];
+        const ecs = [];
+        let offset = 0;
+        for (let i = 0; i < spec.g1[0]; i++) {
+          const blk = dataCW.slice(offset, offset + spec.g1[1]);
+          offset += spec.g1[1];
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, spec.ecPerBlk));
+        }
+        for (let i = 0; i < spec.g2[0]; i++) {
+          const blk = dataCW.slice(offset, offset + spec.g2[1]);
+          offset += spec.g2[1];
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, spec.ecPerBlk));
+        }
+
+        // Interleave data codewords + EC codewords
+        const finalCW = [];
+        const maxDataLen = Math.max(...blocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const b of blocks) if (i < b.length) finalCW.push(b[i]);
+        }
+        for (let i = 0; i < spec.ecPerBlk; i++) {
+          for (const ec of ecs) finalCW.push(ec[i]);
+        }
+
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Uint8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        function setMod(r, c, dark) {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          grid[r][c] = dark ? 1 : 0;
+          isFunc[r][c] = 1;
+        }
+
+        function drawFinder(top, left) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = top + dr, c = left + dc;
+              if (r < 0 || c < 0 || r >= size || c >= size) continue;
+              const dark =
+                dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+                (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setMod(r, c, dark);
+            }
+          }
+        }
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Alignment patterns
+        const coords = spec.align;
+        for (const r of coords) {
+          for (const c of coords) {
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setMod(6, i, i % 2 === 0);
+          if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0);
+        }
+
+        // Dark module & reserve format info
+        setMod(size - 8, 8, true);
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) {
+            isFunc[8][i] = 1;
+            isFunc[i][8] = 1;
+          }
+        }
+        for (let i = size - 8; i < size; i++) {
+          isFunc[8][i] = 1;
+          isFunc[i][8] = 1;
+        }
+
+        // Version info (v7+)
+        if (ver >= 7) {
+          const vbits = VER_INFO[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = (vbits >> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setMod(r, c, bit);
+            setMod(c, r, bit);
+          }
+        }
+
+        // Place data bits (mask 0: (r + c) % 2 === 0)
+        const mask = 0;
+        let bitIdx = 0;
+        const totalBits = finalCW.length * 8;
+        let upward = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (isFunc[r][c]) continue;
+              let bit = 0;
+              if (bitIdx < totalBits) {
+                bit = (finalCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              if ((r + c) % 2 === 0) bit ^= 1;
+              grid[r][c] = bit;
+            }
+          }
+          upward = !upward;
+        }
+
+        // Write format info
+        const fmt = formatInfoBits(mask);
+        for (let i = 0; i < 6; i++) setMod(8, i, (fmt >> (14 - i)) & 1);
+        setMod(8, 7, (fmt >> 8) & 1);
+        setMod(8, 8, (fmt >> 7) & 1);
+        setMod(7, 8, (fmt >> 6) & 1);
+        for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >> (5 - i)) & 1);
+
+        for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1);
+        for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1);
+
+        return { version: ver, size, grid };
+      }
+
+      return { encode };
+    })();
+
+    const qrText = document.getElementById("qrText");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const fgColor = document.getElementById("fgColor");
+    const bgColor = document.getElementById("bgColor");
+    const btnGenerate = document.getElementById("btnGenerate");
+    const btnDownloadPng = document.getElementById("btnDownloadPng");
+    const btnDownloadSvg = document.getElementById("btnDownloadSvg");
+    const statusMsg = document.getElementById("statusMsg");
+    const qrCanvas = document.getElementById("qrCanvas");
+
+    let latestQr = null;
+
+    function renderQrToCanvas(canvas, qr, pxSize, fg, bg) {
+      const quiet = 4;
+      const totalModules = qr.size + quiet * 2;
+      const cell = Math.floor(pxSize / totalModules);
+      const actualPx = cell * totalModules;
+      canvas.width = actualPx;
+      canvas.height = actualPx;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, actualPx, actualPx);
+      ctx.fillStyle = fg;
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.grid[r][c]) {
+            ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    function buildQrSvg(qr, fg, bg) {
+      const quiet = 4;
+      const dim = qr.size + quiet * 2;
+      let rects = "";
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.grid[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+          }
+        }
+      }
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="${bg}"/><g fill="${fg}">${rects}</g></svg>`;
+    }
+
+    function generate() {
+      const text = qrText.value.trim();
+      if (!text) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Please enter a URL or text first.";
+        return;
+      }
+      try {
+        latestQr = QR.encode(text);
+        renderQrToCanvas(qrCanvas, latestQr, 280, fgColor.value, bgColor.value);
+        statusMsg.classList.remove("err");
+        statusMsg.textContent = `Generated static QR Code (Version ${latestQr.version}, ${latestQr.size}×${latestQr.size} modules) 100% locally.`;
+      } catch (err) {
+        statusMsg.classList.add("err");
+        statusMsg.textContent = "Error: " + err.message;
+      }
+    }
+
+    btnGenerate.addEventListener("click", generate);
+    fgColor.addEventListener("input", generate);
+    bgColor.addEventListener("input", generate);
+
+    btnDownloadPng.addEventListener("click", () => {
+      if (!latestQr) generate();
+      if (!latestQr) return;
+      const outCanvas = document.createElement("canvas");
+      const px = Number(sizeSelect.value) || 512;
+      renderQrToCanvas(outCanvas, latestQr, px, fgColor.value, bgColor.value);
+      outCanvas.toBlob((blob) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `localtools-qr-${px}px.png`;
+        a.click();
+      }, "image/png");
+    });
+
+    btnDownloadSvg.addEventListener("click", () => {
+      if (!latestQr) generate();
+      if (!latestQr) return;
+      const svg = buildQrSvg(latestQr, fgColor.value, bgColor.value);
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "localtools-qr.svg";
+      a.click();
+    });
+
+    generate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Batch Image Resizer &amp; Compressor (No Upload) — LocalTools Studio</title>
+  <meta name="description" content="Resize and compress multiple JPG, PNG, and WebP images by exact pixels or percentage 100% locally in your browser. Zero uploads, aspect-ratio lock, batch ZIP download." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/image-resizer.html" />
+  <link rel="stylesheet" href="tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Offline Batch Image Resizer & Compressor",
+    "url": "https://localtoolsstudio.xyz/tools/image-resizer.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../index.html" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="../index.html">Extensions</a>
+        <a href="index.html">All Tools</a>
+        <a href="image-to-webp.html">Image → WebP</a>
+        <a href="svg-to-png.html">SVG → PNG</a>
+        <a href="images-to-pdf.html">Images → PDF</a>
+      </div>
+    </nav>
+
+    <span class="badge">100% Local Browser Processing · Zero Upload</span>
+    <h1>Offline Batch Image Resizer &amp; Compressor</h1>
+    <p class="lead">Resize unlimited PNG, JPG, and WebP images by exact pixel dimensions or percentage right inside your browser. Zero server uploads, instant ZIP download.</p>
+
+    <div class="tool-box">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Drop images here or click to select files</strong>
+        <span>Supports PNG, JPG, WebP, GIF, BMP · Batch resize multiple images at once</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="modeSelect">Mode:</label>
+          <select id="modeSelect">
+            <option value="maxWidth" selected>Fit Max Width (px)</option>
+            <option value="exact">Exact Width × Height (px)</option>
+            <option value="percent">Scale Percentage (%)</option>
+          </select>
+        </div>
+        <div class="ctrl-group" id="widthGroup">
+          <label for="widthInput">Width:</label>
+          <input type="number" id="widthInput" value="1280" min="16" max="10000" style="width:92px;" />
+        </div>
+        <div class="ctrl-group hidden" id="heightGroup">
+          <label for="heightInput">Height:</label>
+          <input type="number" id="heightInput" value="800" min="16" max="10000" style="width:92px;" />
+        </div>
+        <div class="ctrl-group hidden" id="pctGroup">
+          <label for="pctInput">Scale (%):</label>
+          <input type="number" id="pctInput" value="50" min="5" max="400" style="width:80px;" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="fmtSelect">Output:</label>
+          <select id="fmtSelect">
+            <option value="image/webp" selected>WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="qualityRange">Quality: <strong id="qualityVal">85%</strong></label>
+          <input type="range" id="qualityRange" min="40" max="100" value="85" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnResize" disabled>Resize Images</button>
+        <button class="btn dark hidden" id="btnDownloadZip">Download All as ZIP</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="result-list" id="resultList"></div>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Need full-page Retina screenshots with privacy blur &amp; PDF export?</h3>
+        <p>Try <strong>SnapFull</strong> — our offline Chrome, Edge &amp; Firefox extension with zero watermarks and 100% local processing.</p>
+      </div>
+      <a href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn">Get SnapFull</a>
+    </div>
+
+    <h2>Why Resize Images Locally?</h2>
+    <p>Whether you are preparing product photos for Shopify, store screenshots (like 1280×800), or blog thumbnails, local Canvas resizing processes dozens of files in milliseconds without uploading your original assets to any server.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Does "Fit Max Width" preserve aspect ratio?</strong>
+      <p>Yes. Height is calculated automatically from the original aspect ratio so images are never stretched or distorted.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I resize multiple images and download them together?</strong>
+      <p>Yes. Select or drop multiple files and click "Download All as ZIP" to grab every resized image in one click.</p>
+    </div>
+
+    <footer>
+      <div>© 2026 LocalTools Studio</div>
+      <div>
+        <a href="index.html">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const modeSelect = document.getElementById("modeSelect");
+    const widthGroup = document.getElementById("widthGroup");
+    const heightGroup = document.getElementById("heightGroup");
+    const pctGroup = document.getElementById("pctGroup");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const pctInput = document.getElementById("pctInput");
+    const fmtSelect = document.getElementById("fmtSelect");
+    const qualityRange = document.getElementById("qualityRange");
+    const qualityVal = document.getElementById("qualityVal");
+    const btnResize = document.getElementById("btnResize");
+    const btnDownloadZip = document.getElementById("btnDownloadZip");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultList = document.getElementById("resultList");
+
+    let selectedFiles = [];
+    let outputs = [];
+
+    qualityRange.addEventListener("input", () => { qualityVal.textContent = qualityRange.value + "%"; });
+
+    function syncModeUI() {
+      const m = modeSelect.value;
+      widthGroup.classList.toggle("hidden", m === "percent");
+      heightGroup.classList.toggle("hidden", m !== "exact");
+      pctGroup.classList.toggle("hidden", m !== "percent");
+    }
+    modeSelect.addEventListener("change", syncModeUI);
+
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(2) + " MB";
+    }
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createStoreZip(entries) {
+      const enc = new TextEncoder();
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameB = enc.encode(e.name);
+        const data = e.bytes;
+        const crc = crc32(data);
+        const lh = new Uint8Array(30 + nameB.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameB.length, true);
+        lh.set(nameB, 30);
+        locals.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameB.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameB.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameB, 46);
+        centrals.push(ch);
+
+        offset += lh.length + data.length;
+      }
+      const cdSize = centrals.reduce((s, c) => s + c.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
+    }
+
+    function handleFiles(files) {
+      selectedFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+      btnResize.disabled = selectedFiles.length === 0;
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = selectedFiles.length ? `${selectedFiles.length} image(s) ready to resize.` : "";
+    }
+
+    fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    function loadImg(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Cannot decode image")); };
+        img.src = url;
+      });
+    }
+
+    btnResize.addEventListener("click", async () => {
+      if (!selectedFiles.length) return;
+      btnResize.disabled = true;
+      btnDownloadZip.classList.add("hidden");
+      resultList.replaceChildren();
+      outputs = [];
+      statusMsg.classList.remove("err");
+      statusMsg.textContent = "Resizing locally...";
+
+      const mode = modeSelect.value;
+      const targetW = Math.max(16, Number(widthInput.value) || 1280);
+      const targetH = Math.max(16, Number(heightInput.value) || 800);
+      const pct = Math.max(5, Number(pctInput.value) || 50) / 100;
+      const mime = fmtSelect.value;
+      const ext = mime === "image/webp" ? "webp" : mime === "image/jpeg" ? "jpg" : "png";
+      const quality = Number(qualityRange.value) / 100;
+
+      for (const file of selectedFiles) {
+        try {
+          const img = await loadImg(file);
+          const origW = img.naturalWidth || img.width;
+          const origH = img.naturalHeight || img.height;
+          let outW, outH;
+
+          if (mode === "exact") {
+            outW = targetW;
+            outH = targetH;
+          } else if (mode === "percent") {
+            outW = Math.max(1, Math.round(origW * pct));
+            outH = Math.max(1, Math.round(origH * pct));
+          } else {
+            outW = Math.min(origW, targetW);
+            outH = Math.max(1, Math.round((origH * outW) / origW));
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = outW;
+          canvas.height = outH;
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          if (mime === "image/jpeg") {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, outW, outH);
+          }
+          ctx.drawImage(img, 0, 0, outW, outH);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          const base = file.name.replace(/\.[^.]+$/, "");
+          const outName = `${base}-${outW}x${outH}.${ext}`;
+          outputs.push({ name: outName, bytes, blob, outW, outH });
+
+          const dlUrl = URL.createObjectURL(blob);
+          const savedPct = Math.round((1 - blob.size / file.size) * 100);
+
+          const row = document.createElement("div");
+          row.className = "result-row";
+
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = outName;
+          const meta = document.createElement("span");
+          meta.style.color = "#64748B";
+          meta.style.marginLeft = "8px";
+          meta.textContent = `(${origW}×${origH} → ${outW}×${outH} · ${fmtBytes(file.size)} → ${fmtBytes(blob.size)})`;
+          left.append(strong, meta);
+
+          const right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "10px";
+          const pill = document.createElement("span");
+          pill.className = "saved-pill";
+          pill.textContent = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+          const a = document.createElement("a");
+          a.className = "btn btn-sm";
+          a.href = dlUrl;
+          a.download = outName;
+          a.textContent = "Download";
+          right.append(pill, a);
+
+          row.append(left, right);
+          resultList.appendChild(row);
+        } catch (err) {
+          const row = document.createElement("div");
+          row.className = "result-row";
+          row.textContent = `Error (${file.name}): ${err.message}`;
+          resultList.appendChild(row);
+        }
+      }
+
+      btnResize.disabled = false;
+      statusMsg.textContent = `Done! Resized ${outputs.length} image(s) 100% locally.`;
+      if (outputs.length > 1) btnDownloadZip.classList.remove("hidden");
+    });
+
+    btnDownloadZip.addEventListener("click", () => {
+      const zipBlob = createStoreZip(outputs);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = "localtools-resized-images.zip";
+      a.click();
+    });
+  </script>
+</body>
+</html>
