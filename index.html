@@ -3,16 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalTools Studio — Offline-First Chrome Extensions &amp; Free Browser Tools</title>
-  <meta name="description" content="Offline-first Chrome extensions (SnapFull, TableSnap) and free 100% local browser tools for WebP images, JSON/CSV to Excel, and PDF merging. Zero tracking." />
+  <title>LocalTools Studio — Offline-First Plugins, Extensions &amp; Free Browser Tools</title>
+  <meta name="description" content="LocalTools Studio builds 100% local, privacy-first software: WooCommerce EU E-Invoice (ZUGFeRD/Factur-X), Chrome/Edge/Firefox extensions (SnapFull, TableSnap), WordPress &amp; VS Code plugins, and free offline web tools." />
   <link rel="canonical" href="https://localtoolsstudio.xyz/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
     <nav>
-      <a href="index.html" class="brand">LocalTools Studio</a>
+      <a href="index.html" class="brand" style="display:inline-flex;align-items:center;gap:10px;">
+        <img src="/favicon.svg" alt="LocalTools Studio" width="26" height="26" style="border-radius:6px;display:block;" />
+        <span>LocalTools Studio</span>
+      </a>
       <div class="nav-links">
+        <a href="tools/eu-einvoice-woocommerce/" style="color:#0F766E;font-weight:700;">EU E-Invoice</a>
         <a href="tools/index.html" style="color:#0F766E;font-weight:700;">Free Offline Tools</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms</a>
@@ -20,10 +28,29 @@
       </div>
     </nav>
 
-    <h1>Offline-First Chrome Extensions.<br/>Pay Once, Own Forever.</h1>
-    <p class="subtitle">Fast, privacy-respecting browser utilities built to run 100% locally on your device. No cloud uploads, no tracking, and no recurring subscriptions.</p>
+    <h1>Offline-First Tools &amp; Plugins.<br/>Pay Once, Own Forever.</h1>
+    <p class="subtitle">Fast, privacy-respecting browser extensions, WordPress &amp; WooCommerce plugins, developer tools, and web utilities built to run 100% locally. Zero cloud uploads, zero tracking, and no recurring subscriptions.</p>
 
     <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">New · WooCommerce Compliance</span>
+          <h3>EU E-Invoice for WooCommerce</h3>
+          <p>100% local PHP e-invoice generator for European B2B mandates (ZUGFeRD 2.5, Factur-X 1.09, XRechnung 3.0). Full WooCommerce HPOS support.</p>
+          <ul>
+            <li><strong>Free Core:</strong> EN 16931 CII XML export, HPOS sequential numbering &amp; compliance check</li>
+            <li><strong>Pro Add-on:</strong> Hybrid PDF/A-3, auto email attach, EU Reverse Charge &amp; monthly ZIP export</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">€59 <span>one-time lifetime license</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a href="tools/eu-einvoice-woocommerce/" class="btn" style="flex:1;">Learn More &amp; XML Tool</a>
+            <a href="checkout.html?product=einvoice&amp;auto=1" class="btn" style="flex:1;background:#0F172A;">Buy Pro (€59)</a>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div>
           <span class="tag">Live on Chrome Web Store</span>
@@ -61,11 +88,31 @@
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">WordPress.org &amp; VS Code</span>
+          <h3>Accessibility Audit &amp; DataSheet</h3>
+          <p>Lightweight, zero-bloat plugins for WordPress site owners and VS Code developers — 100% local execution with zero telemetry.</p>
+          <ul>
+            <li><strong>WordPress.org (Live):</strong> LocalTools Studio Accessibility Audit (EAA / WCAG checks)</li>
+            <li><strong>VS Code Marketplace (Live):</strong> LocalTools DataSheet — CSV/TSV/JSON table preview &amp; Excel export</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">Free <span>open &amp; local-first utilities</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a href="https://wordpress.org/plugins/localtools-studio-accessibility-audit/" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1;">WordPress Plugin</a>
+            <a href="https://marketplace.visualstudio.com/items?itemName=localtools-studio.localtools-datasheet" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1;background:#0F172A;">VS Code Extension</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <h2>Free 100% Offline Web Tools (No Install Needed)</h2>
     <p>Try our browser-local utilities right now — zero file uploads, zero watermarks:</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 36px;">
+      <a href="tools/eu-einvoice-woocommerce/#inspector" class="btn" style="background:#0F766E;">EN 16931 / ZUGFeRD XML Inspector</a>
       <a href="tools/image-to-webp.html" class="btn" style="background:#0F766E;">Batch Image → WebP</a>
       <a href="tools/json-csv-to-excel.html" class="btn" style="background:#0F766E;">JSON / CSV → Excel (.xlsx)</a>
       <a href="tools/pdf-merge-split.html" class="btn" style="background:#0F766E;">Offline PDF Merge &amp; Split</a>
@@ -78,6 +125,7 @@
     <footer>
       <div>© 2026 LocalTools Studio. All rights reserved.</div>
       <div>
+        <a href="tools/eu-einvoice-woocommerce/">EU E-Invoice</a>
         <a href="tools/index.html">Free Offline Tools</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
