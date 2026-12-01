@@ -85,10 +85,11 @@
     <div class="checkout-box hidden" id="successBox">
       <span class="status-pill">Payment Confirmed</span>
       <h2 style="margin-top:0;">Your Lifetime Pro License Key</h2>
-      <p>Copy the key below and paste it inside the extension popup to unlock all Pro features permanently:</p>
+      <p id="successInstruction">Copy the key below and paste it inside the extension popup to unlock all Pro features permanently:</p>
       <div class="key-display" id="licenseKeyOut"></div>
       <div class="btn-row">
         <button id="btnCopyKey" class="btn" style="border:none;cursor:pointer;">Copy License Key</button>
+        <a id="downloadZipLink" href="#" download class="btn hidden" style="text-decoration:none;">Download Pro Add-on ZIP</a>
         <a id="storeLink" href="https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open Chrome Web Store</a>
       </div>
       <p style="font-size:13px;color:#475569;margin-top:18px;">
@@ -108,7 +109,6 @@
   </div>
 
   <script>
-    
 const KEY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function fnv1a32(str) {
@@ -153,69 +153,109 @@ function verifyLicenseCode(rawKey, expectedPrefix, salt) {
   return computeChecksum(expectedPrefix, p1, p2, salt) === chk;
 }
 
+const PRODUCTS = {
+  snapfull: {
+    name: "SnapFull Pro (Lifetime)",
+    desc: "Unlock offline privacy mosaic blur, arrows, highlight boxes, text notes, instant crop & smart multi-page A4 PDF export forever.",
+    priceLabel: "$14.99",
+    priceId: "pri_01m8e9qd7bdwzmerhn06fmng7t",
+    prefix: "SF",
+    salt: "LT_SF_2026_V1",
+    storeUrl: "https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi",
+    storeLabel: "Open Chrome Web Store"
+  },
+  tablesnap: {
+    name: "TableSnap Pro (Lifetime)",
+    desc: "Unlock native Excel (.xlsx) export, multi-table multi-sheet workbooks, auto column widths & numeric/currency cleaning forever.",
+    priceLabel: "$12.99",
+    priceId: "pri_01m8e9se8fd30qr9v8b56gcahy",
+    prefix: "TS",
+    salt: "LT_TS_2026_V1",
+    storeUrl: "https://chromewebstore.google.com/detail/apemhiljibgfmbhcdapepfpjflfklclo",
+    storeLabel: "Open Chrome Web Store"
+  },
+  einvoice: {
+    name: "LocalTools EU E-Invoice Pro — Single Site (Lifetime)",
+    desc: "Unlock hybrid PDF/A-3 (ZUGFeRD 2.5 / Factur-X 1.09), automatic WooCommerce email attachments, checkout VAT/Leitweg-ID, EU Reverse Charge (AE), and monthly accountant ZIP export for 1 store.",
+    priceLabel: "€59.00",
+    priceId: "pri_01m8s04t6vnnw9mcrr7vg350fa",
+    prefix: "EI",
+    salt: "LT_EI_2026_V1",
+    downloadUrl: "downloads/localtools-eu-einvoice-pro.zip",
+    storeUrl: "https://localtoolsstudio.xyz/tools/eu-einvoice-woocommerce/",
+    storeLabel: "Product Page & Setup Guide",
+    instruction: "Download the Pro Add-on ZIP below, upload it in WordPress → Plugins → Add New, then paste your lifetime key under WooCommerce → EU E-Invoice:"
+  },
+  einvoice5: {
+    name: "LocalTools EU E-Invoice Pro — 5-Site Agency (Lifetime)",
+    desc: "Everything in Single Site Pro for up to 5 WooCommerce stores: hybrid PDF/A-3, auto email attachments, B2B VAT/Leitweg-ID, EU Reverse Charge, and monthly accountant ZIP exports.",
+    priceLabel: "€129.00",
+    priceId: "pri_01m8s0669bsy8ds0k6nvcnxcaw",
+    prefix: "E5",
+    salt: "LT_E5_2026_V1",
+    downloadUrl: "downloads/localtools-eu-einvoice-pro.zip",
+    storeUrl: "https://localtoolsstudio.xyz/tools/eu-einvoice-woocommerce/",
+    storeLabel: "Product Page & Setup Guide",
+    instruction: "Download the Pro Add-on ZIP below, upload it to up to 5 WooCommerce stores, and paste your lifetime agency key under WooCommerce → EU E-Invoice:"
+  }
+};
 
-    const PRODUCTS = {
-      snapfull: {
-        name: "SnapFull Pro (Lifetime)",
-        desc: "Unlock offline privacy mosaic blur, arrows, highlight boxes, text notes, instant crop & smart multi-page A4 PDF export forever.",
-        priceLabel: "$14.99",
-        priceId: "pri_01m8e9qd7bdwzmerhn06fmng7t",
-        prefix: "SF",
-        salt: "LT_SF_2026_V1",
-        storeUrl: "https://chromewebstore.google.com/detail/ggpjgbghoeeickloflodbbmbcoddagmi"
-      },
-      tablesnap: {
-        name: "TableSnap Pro (Lifetime)",
-        desc: "Unlock native Excel (.xlsx) export, multi-table multi-sheet workbooks, auto column widths & numeric/currency cleaning forever.",
-        priceLabel: "$12.99",
-        priceId: "pri_01m8e9se8fd30qr9v8b56gcahy",
-        prefix: "TS",
-        salt: "LT_TS_2026_V1",
-        storeUrl: "https://chromewebstore.google.com/detail/apemhiljibgfmbhcdapepfpjflfklclo"
-      }
-    };
+const params = new URLSearchParams(window.location.search);
+const key = (params.get("product") || "snapfull").toLowerCase();
+const product = PRODUCTS[key] || PRODUCTS.snapfull;
 
-    const params = new URLSearchParams(window.location.search);
-    const key = (params.get("product") || "snapfull").toLowerCase();
-    const product = PRODUCTS[key] || PRODUCTS.snapfull;
+document.getElementById("prodName").textContent = product.name;
+document.getElementById("prodDesc").textContent = product.desc;
+document.getElementById("prodPrice").innerHTML = `${product.priceLabel} <span>one-time payment · no subscription</span>`;
 
-    document.getElementById("prodName").textContent = product.name;
-    document.getElementById("prodDesc").textContent = product.desc;
-    document.getElementById("prodPrice").innerHTML = `${product.priceLabel} <span>one-time payment · no subscription</span>`;
-    document.getElementById("storeLink").href = product.storeUrl;
+const storeLinkEl = document.getElementById("storeLink");
+storeLinkEl.href = product.storeUrl;
+storeLinkEl.textContent = product.storeLabel || "Open Chrome Web Store";
 
-    function openCheckout() {
-      Paddle.Checkout.open({
-        items: [{ priceId: product.priceId, quantity: 1 }]
-      });
+if (product.instruction) {
+  document.getElementById("successInstruction").textContent = product.instruction;
+}
+if (product.downloadUrl) {
+  const dl = document.getElementById("downloadZipLink");
+  dl.href = product.downloadUrl;
+  dl.classList.remove("hidden");
+}
+
+function openCheckout() {
+  if (!product.priceId || product.priceId.startsWith("REPLACE_WITH_")) {
+    alert("Checkout price ID is being finalized. Please email wzdhxcb679@gmail.com for instant access.");
+    return;
+  }
+  Paddle.Checkout.open({
+    items: [{ priceId: product.priceId, quantity: 1 }]
+  });
+}
+
+Paddle.Initialize({
+  token: "live_ee44f6b2c4be98a1628207dc81f",
+  eventCallback: function(event) {
+    if (event && event.name === "checkout.completed") {
+      const txnId = (event.data && event.data.transaction_id) || ("TXN-" + Date.now());
+      const code = generateLicenseCode(product.prefix, txnId, product.salt);
+      document.getElementById("licenseKeyOut").textContent = code;
+      document.getElementById("txnOut").textContent = txnId;
+      document.getElementById("buyBox").classList.add("hidden");
+      document.getElementById("successBox").classList.remove("hidden");
+      Paddle.Checkout.close();
     }
+  }
+});
 
-    Paddle.Initialize({
-      token: "live_ee44f6b2c4be98a1628207dc81f",
-      eventCallback: function(event) {
-        if (event && event.name === "checkout.completed") {
-          const txnId = (event.data && event.data.transaction_id) || ("TXN-" + Date.now());
-          const code = generateLicenseCode(product.prefix, txnId, product.salt);
-          document.getElementById("licenseKeyOut").textContent = code;
-          document.getElementById("txnOut").textContent = txnId;
-          document.getElementById("buyBox").classList.add("hidden");
-          document.getElementById("successBox").classList.remove("hidden");
-          Paddle.Checkout.close();
-        }
-      }
-    });
+document.getElementById("btnPay").addEventListener("click", openCheckout);
+document.getElementById("btnCopyKey").addEventListener("click", async () => {
+  const code = document.getElementById("licenseKeyOut").textContent;
+  await navigator.clipboard.writeText(code);
+  document.getElementById("btnCopyKey").textContent = "Copied!";
+});
 
-    document.getElementById("btnPay").addEventListener("click", openCheckout);
-    document.getElementById("btnCopyKey").addEventListener("click", async () => {
-      const code = document.getElementById("licenseKeyOut").textContent;
-      await navigator.clipboard.writeText(code);
-      document.getElementById("btnCopyKey").textContent = "Copied!";
-    });
-
-    // Auto-open Paddle checkout when arriving from extension with ?auto=1
-    if (params.get("auto") === "1") {
-      setTimeout(openCheckout, 350);
-    }
+if (params.get("auto") === "1") {
+  setTimeout(openCheckout, 350);
+}
   </script>
 </body>
 </html>

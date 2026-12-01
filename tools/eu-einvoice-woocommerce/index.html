@@ -650,7 +650,7 @@
       <div>© 2026 <a href="https://localtoolsstudio.xyz">LocalTools Studio</a> · All rights reserved.</div>
       <div>
         <a href="https://localtoolsstudio.xyz">Home</a> ·
-        <a href="mailto:support@localtoolsstudio.xyz">support@localtoolsstudio.xyz</a>
+        <a href="mailto:wzdhxcb679@gmail.com">wzdhxcb679@gmail.com</a>
       </div>
     </div>
     <p class="disclaimer" data-i18n="disclaimer">
@@ -663,26 +663,12 @@
 <!-- <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script> -->
 <script>
 (function () {
-  // === PADDLE BILLING CONFIG (Fill in when Pro Add-on ZIP is ready) ===
-  const PADDLE_CONFIG = {
-    clientToken: "",          // e.g. "live_xxxxxxxxxxxxxxxxx"
-    priceSingleSite: "",      // e.g. "pri_01xxxxxxxxxxxxxxxxx" (€59)
-    priceAgency5: ""          // e.g. "pri_01yyyyyyyyyyyyyyyyy" (€129)
-  };
-
-  if (window.Paddle && PADDLE_CONFIG.clientToken) {
-    window.Paddle.Initialize({ token: PADDLE_CONFIG.clientToken });
-  }
-
+  // === REDIRECT TO UNIFIED LOCALTOOLS STUDIO CHECKOUT ===
   document.querySelectorAll("[data-checkout]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const tier = btn.getAttribute("data-checkout");
-      const priceId = tier === "agency" ? PADDLE_CONFIG.priceAgency5 : PADDLE_CONFIG.priceSingleSite;
-      if (window.Paddle && PADDLE_CONFIG.clientToken && priceId) {
-        window.Paddle.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }] });
-      } else {
-        alert("LocalTools EU E-Invoice Pro Add-on checkout is opening soon. Email support@localtoolsstudio.xyz for early access.");
-      }
+      const productSlug = tier === "agency" ? "einvoice5" : "einvoice";
+      window.location.href = "https://localtoolsstudio.xyz/checkout.html?product=" + productSlug + "&auto=1";
     });
   });
 
