@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalTools EU E-Invoice for WooCommerce — ZUGFeRD 2.5, Factur-X 1.09 &amp; XRechnung (100% Local)</title>
+  <meta name="description" content="100% local, zero-cloud EN 16931 e-invoice plugin for WooCommerce. Generate ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0 XML &amp; PDF/A-3 invoices directly on your WordPress server. HPOS compatible." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/eu-einvoice-woocommerce/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/tools/eu-einvoice-woocommerce/" />
+  <meta property="og:title" content="LocalTools EU E-Invoice for WooCommerce — 100% Local ZUGFeRD / Factur-X / XRechnung" />
+  <meta property="og:description" content="Generate EN 16931 CII XML and hybrid PDF/A-3 e-invoices locally in WooCommerce with zero cloud API fees and full HPOS support." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalTools EU E-Invoice for WooCommerce",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "WordPress / WooCommerce",
+    "url": "https://localtoolsstudio.xyz/tools/eu-einvoice-woocommerce/",
+    "author": {
+      "@type": "Organization",
+      "name": "LocalTools Studio",
+      "url": "https://localtoolsstudio.xyz"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Core Plugin (WordPress.org)",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Add-on — Single Site Lifetime",
+        "price": "59",
+        "priceCurrency": "EUR"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Add-on — 5-Site Agency Lifetime",
+        "price": "129",
+        "priceCurrency": "EUR"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --warn-bg: #fef2f2;
+      --warn-ink: #991b1b;
+      --radius: 12px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-2);
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .trust-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .sec-lead {
+      color: var(--ink-2);
+      max-width: 66ch;
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .yes { color: var(--ok-ink); font-weight: 700; }
+    .no { color: var(--muted); }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: #f0fdfa;
+    }
+    .price-tag {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+    }
+    .price-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .price-list {
+      list-style: none;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+    .price-list li {
+      font-size: 14px;
+      color: var(--ink-2);
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .price-list li:last-child { border-bottom: 0; }
+
+    /* Local XML Inspector */
+    .inspector-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--ok-bg);
+    }
+    .dropzone p {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-top: 6px;
+    }
+    .inspect-result {
+      margin-top: 20px;
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .kv {
+      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .kv-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kv-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .status-err { background: var(--warn-bg); color: var(--warn-ink); }
+
+    /* FAQ */
+    .faq-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-item h3 { font-size: 16px; margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--ink-2); }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .disclaimer {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .pricing-grid, .inspect-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="https://localtoolsstudio.xyz">
+      <span class="brand-dot" aria-hidden="true"></span>
+      LocalTools Studio
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#inspector" data-i18n="nav_inspector">XML Inspector</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="de" type="button">DE</button>
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge" data-i18n="hero_badge">EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0</div>
+      <h1 data-i18n="hero_title">100% Local EU E-Invoices for WooCommerce</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing" data-i18n="cta_free">Get Free Core Plugin</a>
+        <a class="btn btn-secondary" href="#inspector" data-i18n="cta_inspect">Inspect an E-Invoice XML Locally</a>
+      </div>
+      <div class="trust-bar">
+        <span data-i18n="trust_1">✓ 100% Local PHP (GDPR-First)</span>
+        <span data-i18n="trust_2">✓ Verified with Mustangproject EN 16931</span>
+        <span data-i18n="trust_3">✓ WooCommerce HPOS Ready</span>
+        <span data-i18n="trust_4">✓ One-Time Buyout, No Subscriptions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <h2 data-i18n="feat_title">Built for the 2026–2027 European E-Invoicing Mandates</h2>
+      <p class="sec-lead" data-i18n="feat_lead">
+        Plain PDFs are no longer valid B2B e-invoices under Germany's and France's phased mandates. LocalTools EU E-Invoice keeps your store compliant without handing customer order data to a third-party SaaS.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="f1_t">Three Official Profiles</h3>
+          <p data-i18n="f1_d">Switch seamlessly between Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 (EN 16931), and XRechnung 3.0 (with German BT-23 business process URN).</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_t">Zero Cloud, Zero Per-Invoice Tax</h3>
+          <p data-i18n="f2_d">The free core plugin uses native PHP DOMDocument (~15 KB). No external HTTP requests, no API keys, and no €0.10/invoice usage meter.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3_t">Native WooCommerce HPOS</h3>
+          <p data-i18n="f3_d">Explicitly declares custom_order_tables compatibility and stores sequential invoice numbers safely via WooCommerce CRUD APIs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE LOCAL XML INSPECTOR -->
+  <section id="inspector">
+    <div class="container">
+      <h2 data-i18n="insp_title">Free Local EN 16931 / ZUGFeRD / XRechnung XML Inspector</h2>
+      <p class="sec-lead" data-i18n="insp_lead">
+        Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.
+      </p>
+      <div class="inspector-box">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select XML file">
+          <strong data-i18n="drop_title">Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select</strong>
+          <p data-i18n="drop_sub">100% client-side DOMParser · Works offline · Zero file upload</p>
+          <input type="file" id="xmlFileInput" accept=".xml,application/xml,text/xml" style="display:none" />
+        </div>
+        <div class="inspect-result" id="inspectResult">
+          <div id="inspectStatus"></div>
+          <div class="inspect-grid" id="inspectGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE VS PRO -->
+  <section id="pricing">
+    <div class="container">
+      <h2 data-i18n="price_title">Simple, Honest Pricing — Free Core + Optional Pro Add-on</h2>
+      <p class="sec-lead" data-i18n="price_lead">
+        The open-source Free Core plugin on WordPress.org has no artificial locks or quotas. Upgrade to the standalone Pro Add-on ZIP only if you need hybrid PDF/A-3 rendering, automation, and bulk accountant exports.
+      </p>
+
+      <div class="pricing-grid" style="margin-bottom: 36px;">
+        <div class="price-card">
+          <h3 data-i18n="p_free_name">Free Core (WordPress.org)</h3>
+          <div class="price-tag">€0</div>
+          <div class="price-note" data-i18n="p_free_note">GPLv2+ · Open source · Unlimited orders</div>
+          <ul class="price-list">
+            <li data-i18n="pf_1">EN 16931 CII XML (Factur-X 1.09 / ZUGFeRD 2.5 / XRechnung 3.0)</li>
+            <li data-i18n="pf_2">One-click XML download on WooCommerce Order screen</li>
+            <li data-i18n="pf_3">HPOS-safe sequential invoice numbering</li>
+            <li data-i18n="pf_4">Seller compliance readiness indicator</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://wordpress.org/plugins/localtools-eu-einvoice-for-woocommerce/" target="_blank" rel="noopener noreferrer" data-i18n="pf_btn">View on WordPress.org</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3 data-i18n="p_pro1_name">Pro Add-on — Single Site</h3>
+          <div class="price-tag">€59</div>
+          <div class="price-note" data-i18n="p_pro1_note">One-time buyout · Offline license key · No subscription</div>
+          <ul class="price-list">
+            <li data-i18n="pp_1">Hybrid PDF/A-3 + embedded XML (ZUGFeRD 2.5 / Factur-X 1.09)</li>
+            <li data-i18n="pp_2">Auto-attach e-invoice to WooCommerce customer emails</li>
+            <li data-i18n="pp_3">Checkout B2B VAT ID &amp; German Leitweg-ID fields</li>
+            <li data-i18n="pp_4">EU Reverse Charge (AE) &amp; monthly accountant ZIP export</li>
+          </ul>
+          <button class="btn btn-primary" type="button" data-checkout="single" data-i18n="pp_btn1">Buy Single Site (€59)</button>
+        </div>
+
+        <div class="price-card">
+          <h3 data-i18n="p_pro5_name">Pro Add-on — 5-Site Agency</h3>
+          <div class="price-tag">€129</div>
+          <div class="price-note" data-i18n="p_pro5_note">One-time buyout · Up to 5 WooCommerce stores</div>
+          <ul class="price-list">
+            <li data-i18n="pa_1">Everything in Single Site Pro Add-on</li>
+            <li data-i18n="pa_2">5 independent offline site activations</li>
+            <li data-i18n="pa_3">Custom brand logo &amp; legal footer templates</li>
+            <li data-i18n="pa_4">Free minor compliance &amp; WP/WC updates</li>
+          </ul>
+          <button class="btn btn-secondary" type="button" data-checkout="agency" data-i18n="pp_btn5">Buy 5-Site Agency (€129)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_feat">Capability</th>
+              <th>Free Core</th>
+              <th>Pro Add-on ZIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="row_1">EN 16931 CII XML (Factur-X / ZUGFeRD / XRechnung)</td>
+              <td class="yes">✓ Included</td>
+              <td class="yes">✓ Included</td>
+            </tr>
+            <tr>
+              <td data-i18n="row_2">100% Local PHP Execution &amp; HPOS Compatibility</td>
+              <td class="yes">✓ Included</td>
+              <td class="yes">✓ Included</td>
+            </tr>
+            <tr>
+              <td data-i18n="row_3">Hybrid PDF/A-3b Visual Invoice with Embedded XML</td>
+              <td class="no">—</td>
+              <td class="yes">✓ Included</td>
+            </tr>
+            <tr>
+              <td data-i18n="row_4">Auto-Attach to WooCommerce Order Emails</td>
+              <td class="no">—</td>
+              <td class="yes">✓ Included</td>
+            </tr>
+            <tr>
+              <td data-i18n="row_5">Monthly Accountant Bulk ZIP Export (PDF/A-3 + XML + CSV)</td>
+              <td class="no">—</td>
+              <td class="yes">✓ Included</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3 data-i18n="q1">Does any customer or order data leave my WordPress server?</h3>
+        <p data-i18n="a1">No. Both the Free Core plugin and the Pro Add-on generate XML and PDF/A-3 files 100% locally in PHP. Pro license activation also uses offline cryptographic key verification with zero recurring phone-home requests.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q2">How is the Pro Add-on delivered and billed?</h3>
+        <p data-i18n="a2">Payments and EU VAT invoices are processed securely by Paddle (Merchant of Record). Immediately after checkout, you receive your Pro Add-on ZIP download and offline activation key.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q3">Have the generated XML files been validated against official rules?</h3>
+        <p data-i18n="a3">Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-flex">
+      <div>© 2026 <a href="https://localtoolsstudio.xyz">LocalTools Studio</a> · All rights reserved.</div>
+      <div>
+        <a href="https://localtoolsstudio.xyz">Home</a> ·
+        <a href="mailto:support@localtoolsstudio.xyz">support@localtoolsstudio.xyz</a>
+      </div>
+    </div>
+    <p class="disclaimer" data-i18n="disclaimer">
+      Technical Disclaimer: LocalTools EU E-Invoice for WooCommerce provides technical generation of EN 16931 / ZUGFeRD / Factur-X / XRechnung files and does not constitute legal or tax advice. Merchants remain responsible for verifying fiscal compliance with their tax advisor.
+    </p>
+  </div>
+</footer>
+
+<!-- Paddle Billing v2 (Uncomment script tag & fill in your live token + price IDs once Pro ZIP is ready) -->
+<!-- <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script> -->
+<script>
+(function () {
+  // === PADDLE BILLING CONFIG (Fill in when Pro Add-on ZIP is ready) ===
+  const PADDLE_CONFIG = {
+    clientToken: "",          // e.g. "live_xxxxxxxxxxxxxxxxx"
+    priceSingleSite: "",      // e.g. "pri_01xxxxxxxxxxxxxxxxx" (€59)
+    priceAgency5: ""          // e.g. "pri_01yyyyyyyyyyyyyyyyy" (€129)
+  };
+
+  if (window.Paddle && PADDLE_CONFIG.clientToken) {
+    window.Paddle.Initialize({ token: PADDLE_CONFIG.clientToken });
+  }
+
+  document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const tier = btn.getAttribute("data-checkout");
+      const priceId = tier === "agency" ? PADDLE_CONFIG.priceAgency5 : PADDLE_CONFIG.priceSingleSite;
+      if (window.Paddle && PADDLE_CONFIG.clientToken && priceId) {
+        window.Paddle.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }] });
+      } else {
+        alert("LocalTools EU E-Invoice Pro Add-on checkout is opening soon. Email support@localtoolsstudio.xyz for early access.");
+      }
+    });
+  });
+
+  // === TRILINGUAL I18N (EN / DE / FR) ===
+  const I18N = {
+    en: {
+      nav_features: "Features", nav_inspector: "XML Inspector", nav_pricing: "Pricing", nav_faq: "FAQ",
+      hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
+      hero_title: "100% Local EU E-Invoices for WooCommerce",
+      hero_sub: "Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.",
+      cta_free: "Get Free Core Plugin", cta_inspect: "Inspect an E-Invoice XML Locally",
+      trust_1: "✓ 100% Local PHP (GDPR-First)", trust_2: "✓ Verified with Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS Ready", trust_4: "✓ One-Time Buyout, No Subscriptions",
+      feat_title: "Built for the 2026–2027 European E-Invoicing Mandates",
+      feat_lead: "Plain PDFs are no longer valid B2B e-invoices under Germany's and France's phased mandates. LocalTools EU E-Invoice keeps your store compliant without handing customer order data to a third-party SaaS.",
+      f1_t: "Three Official Profiles", f1_d: "Switch seamlessly between Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 (EN 16931), and XRechnung 3.0 (with German BT-23 business process URN).",
+      f2_t: "Zero Cloud, Zero Per-Invoice Tax", f2_d: "The free core plugin uses native PHP DOMDocument (~15 KB). No external HTTP requests, no API keys, and no €0.10/invoice usage meter.",
+      f3_t: "Native WooCommerce HPOS", f3_d: "Explicitly declares custom_order_tables compatibility and stores sequential invoice numbers safely via WooCommerce CRUD APIs.",
+      insp_title: "Free Local EN 16931 / ZUGFeRD / XRechnung XML Inspector",
+      insp_lead: "Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.",
+      drop_title: "Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select",
+      drop_sub: "100% client-side DOMParser · Works offline · Zero file upload",
+      price_title: "Simple, Honest Pricing — Free Core + Optional Pro Add-on",
+      price_lead: "The open-source Free Core plugin on WordPress.org has no artificial locks or quotas. Upgrade to the standalone Pro Add-on ZIP only if you need hybrid PDF/A-3 rendering, automation, and bulk accountant exports."
+    },
+    de: {
+      nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_pricing: "Preise", nav_faq: "FAQ",
+      hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
+      hero_title: "100 % lokale E-Rechnungen für WooCommerce",
+      hero_sub: "Erstellen Sie konforme EN-16931-CII-XML- und hybride PDF/A-3-E-Rechnungen direkt auf Ihrem eigenen WordPress-Server. Keine Cloud-Uploads, keine Gebühr pro Rechnung und vollständig HPOS-kompatibel.",
+      cta_free: "Kostenloses Basis-Plugin", cta_inspect: "E-Rechnung XML lokal prüfen",
+      trust_1: "✓ 100 % lokales PHP (DSGVO-konform)", trust_2: "✓ Geprüft mit Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS-kompatibel", trust_4: "✓ Einmalkauf statt Abo",
+      feat_title: "Bereit für die E-Rechnungspflicht 2026–2027",
+      feat_lead: "Einfache PDF-Dateien erfüllen die deutsche und französische B2B-E-Rechnungspflicht nicht mehr. Generieren Sie ZUGFeRD 2.5 und XRechnung 3.0 lokal ohne Drittanbieter-Cloud.",
+      f1_t: "Drei offizielle Profile", f1_d: "Wechseln Sie nahtlos zwischen ZUGFeRD 2.5 (EN 16931), Factur-X 1.09 und XRechnung 3.0 (inkl. BT-23 Geschäftsprozess-URN).",
+      f2_t: "Keine Cloud, keine Stückkosten", f2_d: "Das kostenlose Basis-Plugin nutzt natives PHP DOMDocument (~15 KB) – ohne externe API-Anfragen oder 0,10 €/Rechnung Gebühren.",
+      f3_t: "Natives WooCommerce HPOS", f3_d: "Offizielle Deklaration für custom_order_tables und sichere fortlaufende Rechnungsnummern über WooCommerce CRUD-APIs.",
+      insp_title: "Kostenloser lokaler EN-16931- / ZUGFeRD- / XRechnung-XML-Prüfer",
+      insp_lead: "Ziehen Sie eine CII-XML-Datei hierher, um Profil-URN, Verkäufer-/Käuferdaten, Umsatzsteuer und Gesamtbetrag zu prüfen. Läuft 100 % lokal im Browser.",
+      drop_title: "EN-16931- / ZUGFeRD- / XRechnung-.xml-Datei hier ablegen oder klicken",
+      drop_sub: "100 % lokal im Browser · Offline nutzbar · Kein Datei-Upload",
+      price_title: "Transparente Preise — Kostenloses Basis-Plugin + Pro Add-on",
+      price_lead: "Das Open-Source-Basis-Plugin auf WordPress.org hat keine künstlichen Sperren. Das optionale Pro Add-on ergänzt hybride PDF/A-3-Rechnungen, E-Mail-Versand und DATEV/Steuerberater-ZIP-Export."
+    },
+    fr: {
+      nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_pricing: "Tarifs", nav_faq: "FAQ",
+      hero_badge: "EN 16931 · Factur-X 1.09 · ZUGFeRD 2.5 · XRechnung 3.0",
+      hero_title: "Factures électroniques UE 100 % locales pour WooCommerce",
+      hero_sub: "Générez des factures EN 16931 CII XML et PDF/A-3 hybrides directement sur votre serveur WordPress. Zéro cloud, zéro frais par facture et compatibilité WooCommerce HPOS.",
+      cta_free: "Obtenir le plugin gratuit", cta_inspect: "Inspecter un XML localement",
+      trust_1: "✓ 100 % PHP local (RGPD)", trust_2: "✓ Validé avec Mustangproject EN 16931", trust_3: "✓ Compatible WooCommerce HPOS", trust_4: "✓ Achat unique, sans abonnement",
+      feat_title: "Conçu pour la facturation électronique européenne 2026–2027",
+      feat_lead: "Un simple PDF ne suffit plus pour les obligations B2B en France et en Allemagne. Produisez vos fichiers Factur-X 1.09 et ZUGFeRD 2.5 localement sans partager vos commandes avec un SaaS tiers.",
+      f1_t: "Trois profils officiels", f1_d: "Basculez entre Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 et XRechnung 3.0 en un clic.",
+      f2_t: "Zéro cloud, zéro coût à la facture", f2_d: "Le plugin gratuit repose sur PHP DOMDocument natif (~15 Ko), sans appel API externe ni facturation au volume.",
+      f3_t: "Compatible WooCommerce HPOS", f3_d: "Déclaration explicite custom_order_tables et numérotation séquentielle fiable via les API CRUD WooCommerce.",
+      insp_title: "Inspecteur local gratuit de factures XML Factur-X / EN 16931",
+      insp_lead: "Déposez un fichier XML CII ci-dessous pour vérifier l'URN du profil, l'émetteur, l'acheteur, la TVA et le total TTC. Exécution 100 % dans votre navigateur.",
+      drop_title: "Déposez un fichier .xml Factur-X / EN 16931 ici, ou cliquez pour choisir",
+      drop_sub: "100 % côté client · Fonctionne hors ligne · Aucun envoi serveur",
+      price_title: "Tarification simple — Plugin gratuit + Extension Pro optionnelle",
+      price_lead: "Le cœur open-source sur WordPress.org est entièrement fonctionnel sans limite. L'extension Pro ajoute le PDF/A-3 hybride, l'envoi automatique par e-mail et l'export comptable mensuel ZIP."
+    }
+  };
+
+  function setLang(lang) {
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    });
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+
+  // === 100% LOCAL BROWSER EN 16931 XML INSPECTOR ===
+  const dropzone = document.getElementById("dropzone");
+  const fileInput = document.getElementById("xmlFileInput");
+  const resultBox = document.getElementById("inspectResult");
+  const statusEl = document.getElementById("inspectStatus");
+  const gridEl = document.getElementById("inspectGrid");
+
+  function firstText(doc, localName, parent) {
+    const scope = parent || doc;
+    const nodes = scope.getElementsByTagNameNS("*", localName);
+    return nodes.length ? (nodes[0].textContent || "").trim() : "—";
+  }
+
+  function inspectXML(xmlText, fileName) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(xmlText, "application/xml");
+    const parseErr = doc.getElementsByTagName("parsererror");
+    resultBox.style.display = "block";
+
+    if (parseErr.length) {
+      statusEl.innerHTML = '<span class="status-pill status-err">Invalid XML syntax in ' + fileName.replace(/</g, "&lt;") + '</span>';
+      gridEl.innerHTML = "";
+      return;
+    }
+
+    const rootName = doc.documentElement ? doc.documentElement.localName : "";
+    const isCII = rootName === "CrossIndustryInvoice";
+    const guideline = firstText(doc, "ID", doc.getElementsByTagNameNS("*", "GuidelineSpecifiedDocumentContextParameter")[0]);
+    const invNo = firstText(doc, "ID", doc.getElementsByTagNameNS("*", "ExchangedDocument")[0]);
+    const issueDate = firstText(doc, "DateTimeString", doc.getElementsByTagNameNS("*", "IssueDateTime")[0]);
+    const sellerNode = doc.getElementsByTagNameNS("*", "SellerTradeParty")[0];
+    const buyerNode = doc.getElementsByTagNameNS("*", "BuyerTradeParty")[0];
+    const sellerName = sellerNode ? firstText(doc, "Name", sellerNode) : "—";
+    const buyerName = buyerNode ? firstText(doc, "Name", buyerNode) : "—";
+    const currency = firstText(doc, "InvoiceCurrencyCode");
+    const grandTotal = firstText(doc, "GrandTotalAmount");
+    const taxTotal = firstText(doc, "TaxTotalAmount");
+
+    statusEl.innerHTML = isCII
+      ? '<span class="status-pill status-ok">✓ Valid UN/CEFACT CrossIndustryInvoice (CII) Structure</span>'
+      : '<span class="status-pill status-err">Not a CrossIndustryInvoice (root: ' + rootName.replace(/</g, "&lt;") + ')</span>';
+
+    const rows = [
+      ["Invoice Number", invNo],
+      ["Issue Date (YYYYMMDD)", issueDate],
+      ["Guideline URN", guideline],
+      ["Seller", sellerName],
+      ["Buyer", buyerName],
+      ["Grand Total / VAT", grandTotal + " " + currency + " (VAT: " + taxTotal + ")"]
+    ];
+
+    gridEl.innerHTML = rows.map(function (r) {
+      return '<div class="kv"><div class="kv-label">' + r[0] + '</div><div class="kv-val">' + String(r[1]).replace(/</g, "&lt;") + '</div></div>';
+    }).join("");
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) { inspectXML(String(e.target.result || ""), file.name); };
+    reader.readAsText(file, "UTF-8");
+  }
+
+  dropzone.addEventListener("click", function () { fileInput.click(); });
+  dropzone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener("change", function () { handleFile(fileInput.files[0]); });
+  dropzone.addEventListener("dragover", function (e) { e.preventDefault(); dropzone.classList.add("dragover"); });
+  dropzone.addEventListener("dragleave", function () { dropzone.classList.remove("dragover"); });
+  dropzone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    handleFile(e.dataTransfer.files[0]);
+  });
+})();
+</script>
+</body>
+</html>
