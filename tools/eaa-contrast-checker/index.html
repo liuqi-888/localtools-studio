@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free EAA 2026 Color Contrast &amp; WCAG 2.2 AA/AAA Checker — LocalTools Studio</title>
+  <meta name="description" content="100% offline WCAG 2.2 AA/AAA color contrast checker using exact EN 301 549 relative luminance, one-click compliant color suggestions, and an interactive EAA 2026 12-point launch checklist." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/eaa-contrast-checker/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/tools/eaa-contrast-checker/" />
+  <meta property="og:title" content="Free EAA 2026 Color Contrast &amp; WCAG 2.2 AA/AAA Checker — LocalTools Studio" />
+  <meta property="og:description" content="Compute exact WCAG 2.2 relative luminance contrast ratios offline, get one-click AA/AAA color fixes, and verify your site against the EAA 2026 12-point checklist." />
+  <link rel="stylesheet" href="../../style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EAA 2026 Color Contrast & WCAG 2.2 Checker",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (100% Client-Side Browser)",
+    "url": "https://localtoolsstudio.xyz/tools/eaa-contrast-checker/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "LocalTools Studio",
+      "url": "https://localtoolsstudio.xyz"
+    }
+  }
+  </script>
+  <style>
+    .container { max-width: 1020px; }
+    nav { flex-wrap: wrap; gap: 14px; }
+    .nav-links { flex-wrap: wrap; gap: 16px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .tool-shell {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin: 28px 0 36px;
+    }
+    .panel {
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 24px;
+      background: #F8FAFC;
+    }
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+    .picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .picker-wrap input[type="color"] {
+      width: 36px;
+      height: 32px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .picker-wrap input[type="text"] {
+      width: 100%;
+      border: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F172A;
+      background: transparent;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .err-msg {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #B91C1C;
+      margin-top: 4px;
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #F1F5F9; border-color: #94A3B8; }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ratio-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ratio-num {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+    }
+    .preview-box {
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 16px;
+    }
+    .preview-ui {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 2px solid currentColor;
+    }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .check-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .check-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .check-req {
+      font-size: 11.5px;
+      color: #475569;
+    }
+    .status-pill {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-pass { background: #CCFBF1; color: #115E59; }
+    .status-fail { background: #FEE2E2; color: #991B1B; }
+    .suggest-box {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .suggest-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0F172A;
+      cursor: pointer;
+    }
+    .swatch-btn:hover { border-color: #0F766E; background: #F0FDFA; }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+    .checklist-section {
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 24px;
+      background: #FFFFFF;
+      margin: 28px 0;
+    }
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0F766E;
+      transition: width 0.2s ease;
+    }
+    .checklist-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .cl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      background: #F8FAFC;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: #0F172A;
+    }
+    .cl-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #0F766E;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .cl-item small {
+      display: block;
+      color: #475569;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .cta-banner {
+      border: 2px solid #0F766E;
+      background: #F0FDFA;
+      border-radius: 14px;
+      padding: 26px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-banner h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      color: #0F172A;
+    }
+    .cta-banner p {
+      margin: 0;
+      color: #334155;
+      font-size: 14.5px;
+    }
+    @media (max-width: 640px) {
+      .color-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../../index.html" class="brand" style="display:inline-flex;align-items:center;gap:10px;">
+        <img src="/favicon.svg" alt="LocalTools Studio" width="26" height="26" style="border-radius:6px;display:block;" />
+        <span>LocalTools Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer" style="color:#0F766E;font-weight:700;">A11y Monitor</a>
+        <a href="../index.html" style="color:#0F766E;font-weight:700;">Free Offline Tools</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../refund.html">Refund Policy</a>
+      </div>
+    </nav>
+
+    <span class="tag">100% Offline · EN 301 549 &amp; WCAG 2.2</span>
+    <h1>EAA 2026 Color Contrast &amp; WCAG 2.2 Self-Check Tool</h1>
+    <p class="subtitle">Verify exact WCAG 2.2 AA / AAA color contrast ratios locally using the official relative luminance formula, fix failing combinations in one click, and run through our 12-point European Accessibility Act launch checklist.</p>
+
+    <main>
+      <section class="tool-shell" aria-label="WCAG 2.2 Color Contrast Checker">
+        <div class="panel">
+          <h2 style="margin-top:0;">1. Foreground &amp; Background Colors</h2>
+          <div class="color-row">
+            <div class="field">
+              <label for="fgHex">Foreground (Text / UI)</label>
+              <div class="picker-wrap">
+                <input type="color" id="fgPicker" aria-label="Pick foreground color" value="#0F766E" />
+                <input type="text" id="fgHex" value="#0F766E" maxlength="7" spellcheck="false" autocomplete="off" />
+              </div>
+              <div class="err-msg" id="fgErr" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="bgHex">Background Color</label>
+              <div class="picker-wrap">
+                <input type="color" id="bgPicker" aria-label="Pick background color" value="#FFFFFF" />
+                <input type="text" id="bgHex" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off" />
+              </div>
+              <div class="err-msg" id="bgErr" role="alert"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btnSwap" class="btn-sm">⇄ Swap Colors</button>
+          </div>
+
+          <div class="preset-row" aria-label="Sample color presets">
+            <button type="button" class="btn-sm" data-fg="#0F766E" data-bg="#FFFFFF">Brand Teal (#0F766E / #FFF)</button>
+            <button type="button" class="btn-sm" data-fg="#777777" data-bg="#FFFFFF">Failing Gray (#777 / #FFF)</button>
+            <button type="button" class="btn-sm" data-fg="#767676" data-bg="#FFFFFF">Threshold AA (#767676 / #FFF)</button>
+            <button type="button" class="btn-sm" data-fg="#F8FAFC" data-bg="#0F172A">Dark Slate (#F8FAFC / #0F172A)</button>
+          </div>
+
+          <div class="preview-box" id="previewBox" style="margin-top:16px;">
+            <div style="font-size:16px;font-weight:400;margin-bottom:6px;">Normal Text (16px) — Minimum 4.5:1 required for WCAG 2.2 AA compliance.</div>
+            <div style="font-size:24px;font-weight:700;line-height:1.3;">Large Text (24px Bold) — Minimum 3.0:1 required for AA.</div>
+            <div class="preview-ui">UI Component Border &amp; Focus Target (3.0:1)</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ratio-hero">
+            <div>
+              <h2 style="margin:0 0 4px;">Contrast Ratio</h2>
+              <span style="font-size:13px;color:#475569;">Exact WCAG 2.2 Relative Luminance (sRGB 0.04045)</span>
+            </div>
+            <div class="ratio-num" id="ratioValue" data-testid="contrast-ratio">5.47 : 1</div>
+          </div>
+
+          <div class="checks-grid">
+            <div class="check-card">
+              <span class="check-title">Normal Text · AA</span>
+              <span class="check-req">Requires ≥ 4.50 : 1 (SC 1.4.3)</span>
+              <span class="status-pill status-pass" id="badgeNormalAA">PASS</span>
+            </div>
+            <div class="check-card">
+              <span class="check-title">Normal Text · AAA</span>
+              <span class="check-req">Requires ≥ 7.00 : 1 (SC 1.4.6)</span>
+              <span class="status-pill status-fail" id="badgeNormalAAA">FAIL</span>
+            </div>
+            <div class="check-card">
+              <span class="check-title">Large Text · AA</span>
+              <span class="check-req">Requires ≥ 3.00 : 1 (≥18pt / 14pt bold)</span>
+              <span class="status-pill status-pass" id="badgeLargeAA">PASS</span>
+            </div>
+            <div class="check-card">
+              <span class="check-title">Large Text · AAA</span>
+              <span class="check-req">Requires ≥ 4.50 : 1 (SC 1.4.6)</span>
+              <span class="status-pill status-pass" id="badgeLargeAAA">PASS</span>
+            </div>
+            <div class="check-card">
+              <span class="check-title">UI &amp; Graphics · AA</span>
+              <span class="check-req">Requires ≥ 3.00 : 1 (SC 1.4.11)</span>
+              <span class="status-pill status-pass" id="badgeUI">PASS</span>
+            </div>
+          </div>
+
+          <div class="suggest-box">
+            <div class="suggest-title">One-Click Compliant Color Suggestions</div>
+            <p id="suggestDesc" style="font-size:13px;color:#475569;margin-bottom:10px;">Apply the nearest hue-matched alternative to pass AA or AAA immediately:</p>
+            <div class="swatch-list" id="swatchList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="checklist-section" aria-label="EAA 2026 12-Point Launch Checklist">
+        <div class="checklist-head">
+          <div>
+            <h2 style="margin:0 0 4px;">2. EAA 2026 Website Launch 12-Item Interactive Checklist</h2>
+            <p style="margin:0;font-size:14px;color:#475569;">Essential EN 301 549 / WCAG 2.2 AA requirements before going live in the EU. Saved locally in your browser.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <strong id="checklistProgress" style="font-size:14.5px;color:#0F766E;">0 / 12 completed</strong>
+            <button type="button" id="btnResetChecklist" class="btn-sm">Reset Checklist</button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="checklist-items" id="checklistContainer"></div>
+      </section>
+
+      <section class="cta-banner" aria-label="Automated EAA Monitoring">
+        <div style="max-width:620px;">
+          <h2>Want automated weekly WCAG 2.2 scans &amp; a hosted EU Accessibility Statement for your whole site?</h2>
+          <p>Run headless Chromium + axe-core checks every week, get instant regression email alerts, and embed a live compliance badge with <strong>LocalTools A11y Monitor</strong>.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer" class="btn">Start Free Monitoring →</a>
+          <a href="https://a11y.localtoolsstudio.xyz/statement/localtools-studio" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0F172A;">Live Demo Statement</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span>© 2026 LocalTools Studio. All rights reserved.</span>
+        <a href="https://a11y.localtoolsstudio.xyz/statement/localtools-studio" target="_blank" rel="noopener noreferrer"><img src="https://a11y.localtoolsstudio.xyz/badge/localtools-studio.svg" alt="EAA WCAG 2.2 AA Monitored by LocalTools A11y Monitor" height="28" style="vertical-align:middle;" /></a>
+      </div>
+      <div>
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Free Offline Tools</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms of Service</a>
+        <a href="../../refund.html">Refund Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    const CHECKLIST_KEY = "eaa2026_checklist_v1";
+    const CHECKLIST_ITEMS = [
+      { title: "Text & UI Color Contrast", detail: "Normal text ≥ 4.5:1, large text & UI components ≥ 3.0:1 (WCAG 1.4.3 / 1.4.11)." },
+      { title: "Meaningful Image Alt Text", detail: "All informative images have descriptive alt text; decorative images use alt=\"\" (WCAG 1.1.1)." },
+      { title: "Logical Heading Structure", detail: "Single clear <h1> and sequential H2–H6 levels without skipped tiers (WCAG 1.3.1)." },
+      { title: "Full Keyboard Navigation", detail: "Every menu, modal, accordion, and form works cleanly with Tab, Enter, Space, and Esc (WCAG 2.1.1)." },
+      { title: "Visible Focus Indicators", detail: "High-contrast :focus-visible outline never hidden by outline: none (WCAG 2.4.7)." },
+      { title: "Skip Link & Landmarks", detail: "Include a Skip-to-Content link and semantic <main>, <nav>, <header>, <footer> landmarks (WCAG 2.4.1)." },
+      { title: "Labeled Form Controls & Errors", detail: "Every input has a visible <label> and clear error instructions tied via aria-describedby (WCAG 3.3.1 / 3.3.2)." },
+      { title: "Descriptive Links & Buttons", detail: "Avoid vague \"click here\" links; icon buttons have accessible aria-label text (WCAG 2.4.4 / 4.1.2)." },
+      { title: "Language & Unique Page Titles", detail: "Set valid <html lang=\"...\"> and descriptive unique <title> per page (WCAG 2.4.2 / 3.1.1)." },
+      { title: "Responsive Reflow at 320px", detail: "No horizontal scrolling or overlapping text at 400% zoom or 320px viewport (WCAG 1.4.10)." },
+      { title: "Minimum 24×24px Target Size", detail: "Interactive buttons and links meet WCAG 2.2 AA minimum touch/pointer target spacing (SC 2.5.8)." },
+      { title: "EU Accessibility Statement & Monitoring", detail: "Publish an EN 301 549 statement with feedback contact and run regular regression checks." }
+    ];
+
+    const fgPicker = document.getElementById("fgPicker");
+    const bgPicker = document.getElementById("bgPicker");
+    const fgHex = document.getElementById("fgHex");
+    const bgHex = document.getElementById("bgHex");
+    const fgErr = document.getElementById("fgErr");
+    const bgErr = document.getElementById("bgErr");
+    const previewBox = document.getElementById("previewBox");
+    const ratioValue = document.getElementById("ratioValue");
+    const swatchList = document.getElementById("swatchList");
+    const suggestDesc = document.getElementById("suggestDesc");
+
+    let state = { fg: "#0F766E", bg: "#FFFFFF" };
+
+    function normalizeHex(raw) {
+      const s = String(raw || "").trim().replace(/^#/, "");
+      if (/^[0-9a-fA-F]{3}$/.test(s)) {
+        return "#" + s.split("").map((ch) => ch + ch).join("").toUpperCase();
+      }
+      if (/^[0-9a-fA-F]{6}$/.test(s)) {
+        return "#" + s.toUpperCase();
+      }
+      return null;
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.slice(1);
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+
+    function relativeLuminance(rgb) {
+      const toLin = (c) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(rgb.r) + 0.7152 * toLin(rgb.g) + 0.0722 * toLin(rgb.b);
+    }
+
+    function contrastRatio(fgRgb, bgRgb) {
+      const l1 = relativeLuminance(fgRgb);
+      const l2 = relativeLuminance(bgRgb);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function rgbToHsl(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+          case gn: h = (bn - rn) / d + 2; break;
+          case bn: h = (rn - gn) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h, s, l };
+    }
+
+    function hslToRgb(h, s, l) {
+      if (s === 0) {
+        const v = Math.round(l * 255);
+        return { r: v, g: v, b: v };
+      }
+      const hue2rgb = (p, q, t) => {
+        let tt = t;
+        if (tt < 0) tt += 1;
+        if (tt > 1) tt -= 1;
+        if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+        if (tt < 1 / 2) return q;
+        if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      return {
+        r: Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+        g: Math.round(hue2rgb(p, q, h) * 255),
+        b: Math.round(hue2rgb(p, q, h - 1 / 3) * 255)
+      };
+    }
+
+    function findNearestCompliantColor(targetHex, fixedHex, minRatio) {
+      const targetRgb = hexToRgb(targetHex);
+      const fixedRgb = hexToRgb(fixedHex);
+      const hsl = rgbToHsl(targetRgb.r, targetRgb.g, targetRgb.b);
+      let best = null;
+      let bestDist = Infinity;
+
+      for (let i = 0; i <= 200; i++) {
+        const l = i / 200;
+        const candRgb = hslToRgb(hsl.h, hsl.s, l);
+        const r = contrastRatio(candRgb, fixedRgb);
+        if (r >= minRatio) {
+          const dist = Math.abs(l - hsl.l);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = { hex: rgbToHex(candRgb.r, candRgb.g, candRgb.b), ratio: r };
+          }
+        }
+      }
+      return best;
+    }
+
+    function setBadge(id, pass) {
+      const el = document.getElementById(id);
+      el.textContent = pass ? "PASS" : "FAIL";
+      el.className = "status-pill " + (pass ? "status-pass" : "status-fail");
+    }
+
+    function renderSuggestions(ratio) {
+      swatchList.innerHTML = "";
+      const candidates = [];
+
+      if (ratio < 4.5) {
+        const aaFg = findNearestCompliantColor(state.fg, state.bg, 4.5);
+        if (aaFg) candidates.push({ role: "fg", hex: aaFg.hex, label: `AA Text (${aaFg.hex} · ${aaFg.ratio.toFixed(2)}:1)` });
+      }
+      if (ratio < 7.0) {
+        const aaaFg = findNearestCompliantColor(state.fg, state.bg, 7.0);
+        if (aaaFg) candidates.push({ role: "fg", hex: aaaFg.hex, label: `AAA Text (${aaaFg.hex} · ${aaaFg.ratio.toFixed(2)}:1)` });
+      }
+      if (ratio < 4.5) {
+        const aaBg = findNearestCompliantColor(state.bg, state.fg, 4.5);
+        if (aaBg) candidates.push({ role: "bg", hex: aaBg.hex, label: `AA Bg (${aaBg.hex} · ${aaBg.ratio.toFixed(2)}:1)` });
+      }
+
+      if (!candidates.length) {
+        suggestDesc.textContent = "All WCAG 2.2 AA & AAA thresholds already pass!";
+        return;
+      }
+
+      suggestDesc.textContent = ratio < 4.5
+        ? "Current foreground fails Normal Text AA (4.5:1). Click an alternative to apply:"
+        : "Passes AA! Click below if you also want AAA (7.0:1) contrast:";
+
+      const seen = new Set();
+      candidates.forEach((c) => {
+        const key = `${c.role}:${c.hex}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn";
+        btn.innerHTML = `<span class="swatch-dot" style="background:${c.hex};"></span><span>${c.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (c.role === "fg") {
+            applyColors(c.hex, state.bg);
+          } else {
+            applyColors(state.fg, c.hex);
+          }
+        });
+        swatchList.appendChild(btn);
+      });
+    }
+
+    function applyColors(fg, bg) {
+      state.fg = fg;
+      state.bg = bg;
+      fgPicker.value = fg;
+      bgPicker.value = bg;
+      fgHex.value = fg;
+      bgHex.value = bg;
+      fgErr.textContent = "";
+      bgErr.textContent = "";
+
+      const ratio = contrastRatio(hexToRgb(fg), hexToRgb(bg));
+      ratioValue.textContent = `${ratio.toFixed(2)} : 1`;
+      previewBox.style.color = fg;
+      previewBox.style.backgroundColor = bg;
+
+      setBadge("badgeNormalAA", ratio >= 4.5);
+      setBadge("badgeNormalAAA", ratio >= 7.0);
+      setBadge("badgeLargeAA", ratio >= 3.0);
+      setBadge("badgeLargeAAA", ratio >= 4.5);
+      setBadge("badgeUI", ratio >= 3.0);
+      renderSuggestions(ratio);
+    }
+
+    fgPicker.addEventListener("input", () => applyColors(fgPicker.value.toUpperCase(), state.bg));
+    bgPicker.addEventListener("input", () => applyColors(state.fg, bgPicker.value.toUpperCase()));
+
+    fgHex.addEventListener("input", () => {
+      const norm = normalizeHex(fgHex.value);
+      if (!norm) {
+        fgErr.textContent = "Enter a 3- or 6-digit hex color (e.g. #0F766E).";
+        return;
+      }
+      fgErr.textContent = "";
+      state.fg = norm;
+      fgPicker.value = norm;
+      const ratio = contrastRatio(hexToRgb(state.fg), hexToRgb(state.bg));
+      ratioValue.textContent = `${ratio.toFixed(2)} : 1`;
+      previewBox.style.color = state.fg;
+      previewBox.style.backgroundColor = state.bg;
+      setBadge("badgeNormalAA", ratio >= 4.5);
+      setBadge("badgeNormalAAA", ratio >= 7.0);
+      setBadge("badgeLargeAA", ratio >= 3.0);
+      setBadge("badgeLargeAAA", ratio >= 4.5);
+      setBadge("badgeUI", ratio >= 3.0);
+      renderSuggestions(ratio);
+    });
+
+    bgHex.addEventListener("input", () => {
+      const norm = normalizeHex(bgHex.value);
+      if (!norm) {
+        bgErr.textContent = "Enter a 3- or 6-digit hex color (e.g. #FFFFFF).";
+        return;
+      }
+      bgErr.textContent = "";
+      state.bg = norm;
+      bgPicker.value = norm;
+      const ratio = contrastRatio(hexToRgb(state.fg), hexToRgb(state.bg));
+      ratioValue.textContent = `${ratio.toFixed(2)} : 1`;
+      previewBox.style.color = state.fg;
+      previewBox.style.backgroundColor = state.bg;
+      setBadge("badgeNormalAA", ratio >= 4.5);
+      setBadge("badgeNormalAAA", ratio >= 7.0);
+      setBadge("badgeLargeAA", ratio >= 3.0);
+      setBadge("badgeLargeAAA", ratio >= 4.5);
+      setBadge("badgeUI", ratio >= 3.0);
+      renderSuggestions(ratio);
+    });
+
+    document.getElementById("btnSwap").addEventListener("click", () => {
+      applyColors(state.bg, state.fg);
+    });
+
+    document.querySelectorAll("[data-fg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyColors(btn.getAttribute("data-fg"), btn.getAttribute("data-bg"));
+      });
+    });
+
+    // 12-item EAA Checklist
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+    } catch (_) {
+      savedChecks = {};
+    }
+
+    const checklistContainer = document.getElementById("checklistContainer");
+    const checklistProgress = document.getElementById("checklistProgress");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateChecklistProgress() {
+      const done = CHECKLIST_ITEMS.filter((_, idx) => Boolean(savedChecks[idx])).length;
+      checklistProgress.textContent = `${done} / ${CHECKLIST_ITEMS.length} completed`;
+      progressFill.style.width = `${Math.round((done / CHECKLIST_ITEMS.length) * 100)}%`;
+    }
+
+    function renderChecklist() {
+      checklistContainer.innerHTML = "";
+      CHECKLIST_ITEMS.forEach((item, idx) => {
+        const label = document.createElement("label");
+        label.className = "cl-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(savedChecks[idx]);
+        cb.addEventListener("change", () => {
+          savedChecks[idx] = cb.checked;
+          try {
+            localStorage.setItem(CHECKLIST_KEY, JSON.stringify(savedChecks));
+          } catch (_) {}
+          updateChecklistProgress();
+        });
+        const textWrap = document.createElement("span");
+        textWrap.innerHTML = `<strong>${idx + 1}. ${item.title}</strong><small>${item.detail}</small>`;
+        label.appendChild(cb);
+        label.appendChild(textWrap);
+        checklistContainer.appendChild(label);
+      });
+      updateChecklistProgress();
+    }
+
+    document.getElementById("btnResetChecklist").addEventListener("click", () => {
+      savedChecks = {};
+      try {
+        localStorage.removeItem(CHECKLIST_KEY);
+      } catch (_) {}
+      renderChecklist();
+    });
+
+    applyColors(state.fg, state.bg);
+    renderChecklist();
+  })();
+  </script>
+</body>
+</html>
