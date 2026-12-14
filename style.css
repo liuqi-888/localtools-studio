@@ -80,3 +80,46 @@ footer a:hover { text-decoration: underline; }
   font-size: 14.5px;
   color: #334155;
 }
+
+.related-tools {
+  margin-top: 40px;
+  padding: 18px 20px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+.related-tools-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.related-tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.related-tool-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.related-tool-link:hover {
+  border-color: #0F766E;
+  background: #F0FDFA;
+  color: #0F766E;
+  text-decoration: none;
+}
+.related-tools + footer {
+  margin-top: 28px;
+}

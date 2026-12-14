@@ -49,6 +49,38 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does any customer or order data leave my WordPress server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both the Free Core plugin and the Pro Add-on generate XML and PDF/A-3 files 100% locally in PHP. Pro license activation also uses offline cryptographic key verification with zero recurring phone-home requests."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the Pro Add-on delivered and billed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payments and EU VAT invoices are processed securely by Paddle (Merchant of Record). Immediately after checkout, you receive your Pro Add-on ZIP download and offline activation key."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Have the generated XML files been validated against official rules?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -176,7 +208,7 @@
       font-size: clamp(32px, 4.4vw, 48px);
       line-height: 1.15;
       letter-spacing: -0.025em;
-      max-width: 22ch;
+      max-width: 30ch;
       margin-bottom: 18px;
     }
     .hero-sub {
@@ -439,6 +471,45 @@
       padding-top: 14px;
     }
 
+    /* Related Tools Strip */
+    .related-tools-bar {
+      padding: 28px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .related-tools-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .related-tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+    .related-tool-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .related-tool-link:hover {
+      border-color: var(--primary);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      text-decoration: none;
+    }
+
     @media (max-width: 860px) {
       .grid-3, .grid-2, .pricing-grid, .inspect-grid {
         grid-template-columns: 1fr;
@@ -476,7 +547,7 @@
   <section class="hero">
     <div class="container">
       <div class="badge" data-i18n="hero_badge">EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0</div>
-      <h1 data-i18n="hero_title">100% Local EU E-Invoices for WooCommerce</h1>
+      <h1 data-i18n="hero_title">100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 &amp; Factur-X)</h1>
       <p class="hero-sub" data-i18n="hero_sub">
         Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.
       </p>
@@ -628,6 +699,54 @@
     </div>
   </section>
 
+  <!-- COMPATIBILITY MATRIX -->
+  <section id="compatibility">
+    <div class="container">
+      <h2>ZUGFeRD 2.3 / 2.4 / 2.5, XRechnung 3.0 &amp; Factur-X Compatibility</h2>
+      <p class="sec-lead">
+        Quick reference for how LocalTools EU E-Invoice supports the 2025–2027 German B2B e-invoicing mandate, ZUGFeRD 2.3–2.5, XRechnung 3.0, and French Factur-X 1.07–1.09 using local PHP generation and offline inspection.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Standard / Mandate</th>
+              <th>Format &amp; Guideline URN</th>
+              <th>Local Offline Generation</th>
+              <th>Validation &amp; Inspection</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Germany B2B Mandate (2025–2027)</strong></td>
+              <td>EN 16931 CII XML &amp; Hybrid PDF/A-3 (mandatory receipt since Jan 2025; phased B2B issuance through 2027)</td>
+              <td>Free Core: local PHP CII XML · Pro: Hybrid PDF/A-3b, auto-email &amp; monthly ZIP export</td>
+              <td>Verified against official FACTUR-X EN 16931 XSD &amp; Mustangproject CLI Schematron</td>
+            </tr>
+            <tr>
+              <td><strong>ZUGFeRD 2.3 / 2.4 / 2.5</strong></td>
+              <td>EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>) shared across ZUGFeRD 2.3–2.5</td>
+              <td>Free Core: ZUGFeRD 2.5 CII XML · Pro: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code></td>
+              <td>Client-side browser <a href="#inspector">XML Inspector</a> + Mustangproject EN 16931 checks</td>
+            </tr>
+            <tr>
+              <td><strong>XRechnung 3.0 (DE B2B / B2G)</strong></td>
+              <td><code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN</td>
+              <td>Free Core: XRechnung 3.0 CII XML · Pro: Checkout B2B VAT ID &amp; German Leitweg-ID fields</td>
+              <td>Verified with official EN 16931 XSD &amp; Mustangproject CLI Schematron rules</td>
+            </tr>
+            <tr>
+              <td><strong>France Factur-X 1.07–1.09</strong></td>
+              <td>EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5</td>
+              <td>Free Core: Factur-X 1.09 CII XML · Pro: Hybrid PDF/A-3b &amp; EU Reverse Charge (AE)</td>
+              <td>Local browser <a href="#inspector">DOMParser XML Inspector</a> + official XSD validation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="container">
@@ -647,6 +766,18 @@
     </div>
   </section>
 </main>
+
+<aside class="related-tools-bar" aria-label="More 100% Offline Tools &amp; Plugins">
+  <div class="container">
+    <div class="related-tools-title">More 100% Offline Tools &amp; Plugins</div>
+    <div class="related-tools-list">
+      <a class="related-tool-link" href="/tools/qr-code-generator.html">Offline QR Code Generator</a>
+      <a class="related-tool-link" href="/tools/eaa-contrast-checker/">EAA 2026 Contrast Checker</a>
+      <a class="related-tool-link" href="/tools/image-to-webp.html">Batch PNG/JPG to WebP Converter</a>
+      <a class="related-tool-link" href="/tools/tokenbridge/">TokenBridge (Figma to Tailwind v4)</a>
+    </div>
+  </div>
+</aside>
 
 <footer>
   <div class="container">
@@ -681,7 +812,7 @@
     en: {
       nav_features: "Features", nav_inspector: "XML Inspector", nav_pricing: "Pricing", nav_faq: "FAQ",
       hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
-      hero_title: "100% Local EU E-Invoices for WooCommerce",
+      hero_title: "100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.",
       cta_free: "Get Free Core Plugin", cta_inspect: "Inspect an E-Invoice XML Locally",
       trust_1: "✓ 100% Local PHP (GDPR-First)", trust_2: "✓ Verified with Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS Ready", trust_4: "✓ One-Time Buyout, No Subscriptions",
@@ -700,7 +831,7 @@
     de: {
       nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_pricing: "Preise", nav_faq: "FAQ",
       hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
-      hero_title: "100 % lokale E-Rechnungen für WooCommerce",
+      hero_title: "100 % lokale E-Rechnungen für WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Erstellen Sie konforme EN-16931-CII-XML- und hybride PDF/A-3-E-Rechnungen direkt auf Ihrem eigenen WordPress-Server. Keine Cloud-Uploads, keine Gebühr pro Rechnung und vollständig HPOS-kompatibel.",
       cta_free: "Kostenloses Basis-Plugin", cta_inspect: "E-Rechnung XML lokal prüfen",
       trust_1: "✓ 100 % lokales PHP (DSGVO-konform)", trust_2: "✓ Geprüft mit Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS-kompatibel", trust_4: "✓ Einmalkauf statt Abo",
@@ -719,7 +850,7 @@
     fr: {
       nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_pricing: "Tarifs", nav_faq: "FAQ",
       hero_badge: "EN 16931 · Factur-X 1.09 · ZUGFeRD 2.5 · XRechnung 3.0",
-      hero_title: "Factures électroniques UE 100 % locales pour WooCommerce",
+      hero_title: "Factures électroniques UE 100 % locales pour WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Générez des factures EN 16931 CII XML et PDF/A-3 hybrides directement sur votre serveur WordPress. Zéro cloud, zéro frais par facture et compatibilité WooCommerce HPOS.",
       cta_free: "Obtenir le plugin gratuit", cta_inspect: "Inspecter un XML localement",
       trust_1: "✓ 100 % PHP local (RGPD)", trust_2: "✓ Validé avec Mustangproject EN 16931", trust_3: "✓ Compatible WooCommerce HPOS", trust_4: "✓ Achat unique, sans abonnement",
