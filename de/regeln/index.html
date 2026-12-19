@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 KoSIT / EN 16931 E-Rechnung Fehler-Guides (XRechnung 3.0 &amp; ZUGFeRD) | LocalTools Studio</title>
+  <meta name="description" content="Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/de/regeln/" />
+  <link rel="alternate" hreflang="en" href="https://localtoolsstudio.xyz/rules/" />
+  <link rel="alternate" hreflang="de" href="https://localtoolsstudio.xyz/de/regeln/" />
+  <link rel="alternate" hreflang="x-default" href="https://localtoolsstudio.xyz/rules/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/de/regeln/" />
+  <meta property="og:title" content="50 KoSIT / EN 16931 E-Rechnung Fehler-Guides (XRechnung 3.0 &amp; ZUGFeRD) | LocalTools Studio" />
+  <meta property="og:description" content="Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "50 KoSIT / EN 16931 Fehler-Guides für XRechnung 3.0 & ZUGFeRD",
+  "description": "Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung.",
+  "inLanguage": "de",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "mainEntityOfPage": "https://localtoolsstudio.xyz/de/regeln/",
+  "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0 BR-DE, ZUGFeRD 2.5 XML errors, WooCommerce e-invoice",
+  "author": {
+    "@type": "Organization",
+    "name": "LocalTools Studio",
+    "url": "https://localtoolsstudio.xyz"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LocalTools Studio",
+    "url": "https://localtoolsstudio.xyz"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welche Standards decken diese 50 Fehler-Guides ab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0-Regeln (BR-DE-*) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09 und XRechnung 3.0 (CII & UBL 2.1) ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --ok-bg: #ecfdf5;
+  --ok-ink: #065f46;
+  --ok-border: #a7f3d0;
+  --warn-bg: #fef2f2;
+  --warn-ink: #991b1b;
+  --warn-border: #fecaca;
+  --amber-bg: #fffbeb;
+  --amber-ink: #92400e;
+  --amber-border: #fde68a;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --radius: 12px;
+  --max: 1040px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand:hover { text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-links a { color: var(--ink-2); font-weight: 500; }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.lang-switch a {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+main { padding: 36px 0 64px; }
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--primary); }
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pill-fatal { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+.pill-warning { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+.pill-std { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+.pill-bt { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+h1 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.lead {
+  font-size: 17px;
+  color: var(--ink-2);
+  max-width: 72ch;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 32px 0 12px;
+}
+h3 { font-size: 16.5px; margin-bottom: 6px; }
+p { color: var(--ink-2); margin-bottom: 12px; }
+
+.spec-quote {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 18px 0 24px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.spec-quote strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px; }
+
+.xml-compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 16px 0 24px;
+}
+.xml-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.xml-card-head {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.xml-card.bad .xml-card-head { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--warn-border); }
+.xml-card.good .xml-card-head { background: var(--ok-bg); color: var(--ok-ink); border-bottom: 1px solid var(--ok-border); }
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.steps-list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+.steps-list li {
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 14px 50px;
+  position: relative;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #f8fafc;
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 28px 0;
+}
+.cta-box h2 { color: #ffffff; margin: 0 0 8px; font-size: 20px; }
+.cta-box p { color: #cbd5e1; margin-bottom: 16px; font-size: 14.5px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: #14b8a6; color: #042f2e; }
+.btn-primary:hover { background: #2dd4bf; }
+.btn-ghost { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+.faq-list { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 28px; }
+.faq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.faq-card h3 { color: var(--ink); margin-bottom: 6px; font-size: 15.5px; }
+.faq-card p { margin: 0; font-size: 14.5px; }
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rule-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+  text-decoration: none;
+}
+.rule-card-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.rule-card-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.rule-card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+/* Index page search & group nav */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0 24px;
+}
+.search-input {
+  flex: 1 1 280px;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: #ffffff;
+}
+.search-input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+.group-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.group-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.group-pill:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) {
+  .related-grid, .index-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="LocalTools Studio" width="24" height="24" style="border-radius:6px;display:block;" />
+      LocalTools Studio
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice Plugin</a>
+        <a href="/tools/eu-einvoice-woocommerce/#xml-inspector">XML-Prüfer</a>
+        <a href="/de/regeln/">Alle 50 Regeln</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="/rules/">EN</a>
+        <a href="/de/regeln/" class="active">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LocalTools Studio</a><span>/</span>
+      <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice</a><span>/</span>
+      <span aria-current="page">50 Fehler-Guides</span>
+    </nav>
+
+    <div class="meta-row">
+      <span class="pill pill-std">50 KoSIT / EN 16931 Rules</span>
+      <span class="pill">XRechnung 3.0</span>
+      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09</span>
+      <span class="pill">CII &amp; UBL 2.1</span>
+    </div>
+
+    <h1>50 KoSIT / EN 16931 Fehler-Guides für XRechnung 3.0 &amp; ZUGFeRD</h1>
+    <p class="lead">Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung.</p>
+
+    <div class="search-bar">
+      <input class="search-input" id="ruleSearch" type="search" placeholder="Regel-ID, BT-Feld oder Stichwort filtern (z. B. BR-DE-15, IBAN, BT-119, Reverse Charge)..." aria-label="Filter rules" />
+      <span class="pill" id="ruleCount">50 Regeln sichtbar</span>
+    </div>
+
+    <div class="group-pills">
+      <a class="group-pill" href="#group-br-de">XRechnung 3.0 / Deutscher CIUS (BR-DE) (20)</a><a class="group-pill" href="#group-br-co">EN 16931 Berechnung &amp; Konsistenz (BR-CO) (12)</a><a class="group-pill" href="#group-br-s">Regelbesteuerung / Standard-USt (BR-S) (6)</a><a class="group-pill" href="#group-br-vat-special">Reverse Charge, Befreiung &amp; EU-Lieferung (BR-AE / BR-E / BR-IC) (8)</a><a class="group-pill" href="#group-br-cl-dec">Codelisten &amp; Nachkommastellen (BR-CL / BR-DEC) (4)</a>
+    </div>
+
+    <section class="rule-group" id="group-br-de"><h2>XRechnung 3.0 / Deutscher CIUS (BR-DE)</h2><div class="index-grid"><a class="rule-card" href="/de/regeln/br-de-1/" data-search="br-de-1 br-de-1: fehlende zahlungsanweisungen (bg-16) in xrechnung 3.0 jede xrechnung 3.0 muss mindestens eine gruppe &#x27;payment instructions&#x27; (bg-16) mit einem gültigen zahlungsart-code (bt-81) enthalten. xrechnung 3.0 (kosit cius) bg-16 bt-81 bt-84"><span class="rule-card-id">BR-DE-1 · BG-16 / BT-81 / BT-84</span><span class="rule-card-title">BR-DE-1: Fehlende Zahlungsanweisungen (BG-16) in XRechnung 3.0</span><span class="rule-card-desc">Jede XRechnung 3.0 muss mindestens eine Gruppe &#x27;PAYMENT INSTRUCTIONS&#x27; (BG-16) mit einem gültigen Zahlungsart-Code (BT-81) enthalten.</span></a><a class="rule-card" href="/de/regeln/br-de-2/" data-search="br-de-2 br-de-2: fehlende gruppe verkäuferkontakt (bg-6) in xrechnung xrechnung verlangt zwingend die gruppe &#x27;seller contact&#x27; (bg-6) im verkäuferblock, damit rechnungsempfänger rückfragen direkt adressieren können. xrechnung 3.0 (kosit cius) bg-6 bt-41 bt-42 bt-43"><span class="rule-card-id">BR-DE-2 · BG-6 / BT-41 / BT-42</span><span class="rule-card-title">BR-DE-2: Fehlende Gruppe Verkäuferkontakt (BG-6) in XRechnung</span><span class="rule-card-desc">XRechnung verlangt zwingend die Gruppe &#x27;SELLER CONTACT&#x27; (BG-6) im Verkäuferblock, damit Rechnungsempfänger Rückfragen direkt adressieren können.</span></a><a class="rule-card" href="/de/regeln/br-de-3/" data-search="br-de-3 br-de-3: fehlender ort des verkäufers (bt-37) der ort des verkäufers (bt-37) in der verkäuferanschrift (bg-5) ist in xrechnung 3.0 ein pflichtfeld. xrechnung 3.0 (kosit cius) bt-37 bg-5"><span class="rule-card-id">BR-DE-3 · BT-37 / BG-5</span><span class="rule-card-title">BR-DE-3: Fehlender Ort des Verkäufers (BT-37)</span><span class="rule-card-desc">Der Ort des Verkäufers (BT-37) in der Verkäuferanschrift (BG-5) ist in XRechnung 3.0 ein Pflichtfeld.</span></a><a class="rule-card" href="/de/regeln/br-de-4/" data-search="br-de-4 br-de-4: fehlende postleitzahl des verkäufers (bt-38) die postleitzahl des verkäufers (bt-38) muss in bg-5 angegeben werden. xrechnung 3.0 (kosit cius) bt-38 bg-5"><span class="rule-card-id">BR-DE-4 · BT-38 / BG-5</span><span class="rule-card-title">BR-DE-4: Fehlende Postleitzahl des Verkäufers (BT-38)</span><span class="rule-card-desc">Die Postleitzahl des Verkäufers (BT-38) muss in BG-5 angegeben werden.</span></a><a class="rule-card" href="/de/regeln/br-de-5/" data-search="br-de-5 br-de-5: fehlender ansprechpartner des verkäufers (bt-41) innerhalb von bg-6 muss das element &#x27;seller contact point&#x27; (bt-41) – also name oder abteilung – übermittelt werden. xrechnung 3.0 (kosit cius) bt-41 bg-6"><span class="rule-card-id">BR-DE-5 · BT-41 / BG-6</span><span class="rule-card-title">BR-DE-5: Fehlender Ansprechpartner des Verkäufers (BT-41)</span><span class="rule-card-desc">Innerhalb von BG-6 muss das Element &#x27;Seller contact point&#x27; (BT-41) – also Name oder Abteilung – übermittelt werden.</span></a><a class="rule-card" href="/de/regeln/br-de-6/" data-search="br-de-6 br-de-6: fehlende telefonnummer des verkäuferkontakts (bt-42) in xrechnung 3.0 muss innerhalb von bg-6 zwingend eine telefonnummer des verkäufers (bt-42) angegeben werden. xrechnung 3.0 (kosit cius) bt-42 bg-6"><span class="rule-card-id">BR-DE-6 · BT-42 / BG-6</span><span class="rule-card-title">BR-DE-6: Fehlende Telefonnummer des Verkäuferkontakts (BT-42)</span><span class="rule-card-desc">In XRechnung 3.0 muss innerhalb von BG-6 zwingend eine Telefonnummer des Verkäufers (BT-42) angegeben werden.</span></a><a class="rule-card" href="/de/regeln/br-de-7/" data-search="br-de-7 br-de-7: fehlende e-mail-adresse des verkäuferkontakts (bt-43) die e-mail-adresse des verkäuferkontakts (bt-43) muss in jeder xrechnung 3.0 innerhalb von bg-6 angegeben sein. xrechnung 3.0 (kosit cius) bt-43 bg-6"><span class="rule-card-id">BR-DE-7 · BT-43 / BG-6</span><span class="rule-card-title">BR-DE-7: Fehlende E-Mail-Adresse des Verkäuferkontakts (BT-43)</span><span class="rule-card-desc">Die E-Mail-Adresse des Verkäuferkontakts (BT-43) muss in jeder XRechnung 3.0 innerhalb von BG-6 angegeben sein.</span></a><a class="rule-card" href="/de/regeln/br-de-8/" data-search="br-de-8 br-de-8: fehlender ort des käufers (bt-52) der ort des käufers (bt-52) muss in der käuferanschrift (bg-8) übermittelt werden. xrechnung 3.0 (kosit cius) bt-52 bg-8"><span class="rule-card-id">BR-DE-8 · BT-52 / BG-8</span><span class="rule-card-title">BR-DE-8: Fehlender Ort des Käufers (BT-52)</span><span class="rule-card-desc">Der Ort des Käufers (BT-52) muss in der Käuferanschrift (BG-8) übermittelt werden.</span></a><a class="rule-card" href="/de/regeln/br-de-9/" data-search="br-de-9 br-de-9: fehlende postleitzahl des käufers (bt-53) die postleitzahl des käufers (bt-53) muss im adressblock des käufers (bg-8) angegeben werden. xrechnung 3.0 (kosit cius) bt-53 bg-8"><span class="rule-card-id">BR-DE-9 · BT-53 / BG-8</span><span class="rule-card-title">BR-DE-9: Fehlende Postleitzahl des Käufers (BT-53)</span><span class="rule-card-desc">Die Postleitzahl des Käufers (BT-53) muss im Adressblock des Käufers (BG-8) angegeben werden.</span></a><a class="rule-card" href="/de/regeln/br-de-14/" data-search="br-de-14 br-de-14: fehlender umsatzsteuersatz (bt-119) in der ust-aufschlüsselung jeder ust-aufschlüsselungsblock (bg-23) muss in xrechnung den steuersatz (bt-119) explizit angeben – auch &#x27;0&#x27; bei steuerfreien oder reverse-charge-umsätzen (außer kategorie o). xrechnung 3.0 (kosit cius) bt-119 bg-23 bt-118"><span class="rule-card-id">BR-DE-14 · BT-119 / BG-23 / BT-118</span><span class="rule-card-title">BR-DE-14: Fehlender Umsatzsteuersatz (BT-119) in der USt-Aufschlüsselung</span><span class="rule-card-desc">Jeder USt-Aufschlüsselungsblock (BG-23) muss in XRechnung den Steuersatz (BT-119) explizit angeben – auch &#x27;0&#x27; bei steuerfreien oder Reverse-Charge-Umsätzen (außer Kategorie O).</span></a><a class="rule-card" href="/de/regeln/br-de-15/" data-search="br-de-15 br-de-15: fehlende käuferreferenz / leitweg-id (bt-10) xrechnung 3.0 schreibt das feld &#x27;buyer reference&#x27; (bt-10) zwingend vor – im b2g-bereich als leitweg-id, im b2b-bereich als kunden- oder bestellreferenz. xrechnung 3.0 (kosit cius) bt-10"><span class="rule-card-id">BR-DE-15 · BT-10</span><span class="rule-card-title">BR-DE-15: Fehlende Käuferreferenz / Leitweg-ID (BT-10)</span><span class="rule-card-desc">XRechnung 3.0 schreibt das Feld &#x27;Buyer reference&#x27; (BT-10) zwingend vor – im B2G-Bereich als Leitweg-ID, im B2B-Bereich als Kunden- oder Bestellreferenz.</span></a><a class="rule-card" href="/de/regeln/br-de-16/" data-search="br-de-16 br-de-16: fehlende verkäufer-ust-idnr. (bt-31) oder steuernummer (bt-32) sobald umsatzsteuerrelevante kategorien (s, z, e, ae, k, g, l, m) genutzt werden, muss mindestens bt-31 (ust-idnr.), bt-32 (steuernummer) oder bg-11 (steuervertreter) angegeben werden. xrechnung 3.0 (kosit cius) bt-31 bt-32 bg-11"><span class="rule-card-id">BR-DE-16 · BT-31 / BT-32 / BG-11</span><span class="rule-card-title">BR-DE-16: Fehlende Verkäufer-USt-IdNr. (BT-31) oder Steuernummer (BT-32)</span><span class="rule-card-desc">Sobald umsatzsteuerrelevante Kategorien (S, Z, E, AE, K, G, L, M) genutzt werden, muss mindestens BT-31 (USt-IdNr.), BT-32 (Steuernummer) oder BG-11 (Steuervertreter) angegeben werden.</span></a><a class="rule-card" href="/de/regeln/br-de-18/" data-search="br-de-18 br-de-18: ungültige skonto-syntax in den zahlungsbedingungen (bt-20) skonto-angaben in den zahlungsbedingungen (bt-20) müssen dem strengen xrechnung-format &#x27;#skonto#tage=n#prozent=n.nn#&#x27; mit punkt als dezimaltrenner entsprechen. xrechnung 3.0 (kosit cius) bt-20"><span class="rule-card-id">BR-DE-18 · BT-20</span><span class="rule-card-title">BR-DE-18: Ungültige Skonto-Syntax in den Zahlungsbedingungen (BT-20)</span><span class="rule-card-desc">Skonto-Angaben in den Zahlungsbedingungen (BT-20) müssen dem strengen XRechnung-Format &#x27;#SKONTO#TAGE=n#PROZENT=n.nn#&#x27; mit Punkt als Dezimaltrenner entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-de-19/" data-search="br-de-19 br-de-19: ungültige iban oder prüfziffer bei sepa-überweisung (bt-84) bei zahlungsart-code 58 (sepa-überweisung) muss die kontokennung (bt-84) eine formal gültige iban mit korrekter iso-13616-modulo-97-prüfziffer sein. xrechnung 3.0 (kosit cius) bt-81 bt-84 bg-17"><span class="rule-card-id">BR-DE-19 · BT-81 / BT-84 / BG-17</span><span class="rule-card-title">BR-DE-19: Ungültige IBAN oder Prüfziffer bei SEPA-Überweisung (BT-84)</span><span class="rule-card-desc">Bei Zahlungsart-Code 58 (SEPA-Überweisung) muss die Kontokennung (BT-84) eine formal gültige IBAN mit korrekter ISO-13616-Modulo-97-Prüfziffer sein.</span></a><a class="rule-card" href="/de/regeln/br-de-21/" data-search="br-de-21 br-de-21: ungültige spezifikationskennung (bt-24) für xrechnung 3.0 die spezifikationskennung (bt-24) muss exakt der offiziellen xrechnung-3.0-urn (urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0) entsprechen. xrechnung 3.0 (kosit cius) bt-24 bt-23"><span class="rule-card-id">BR-DE-21 · BT-24 / BT-23</span><span class="rule-card-title">BR-DE-21: Ungültige Spezifikationskennung (BT-24) für XRechnung 3.0</span><span class="rule-card-desc">Die Spezifikationskennung (BT-24) muss exakt der offiziellen XRechnung-3.0-URN (urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-de-22/" data-search="br-de-22 br-de-22: doppelter dateiname bei eingebetteten anhängen (bt-125) alle eingebetteten anhänge (bg-24 / bt-125) einer xrechnung müssen eindeutige dateinamen im attribut &#x27;filename&#x27; besitzen. xrechnung 3.0 (kosit cius) bt-125 bg-24"><span class="rule-card-id">BR-DE-22 · BT-125 / BG-24</span><span class="rule-card-title">BR-DE-22: Doppelter Dateiname bei eingebetteten Anhängen (BT-125)</span><span class="rule-card-desc">Alle eingebetteten Anhänge (BG-24 / BT-125) einer XRechnung müssen eindeutige Dateinamen im Attribut &#x27;filename&#x27; besitzen.</span></a><a class="rule-card" href="/de/regeln/br-de-23-a/" data-search="br-de-23-a br-de-23-a: fehlende bankverbindung (bg-17) bei überweisung (code 30/58) lautet der zahlungsart-code (bt-81) auf überweisung (30 oder 58), muss zwingend die gruppe &#x27;credit transfer&#x27; (bg-17) mit kontodaten (bt-84) übermittelt werden. xrechnung 3.0 (kosit cius) bt-81 bg-17 bt-84"><span class="rule-card-id">BR-DE-23-a · BT-81 / BG-17 / BT-84</span><span class="rule-card-title">BR-DE-23-a: Fehlende Bankverbindung (BG-17) bei Überweisung (Code 30/58)</span><span class="rule-card-desc">Lautet der Zahlungsart-Code (BT-81) auf Überweisung (30 oder 58), muss zwingend die Gruppe &#x27;CREDIT TRANSFER&#x27; (BG-17) mit Kontodaten (BT-84) übermittelt werden.</span></a><a class="rule-card" href="/de/regeln/br-de-25-a/" data-search="br-de-25-a br-de-25-a: fehlende lastschriftdaten (bg-19) bei zahlungsart 59 ist als zahlungsart sepa-lastschrift (bt-81 = 59) angegeben, muss die gruppe &#x27;direct debit&#x27; (bg-19) mit mandats- und kontodaten enthalten sein. xrechnung 3.0 (kosit cius) bt-81 bg-19 bt-89 bt-90 bt-91"><span class="rule-card-id">BR-DE-25-a · BT-81 / BG-19 / BT-89</span><span class="rule-card-title">BR-DE-25-a: Fehlende Lastschriftdaten (BG-19) bei Zahlungsart 59</span><span class="rule-card-desc">Ist als Zahlungsart SEPA-Lastschrift (BT-81 = 59) angegeben, muss die Gruppe &#x27;DIRECT DEBIT&#x27; (BG-19) mit Mandats- und Kontodaten enthalten sein.</span></a><a class="rule-card" href="/de/regeln/br-de-26/" data-search="br-de-26 br-de-26: fehlende referenz auf vorrechnung (bg-3) bei rechnungskorrektur (384) bei einer rechnungskorrektur (bt-3 = 384) muss zwingend die gruppe &#x27;preceding invoice reference&#x27; (bg-3) mit der ursprünglichen rechnungsnummer (bt-25) angegeben werden. xrechnung 3.0 (kosit cius) bt-3 bg-3 bt-25 bt-26"><span class="rule-card-id">BR-DE-26 · BT-3 / BG-3 / BT-25</span><span class="rule-card-title">BR-DE-26: Fehlende Referenz auf Vorrechnung (BG-3) bei Rechnungskorrektur (384)</span><span class="rule-card-desc">Bei einer Rechnungskorrektur (BT-3 = 384) muss zwingend die Gruppe &#x27;PRECEDING INVOICE REFERENCE&#x27; (BG-3) mit der ursprünglichen Rechnungsnummer (BT-25) angegeben werden.</span></a><a class="rule-card" href="/de/regeln/br-de-tmp-32/" data-search="br-de-tmp-32 br-de-tmp-32: fehlendes liefer-/leistungsdatum (bt-72) oder leistungszeitraum (bg-14/bg-26) kosit prüft vorläufig über br-de-tmp-32, ob mindestens ein liefer-/leistungsdatum (bt-72), ein abrechnungszeitraum (bg-14) oder ein positionszeitraum (bg-26) im xml enthalten ist. xrechnung 3.0 (kosit cius) bt-72 bg-14 bg-26"><span class="rule-card-id">BR-DE-TMP-32 · BT-72 / BG-14 / BG-26</span><span class="rule-card-title">BR-DE-TMP-32: Fehlendes Liefer-/Leistungsdatum (BT-72) oder Leistungszeitraum (BG-14/BG-26)</span><span class="rule-card-desc">KoSIT prüft vorläufig über BR-DE-TMP-32, ob mindestens ein Liefer-/Leistungsdatum (BT-72), ein Abrechnungszeitraum (BG-14) oder ein Positionszeitraum (BG-26) im XML enthalten ist.</span></a></div></section><section class="rule-group" id="group-br-co"><h2>EN 16931 Berechnung &amp; Konsistenz (BR-CO)</h2><div class="index-grid"><a class="rule-card" href="/de/regeln/br-co-03/" data-search="br-co-03 br-co-03: steuerzeitpunkt-datum (bt-7) und datumscode (bt-8) schließen sich aus eine en-16931-rechnung darf nicht gleichzeitig ein festes steuerzeitpunkt-datum (bt-7) und einen steuerzeitpunkt-code (bt-8) enthalten. en 16931-1 bt-7 bt-8"><span class="rule-card-id">BR-CO-03 · BT-7 / BT-8</span><span class="rule-card-title">BR-CO-03: Steuerzeitpunkt-Datum (BT-7) und Datumscode (BT-8) schließen sich aus</span><span class="rule-card-desc">Eine EN-16931-Rechnung darf nicht gleichzeitig ein festes Steuerzeitpunkt-Datum (BT-7) und einen Steuerzeitpunkt-Code (BT-8) enthalten.</span></a><a class="rule-card" href="/de/regeln/br-co-04/" data-search="br-co-04 br-co-04: fehlender ust-kategoriecode auf positionsebene (bt-151) jede rechnungsposition (bg-25) muss zwingend einen gültigen umsatzsteuer-kategoriecode (bt-151, z. b. s, z, e, ae, k) tragen. en 16931-1 bg-25 bt-151"><span class="rule-card-id">BR-CO-04 · BG-25 / BT-151</span><span class="rule-card-title">BR-CO-04: Fehlender USt-Kategoriecode auf Positionsebene (BT-151)</span><span class="rule-card-desc">Jede Rechnungsposition (BG-25) muss zwingend einen gültigen Umsatzsteuer-Kategoriecode (BT-151, z. B. S, Z, E, AE, K) tragen.</span></a><a class="rule-card" href="/de/regeln/br-co-09/" data-search="br-co-09 br-co-09: fehlender iso-3166-1-länderpräfix bei der ust-idnr. die ust-idnr. von verkäufer (bt-31), käufer (bt-48) und steuervertreter (bt-63) muss mit einem gültigen zweistelligen iso-länderpräfix (bzw. &#x27;el&#x27; für griechenland) beginnen. en 16931-1 bt-31 bt-48 bt-63"><span class="rule-card-id">BR-CO-09 · BT-31 / BT-48 / BT-63</span><span class="rule-card-title">BR-CO-09: Fehlender ISO-3166-1-Länderpräfix bei der USt-IdNr.</span><span class="rule-card-desc">Die USt-IdNr. von Verkäufer (BT-31), Käufer (BT-48) und Steuervertreter (BT-63) muss mit einem gültigen zweistelligen ISO-Länderpräfix (bzw. &#x27;EL&#x27; für Griechenland) beginnen.</span></a><a class="rule-card" href="/de/regeln/br-co-10/" data-search="br-co-10 br-co-10: summe der positions-nettobeträge (bt-106) stimmt nicht mit ∑ bt-131 überein die gesamtsumme der positions-nettobeträge (bt-106) muss exakt der summe aller einzelnen zeilen-nettobeträge (bt-131) entsprechen. en 16931-1 bt-106 bt-131"><span class="rule-card-id">BR-CO-10 · BT-106 / BT-131</span><span class="rule-card-title">BR-CO-10: Summe der Positions-Nettobeträge (BT-106) stimmt nicht mit ∑ BT-131 überein</span><span class="rule-card-desc">Die Gesamtsumme der Positions-Nettobeträge (BT-106) muss exakt der Summe aller einzelnen Zeilen-Nettobeträge (BT-131) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-co-13/" data-search="br-co-13 br-co-13: rechnungs-gesamtbetrag netto (bt-109) weicht von formel ab der gesamtbetrag ohne ust (bt-109) muss exakt bt-106 minus dokumentnachlässe (bt-107) plus dokumentzuschläge (bt-108) entsprechen. en 16931-1 bt-109 bt-106 bt-107 bt-108"><span class="rule-card-id">BR-CO-13 · BT-109 / BT-106 / BT-107</span><span class="rule-card-title">BR-CO-13: Rechnungs-Gesamtbetrag netto (BT-109) weicht von Formel ab</span><span class="rule-card-desc">Der Gesamtbetrag ohne USt (BT-109) muss exakt BT-106 minus Dokumentnachlässe (BT-107) plus Dokumentzuschläge (BT-108) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-co-14/" data-search="br-co-14 br-co-14: umsatzsteuer-gesamtbetrag (bt-110) weicht von ∑ bt-117 ab der gesamte umsatzsteuerbetrag (bt-110) muss exakt der summe aller steuerbeträge (bt-117) aus den ust-aufschlüsselungen (bg-23) entsprechen. en 16931-1 bt-110 bt-117 bg-23"><span class="rule-card-id">BR-CO-14 · BT-110 / BT-117 / BG-23</span><span class="rule-card-title">BR-CO-14: Umsatzsteuer-Gesamtbetrag (BT-110) weicht von ∑ BT-117 ab</span><span class="rule-card-desc">Der gesamte Umsatzsteuerbetrag (BT-110) muss exakt der Summe aller Steuerbeträge (BT-117) aus den USt-Aufschlüsselungen (BG-23) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-co-15/" data-search="br-co-15 br-co-15: rechnungs-bruttobetrag (bt-112) entspricht nicht netto (bt-109) + ust (bt-110) der gesamtbetrag inkl. ust (bt-112) muss exakt der summe aus netto-gesamtbetrag (bt-109) und ust-gesamtbetrag (bt-110) entsprechen. en 16931-1 bt-112 bt-109 bt-110"><span class="rule-card-id">BR-CO-15 · BT-112 / BT-109 / BT-110</span><span class="rule-card-title">BR-CO-15: Rechnungs-Bruttobetrag (BT-112) entspricht nicht Netto (BT-109) + USt (BT-110)</span><span class="rule-card-desc">Der Gesamtbetrag inkl. USt (BT-112) muss exakt der Summe aus Netto-Gesamtbetrag (BT-109) und USt-Gesamtbetrag (BT-110) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-co-16/" data-search="br-co-16 br-co-16: fälliger zahlbetrag (bt-115) weicht von formel ab der fällige zahlbetrag (bt-115) muss exakt bt-112 minus geleistete anzahlungen (bt-113) plus rundungsbetrag (bt-114) ergeben. en 16931-1 bt-115 bt-112 bt-113 bt-114"><span class="rule-card-id">BR-CO-16 · BT-115 / BT-112 / BT-113</span><span class="rule-card-title">BR-CO-16: Fälliger Zahlbetrag (BT-115) weicht von Formel ab</span><span class="rule-card-desc">Der fällige Zahlbetrag (BT-115) muss exakt BT-112 minus geleistete Anzahlungen (BT-113) plus Rundungsbetrag (BT-114) ergeben.</span></a><a class="rule-card" href="/de/regeln/br-co-17/" data-search="br-co-17 br-co-17: rechen- oder rundungsfehler beim ust-betrag je kategorie (bt-117) in jedem bg-23-block muss der steuerbetrag (bt-117) exakt bt-116 × (bt-119 / 100), kaufmännisch gerundet auf 2 nachkommastellen, entsprechen. en 16931-1 bt-117 bt-116 bt-119 bg-23"><span class="rule-card-id">BR-CO-17 · BT-117 / BT-116 / BT-119</span><span class="rule-card-title">BR-CO-17: Rechen- oder Rundungsfehler beim USt-Betrag je Kategorie (BT-117)</span><span class="rule-card-desc">In jedem BG-23-Block muss der Steuerbetrag (BT-117) exakt BT-116 × (BT-119 / 100), kaufmännisch gerundet auf 2 Nachkommastellen, entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-co-18/" data-search="br-co-18 br-co-18: fehlende umsatzsteuer-aufschlüsselung (bg-23) jede en-16931-rechnung muss mindestens eine umsatzsteuer-aufschlüsselungsgruppe (bg-23) enthalten – auch bei 0,00 eur steuer. en 16931-1 bg-23 bt-116 bt-117 bt-118"><span class="rule-card-id">BR-CO-18 · BG-23 / BT-116 / BT-117</span><span class="rule-card-title">BR-CO-18: Fehlende Umsatzsteuer-Aufschlüsselung (BG-23)</span><span class="rule-card-desc">Jede EN-16931-Rechnung muss mindestens eine Umsatzsteuer-Aufschlüsselungsgruppe (BG-23) enthalten – auch bei 0,00 EUR Steuer.</span></a><a class="rule-card" href="/de/regeln/br-co-25/" data-search="br-co-25 br-co-25: fehlendes fälligkeitsdatum (bt-9) oder zahlungsziel (bt-20) bei offenem betrag ist der fällige zahlbetrag (bt-115) positiv, muss mindestens das fälligkeitsdatum (bt-9) oder die zahlungsbedingungen (bt-20) angegeben sein. en 16931-1 bt-115 bt-9 bt-20"><span class="rule-card-id">BR-CO-25 · BT-115 / BT-9 / BT-20</span><span class="rule-card-title">BR-CO-25: Fehlendes Fälligkeitsdatum (BT-9) oder Zahlungsziel (BT-20) bei offenem Betrag</span><span class="rule-card-desc">Ist der fällige Zahlbetrag (BT-115) positiv, muss mindestens das Fälligkeitsdatum (BT-9) oder die Zahlungsbedingungen (BT-20) angegeben sein.</span></a><a class="rule-card" href="/de/regeln/br-co-26/" data-search="br-co-26 br-co-26: fehlende verkäuferkennung (bt-29, bt-30 oder bt-31) zur eindeutigen identifikation muss die rechnung mindestens eine der kennungen bt-29 (verkäuferkennung), bt-30 (handelsregister-id) oder bt-31 (ust-idnr.) enthalten. en 16931-1 bt-29 bt-30 bt-31 bg-4"><span class="rule-card-id">BR-CO-26 · BT-29 / BT-30 / BT-31</span><span class="rule-card-title">BR-CO-26: Fehlende Verkäuferkennung (BT-29, BT-30 oder BT-31)</span><span class="rule-card-desc">Zur eindeutigen Identifikation muss die Rechnung mindestens eine der Kennungen BT-29 (Verkäuferkennung), BT-30 (Handelsregister-ID) oder BT-31 (USt-IdNr.) enthalten.</span></a></div></section><section class="rule-group" id="group-br-s"><h2>Regelbesteuerung / Standard-USt (BR-S)</h2><div class="index-grid"><a class="rule-card" href="/de/regeln/br-s-01/" data-search="br-s-01 br-s-01: fehlende ust-aufschlüsselung (bg-23) für kategorie &#x27;s&#x27; sobald mindestens eine position, ein nachlass oder ein zuschlag die ust-kategorie &#x27;s&#x27; trägt, muss mindestens ein bg-23-block mit kategorie &#x27;s&#x27; vorhanden sein. en 16931-1 bg-23 bt-118 bt-151"><span class="rule-card-id">BR-S-01 · BG-23 / BT-118 / BT-151</span><span class="rule-card-title">BR-S-01: Fehlende USt-Aufschlüsselung (BG-23) für Kategorie &#x27;S&#x27;</span><span class="rule-card-desc">Sobald mindestens eine Position, ein Nachlass oder ein Zuschlag die USt-Kategorie &#x27;S&#x27; trägt, muss mindestens ein BG-23-Block mit Kategorie &#x27;S&#x27; vorhanden sein.</span></a><a class="rule-card" href="/de/regeln/br-s-02/" data-search="br-s-02 br-s-02: fehlende verkäufer-ust-idnr. oder steuernummer bei kategorie &#x27;s&#x27; weist eine rechnung regelbesteuerung (&#x27;s&#x27;) aus, muss zwingend bt-31 (ust-idnr.), bt-32 (steuernummer) oder bt-63 (steuervertreter) angegeben sein. en 16931-1 bt-31 bt-32 bt-63 bt-151"><span class="rule-card-id">BR-S-02 · BT-31 / BT-32 / BT-63</span><span class="rule-card-title">BR-S-02: Fehlende Verkäufer-USt-IdNr. oder Steuernummer bei Kategorie &#x27;S&#x27;</span><span class="rule-card-desc">Weist eine Rechnung Regelbesteuerung (&#x27;S&#x27;) aus, muss zwingend BT-31 (USt-IdNr.), BT-32 (Steuernummer) oder BT-63 (Steuervertreter) angegeben sein.</span></a><a class="rule-card" href="/de/regeln/br-s-05/" data-search="br-s-05 br-s-05: position mit kategorie &#x27;s&#x27; hat steuersatz 0 % (bt-152) bei jeder rechnungsposition mit ust-kategorie &#x27;s&#x27; muss der angegebene steuersatz (bt-152) strikt größer als 0 sein. en 16931-1 bt-151 bt-152 bg-25"><span class="rule-card-id">BR-S-05 · BT-151 / BT-152 / BG-25</span><span class="rule-card-title">BR-S-05: Position mit Kategorie &#x27;S&#x27; hat Steuersatz 0 % (BT-152)</span><span class="rule-card-desc">Bei jeder Rechnungsposition mit USt-Kategorie &#x27;S&#x27; muss der angegebene Steuersatz (BT-152) strikt größer als 0 sein.</span></a><a class="rule-card" href="/de/regeln/br-s-08/" data-search="br-s-08 br-s-08: steuerbemessungsgrundlage (bt-116) für kategorie &#x27;s&#x27; stimmt nicht je steuersatz für jeden einzelnen standard-steuersatz (bt-119) muss bt-116 exakt der summe aller &#x27;s&#x27;-positionsbeträge (bt-131) plus zuschläge (bt-99) minus nachlässe (bt-92) desselben steuersatzes entsprechen. en 16931-1 bt-116 bt-119 bt-131 bt-92 bt-99"><span class="rule-card-id">BR-S-08 · BT-116 / BT-119 / BT-131</span><span class="rule-card-title">BR-S-08: Steuerbemessungsgrundlage (BT-116) für Kategorie &#x27;S&#x27; stimmt nicht je Steuersatz</span><span class="rule-card-desc">Für jeden einzelnen Standard-Steuersatz (BT-119) muss BT-116 exakt der Summe aller &#x27;S&#x27;-Positionsbeträge (BT-131) plus Zuschläge (BT-99) minus Nachlässe (BT-92) desselben Steuersatzes entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-s-09/" data-search="br-s-09 br-s-09: fehlerhafte berechnung des standard-ust-betrags (bt-117) in jeder bg-23-aufschlüsselung mit kategorie &#x27;s&#x27; muss bt-117 exakt bt-116 × (bt-119 / 100) entsprechen. en 16931-1 bt-117 bt-116 bt-119 bg-23"><span class="rule-card-id">BR-S-09 · BT-117 / BT-116 / BT-119</span><span class="rule-card-title">BR-S-09: Fehlerhafte Berechnung des Standard-USt-Betrags (BT-117)</span><span class="rule-card-desc">In jeder BG-23-Aufschlüsselung mit Kategorie &#x27;S&#x27; muss BT-117 exakt BT-116 × (BT-119 / 100) entsprechen.</span></a><a class="rule-card" href="/de/regeln/br-s-10/" data-search="br-s-10 br-s-10: steuerbefreiungsgrund bei standard-steuersatz (&#x27;s&#x27;) unzulässig eine bg-23-gruppe mit ust-kategorie &#x27;s&#x27; darf weder einen befreiungsgrund-text (bt-120) noch einen befreiungscode (bt-121) enthalten. en 16931-1 bt-118 bt-120 bt-121 bg-23"><span class="rule-card-id">BR-S-10 · BT-118 / BT-120 / BT-121</span><span class="rule-card-title">BR-S-10: Steuerbefreiungsgrund bei Standard-Steuersatz (&#x27;S&#x27;) unzulässig</span><span class="rule-card-desc">Eine BG-23-Gruppe mit USt-Kategorie &#x27;S&#x27; darf weder einen Befreiungsgrund-Text (BT-120) noch einen Befreiungscode (BT-121) enthalten.</span></a></div></section><section class="rule-group" id="group-br-vat-special"><h2>Reverse Charge, Befreiung &amp; EU-Lieferung (BR-AE / BR-E / BR-IC)</h2><div class="index-grid"><a class="rule-card" href="/de/regeln/br-ae-01/" data-search="br-ae-01 br-ae-01: reverse-charge-rechnung (&#x27;ae&#x27;) benötigt genau einen &#x27;ae&#x27;-steuerblock enthält eine rechnung positionen, nachlässe oder zuschläge mit kategorie &#x27;ae&#x27; (reverse charge), muss bg-23 genau eine (nicht null, nicht zwei) gruppe mit kategorie &#x27;ae&#x27; enthalten. en 16931-1 bg-23 bt-118 bt-151"><span class="rule-card-id">BR-AE-01 · BG-23 / BT-118 / BT-151</span><span class="rule-card-title">BR-AE-01: Reverse-Charge-Rechnung (&#x27;AE&#x27;) benötigt genau einen &#x27;AE&#x27;-Steuerblock</span><span class="rule-card-desc">Enthält eine Rechnung Positionen, Nachlässe oder Zuschläge mit Kategorie &#x27;AE&#x27; (Reverse Charge), muss BG-23 genau eine (nicht null, nicht zwei) Gruppe mit Kategorie &#x27;AE&#x27; enthalten.</span></a><a class="rule-card" href="/de/regeln/br-ae-02/" data-search="br-ae-02 br-ae-02: fehlende verkäufer- oder käufer-ust-idnr. bei reverse charge (&#x27;ae&#x27;) eine reverse-charge-rechnung (&#x27;ae&#x27;) muss zwingend sowohl den verkäufer (bt-31/bt-32/bt-63) als auch den käufer (bt-48 ust-idnr. oder bt-47 handelsregister-id) identifizieren. en 16931-1 bt-31 bt-32 bt-48 bt-47 bt-63"><span class="rule-card-id">BR-AE-02 · BT-31 / BT-32 / BT-48</span><span class="rule-card-title">BR-AE-02: Fehlende Verkäufer- oder Käufer-USt-IdNr. bei Reverse Charge (&#x27;AE&#x27;)</span><span class="rule-card-desc">Eine Reverse-Charge-Rechnung (&#x27;AE&#x27;) muss zwingend sowohl den Verkäufer (BT-31/BT-32/BT-63) als auch den Käufer (BT-48 USt-IdNr. oder BT-47 Handelsregister-ID) identifizieren.</span></a><a class="rule-card" href="/de/regeln/br-ae-05/" data-search="br-ae-05 br-ae-05: reverse-charge-position (&#x27;ae&#x27;) muss steuersatz 0 % haben (bt-152) bei jeder position (bg-25) mit kategorie &#x27;ae&#x27; muss der positions-steuersatz (bt-152) exakt 0 betragen. en 16931-1 bt-151 bt-152 bg-25"><span class="rule-card-id">BR-AE-05 · BT-151 / BT-152 / BG-25</span><span class="rule-card-title">BR-AE-05: Reverse-Charge-Position (&#x27;AE&#x27;) muss Steuersatz 0 % haben (BT-152)</span><span class="rule-card-desc">Bei jeder Position (BG-25) mit Kategorie &#x27;AE&#x27; muss der Positions-Steuersatz (BT-152) exakt 0 betragen.</span></a><a class="rule-card" href="/de/regeln/br-ae-10/" data-search="br-ae-10 br-ae-10: fehlender befreiungsgrund bei reverse charge (&#x27;ae&#x27;) eine bg-23-aufschlüsselung mit kategorie &#x27;ae&#x27; muss zwingend einen befreiungscode (bt-121, z. b. vatex-eu-ae) oder einen befreiungstext (bt-120, &#x27;steuerschuldnerschaft des leistungsempfängers&#x27;) enthalten. en 16931-1 bt-118 bt-120 bt-121 bg-23"><span class="rule-card-id">BR-AE-10 · BT-118 / BT-120 / BT-121</span><span class="rule-card-title">BR-AE-10: Fehlender Befreiungsgrund bei Reverse Charge (&#x27;AE&#x27;)</span><span class="rule-card-desc">Eine BG-23-Aufschlüsselung mit Kategorie &#x27;AE&#x27; muss zwingend einen Befreiungscode (BT-121, z. B. VATEX-EU-AE) oder einen Befreiungstext (BT-120, &#x27;Steuerschuldnerschaft des Leistungsempfängers&#x27;) enthalten.</span></a><a class="rule-card" href="/de/regeln/br-e-05/" data-search="br-e-05 br-e-05: steuerbefreite position (&#x27;e&#x27;) muss steuersatz 0 % haben (bt-152) bei jeder steuerbefreiten position (&#x27;e&#x27;, z. b. kleinunternehmer nach §19 ustg oder §4 ustg) muss der positions-steuersatz (bt-152) exakt 0 betragen. en 16931-1 bt-151 bt-152 bg-25"><span class="rule-card-id">BR-E-05 · BT-151 / BT-152 / BG-25</span><span class="rule-card-title">BR-E-05: Steuerbefreite Position (&#x27;E&#x27;) muss Steuersatz 0 % haben (BT-152)</span><span class="rule-card-desc">Bei jeder steuerbefreiten Position (&#x27;E&#x27;, z. B. Kleinunternehmer nach §19 UStG oder §4 UStG) muss der Positions-Steuersatz (BT-152) exakt 0 betragen.</span></a><a class="rule-card" href="/de/regeln/br-e-10/" data-search="br-e-10 br-e-10: fehlender steuerbefreiungsgrund bei kategorie &#x27;e&#x27; jede bg-23-aufschlüsselung mit kategorie &#x27;e&#x27; muss zwingend einen befreiungsgrund-text (bt-120) oder einen befreiungscode (bt-121) angeben. en 16931-1 bt-118 bt-120 bt-121 bg-23"><span class="rule-card-id">BR-E-10 · BT-118 / BT-120 / BT-121</span><span class="rule-card-title">BR-E-10: Fehlender Steuerbefreiungsgrund bei Kategorie &#x27;E&#x27;</span><span class="rule-card-desc">Jede BG-23-Aufschlüsselung mit Kategorie &#x27;E&#x27; muss zwingend einen Befreiungsgrund-Text (BT-120) oder einen Befreiungscode (BT-121) angeben.</span></a><a class="rule-card" href="/de/regeln/br-ic-02/" data-search="br-ic-02 br-ic-02: fehlende verkäufer- oder käufer-ust-idnr. bei innergemeinschaftlicher lieferung (&#x27;k&#x27;) bei innergemeinschaftlichen warenlieferungen (kategorie &#x27;k&#x27;) müssen zwingend sowohl die verkäufer-ust-idnr. (bt-31/bt-63) als auch die käufer-ust-idnr. (bt-48) im xml stehen. en 16931-1 bt-31 bt-48 bt-63 bt-151"><span class="rule-card-id">BR-IC-02 · BT-31 / BT-48 / BT-63</span><span class="rule-card-title">BR-IC-02: Fehlende Verkäufer- oder Käufer-USt-IdNr. bei innergemeinschaftlicher Lieferung (&#x27;K&#x27;)</span><span class="rule-card-desc">Bei innergemeinschaftlichen Warenlieferungen (Kategorie &#x27;K&#x27;) müssen zwingend sowohl die Verkäufer-USt-IdNr. (BT-31/BT-63) als auch die Käufer-USt-IdNr. (BT-48) im XML stehen.</span></a><a class="rule-card" href="/de/regeln/br-ic-10/" data-search="br-ic-10 br-ic-10: fehlender befreiungsgrund bei innergemeinschaftlicher lieferung (&#x27;k&#x27;) eine bg-23-gruppe mit kategorie &#x27;k&#x27; muss zwingend den befreiungscode &#x27;vatex-eu-ic&#x27; (bt-121) und/oder einen befreiungstext (bt-120) enthalten. en 16931-1 bt-118 bt-120 bt-121 bg-23"><span class="rule-card-id">BR-IC-10 · BT-118 / BT-120 / BT-121</span><span class="rule-card-title">BR-IC-10: Fehlender Befreiungsgrund bei innergemeinschaftlicher Lieferung (&#x27;K&#x27;)</span><span class="rule-card-desc">Eine BG-23-Gruppe mit Kategorie &#x27;K&#x27; muss zwingend den Befreiungscode &#x27;VATEX-EU-IC&#x27; (BT-121) und/oder einen Befreiungstext (BT-120) enthalten.</span></a></div></section><section class="rule-group" id="group-br-cl-dec"><h2>Codelisten &amp; Nachkommastellen (BR-CL / BR-DEC)</h2><div class="index-grid"><a class="rule-card" href="/de/regeln/br-cl-01/" data-search="br-cl-01 br-cl-01: ungültiger dokumenttyp-code (bt-3 / untdid 1001) der dokumenttyp-code (bt-3) muss aus der zulässigen untdid-1001-teilmenge stammen (z. b. 380 rechnung, 381 gutschrift, 384 korrekturrechnung); bei ubl 381 ist zwingend das wurzelelement &lt;creditnote&gt; zu verwenden. en 16931-1 bt-3"><span class="rule-card-id">BR-CL-01 · BT-3</span><span class="rule-card-title">BR-CL-01: Ungültiger Dokumenttyp-Code (BT-3 / UNTDID 1001)</span><span class="rule-card-desc">Der Dokumenttyp-Code (BT-3) muss aus der zulässigen UNTDID-1001-Teilmenge stammen (z. B. 380 Rechnung, 381 Gutschrift, 384 Korrekturrechnung); bei UBL 381 ist zwingend das Wurzelelement &lt;CreditNote&gt; zu verwenden.</span></a><a class="rule-card" href="/de/regeln/br-cl-16/" data-search="br-cl-16 br-cl-16: ungültiger zahlungsart-code (bt-81 / uncl 4461) der code für das zahlungsmittel (bt-81) muss ein gültiger wert der uncl-4461-codeliste sein (z. b. 58 sepa-überweisung, 30 überweisung, 48 karte, 59 sepa-lastschrift). en 16931-1 bt-81 bg-16"><span class="rule-card-id">BR-CL-16 · BT-81 / BG-16</span><span class="rule-card-title">BR-CL-16: Ungültiger Zahlungsart-Code (BT-81 / UNCL 4461)</span><span class="rule-card-desc">Der Code für das Zahlungsmittel (BT-81) muss ein gültiger Wert der UNCL-4461-Codeliste sein (z. B. 58 SEPA-Überweisung, 30 Überweisung, 48 Karte, 59 SEPA-Lastschrift).</span></a><a class="rule-card" href="/de/regeln/br-cl-23/" data-search="br-cl-23 br-cl-23: ungültige mengeneinheit (@unitcode / un/ece rec 20) jedes unitcode-attribut (bt-130 / bt-150) muss ein gültiger code aus un/ece recommendation 20 (inkl. rec 21) sein – etwa &#x27;c62&#x27; (einheit), &#x27;h87&#x27; (stück), &#x27;hur&#x27; (stunde) oder &#x27;kgm&#x27; (kilogramm). en 16931-1 bt-130 bt-150 bg-25"><span class="rule-card-id">BR-CL-23 · BT-130 / BT-150 / BG-25</span><span class="rule-card-title">BR-CL-23: Ungültige Mengeneinheit (@unitCode / UN/ECE Rec 20)</span><span class="rule-card-desc">Jedes unitCode-Attribut (BT-130 / BT-150) muss ein gültiger Code aus UN/ECE Recommendation 20 (inkl. Rec 21) sein – etwa &#x27;C62&#x27; (Einheit), &#x27;H87&#x27; (Stück), &#x27;HUR&#x27; (Stunde) oder &#x27;KGM&#x27; (Kilogramm).</span></a><a class="rule-card" href="/de/regeln/br-dec-14/" data-search="br-dec-14 br-dec-14: rechnungs-bruttobetrag (bt-112) hat mehr als 2 nachkommastellen der gesamtbetrag inkl. ust (bt-112 / grandtotalamount / taxinclusiveamount) darf maximal 2 nachkommastellen enthalten. en 16931-1 bt-112"><span class="rule-card-id">BR-DEC-14 · BT-112</span><span class="rule-card-title">BR-DEC-14: Rechnungs-Bruttobetrag (BT-112) hat mehr als 2 Nachkommastellen</span><span class="rule-card-desc">Der Gesamtbetrag inkl. USt (BT-112 / GrandTotalAmount / TaxInclusiveAmount) darf maximal 2 Nachkommastellen enthalten.</span></a></div></section>
+
+    <section class="cta-box">
+      <h2>Eigene E-Rechnung lokal im Browser validieren</h2>
+      <p>Laden Sie Ihre CII-XML-Datei im kostenlosen LocalTools XML-Prüfer – 100 % lokal ohne Server-Upload.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/tools/eu-einvoice-woocommerce/#xml-inspector">Zum lokalen XML-Prüfer</a>
+        <a class="btn btn-ghost" href="/tools/eu-einvoice-woocommerce/#pricing">WooCommerce Free Core &amp; Pro</a>
+      </div>
+    </section>
+
+    <h2>Häufige Fragen</h2>
+    <div class="faq-list">
+      <article class="faq-card"><h3>Welche Standards decken diese 50 Fehler-Guides ab?</h3><p>Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0-Regeln (BR-DE-*) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09 und XRechnung 3.0 (CII &amp; UBL 2.1) ab.</p></article><article class="faq-card"><h3>Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?</h3><p>Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren.</p></article>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-flex">
+      <div>© 2026 <a href="/">LocalTools Studio</a> · 100% Local EU E-Invoice Tools</div>
+      <div>
+        <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice for WooCommerce</a> ·
+        <a href="/de/regeln/">Alle 50 Fehler-Guides</a> ·
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:0;">Technischer Hinweis: Diese KoSIT-/EN-16931-Dokumentation unterstützt bei der technischen Fehlerbehebung von XRechnung-, ZUGFeRD- und Factur-X-XML-Dateien und ersetzt keine Rechts- oder Steuerberatung.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  const input = document.getElementById("ruleSearch");
+  const countEl = document.getElementById("ruleCount");
+  const cards = Array.from(document.querySelectorAll(".rule-card[data-search]"));
+  const groups = Array.from(document.querySelectorAll(".rule-group"));
+  const suffix = " Regeln sichtbar";
+  if (!input) return;
+  input.addEventListener("input", function () {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function (card) {
+      const show = !q || card.getAttribute("data-search").indexOf(q) !== -1;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    groups.forEach(function (grp) {
+      const anyVisible = Array.from(grp.querySelectorAll(".rule-card")).some(function (c) {
+        return c.style.display !== "none";
+      });
+      grp.style.display = anyVisible ? "" : "none";
+    });
+    if (countEl) countEl.textContent = visible + suffix;
+  });
+})();
+</script>
+</body>
+</html>
