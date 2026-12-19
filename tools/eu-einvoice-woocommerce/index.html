@@ -441,6 +441,320 @@
     .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
     .status-err { background: var(--warn-bg); color: var(--warn-ink); }
 
+    /* Mandate Countdown & Tri-Country Timeline */
+    .mandate-section {
+      padding: 40px 0 48px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .countdown-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border: 1px solid #1e293b;
+    }
+    .countdown-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 62ch;
+    }
+    .countdown-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #5eead4;
+    }
+    .countdown-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+    .countdown-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cd-box {
+      min-width: 72px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      text-align: center;
+    }
+    .cd-num {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #5eead4;
+    }
+    .cd-unit {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .cd-active-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .timeline-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timeline-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .timeline-card-head h3 {
+      font-size: 16px;
+      margin: 0;
+      color: var(--ink);
+    }
+    .timeline-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .timeline-tag.urgent {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .timeline-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .timeline-steps li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .timeline-steps li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .timeline-steps li.highlight {
+      color: var(--ink);
+      font-weight: 700;
+      background: #f0fdfa;
+      border-radius: 6px;
+      padding: 6px 8px 6px 20px;
+    }
+    .timeline-steps li.highlight::before {
+      left: 6px;
+    }
+    .timeline-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    /* Rule Query Context Banner inside Inspector */
+    .rule-context-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Vorsteuerabzug Risk Callout */
+    .risk-callout {
+      margin-top: 24px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 5px solid #b91c1c;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .risk-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #991b1b;
+      margin-bottom: 6px;
+    }
+    .risk-callout h3 {
+      font-size: 19px;
+      color: #7f1d1d;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .risk-callout p {
+      font-size: 14.5px;
+      color: #450a0a;
+      margin-bottom: 16px;
+      max-width: 78ch;
+    }
+    .risk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-danger {
+      background: #991b1b;
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #7f1d1d;
+    }
+    .btn-danger-outline {
+      background: #ffffff;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger-outline:hover {
+      background: #fff1f2;
+    }
+
+    /* Pro v2.0 Roadmap & Pricing Transition Banner */
+    .transition-panel {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+    .transition-top {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .transition-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .transition-box.early {
+      border-color: var(--primary);
+      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.08);
+    }
+    .transition-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .transition-pill.early {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    .transition-pill.next {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .transition-box p {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .roadmap-head {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .roadmap-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .roadmap-grid li {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .roadmap-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    @media (max-width: 860px) {
+      .transition-top, .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .countdown-timer {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
     /* FAQ */
     .faq-item {
       padding: 18px 0;
@@ -529,7 +843,8 @@
     <div class="nav-right">
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#inspector" data-i18n="nav_inspector">XML Inspector</a>
+        <a href="#xml-inspector" data-i18n="nav_inspector">XML Inspector</a>
+        <a href="/rules/" data-rules-link="true" data-i18n="nav_rules">50 Error Guides</a>
         <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
@@ -564,6 +879,61 @@
     </div>
   </section>
 
+  <!-- 2027-01-01 COUNTDOWN & DE / FR / BE TIMELINE -->
+  <section class="mandate-section" id="mandates" aria-label="EU B2B E-Invoicing Mandate Countdown and Country Timelines">
+    <div class="container">
+      <div class="countdown-banner">
+        <div class="countdown-meta">
+          <span class="countdown-kicker" data-i18n="cd_kicker">Germany B2B E-Invoicing Deadline · 2027-01-01 00:00 CET</span>
+          <div class="countdown-title" data-i18n="cd_title">Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance</div>
+        </div>
+        <div class="countdown-timer" id="mandateCountdown" aria-live="polite">
+          <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit" data-i18n="cd_days">Days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-unit" data-i18n="cd_hours">Hours</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-unit" data-i18n="cd_mins">Mins</span></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="timeline-card">
+          <div class="timeline-card-head">
+            <h3 data-i18n="tl_de_title">Germany (BMF Oct 15, 2026 letter)</h3>
+            <span class="timeline-tag urgent" data-i18n="tl_de_tag">Next: 2027-01-01</span>
+          </div>
+          <ul class="timeline-steps">
+            <li data-i18n="tl_de_s1">2025-01-01: All domestic B2B businesses must receive structured e-invoices.</li>
+            <li class="highlight" data-i18n="tl_de_s2">2027-01-01: Mandatory B2B issuance for prior-year revenue &gt;€800k.</li>
+            <li data-i18n="tl_de_s3">2028-01-01: Mandatory B2B issuance for all domestic businesses.</li>
+          </ul>
+          <p class="timeline-note" data-i18n="tl_de_note">Decentralized model (no central platform); ≤€250 small-invoice exemption (§33 UStDV).</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-card-head">
+            <h3 data-i18n="tl_fr_title">France (impots.gouv.fr)</h3>
+            <span class="timeline-tag" data-i18n="tl_fr_tag">PA Reform</span>
+          </div>
+          <ul class="timeline-steps">
+            <li data-i18n="tl_fr_s1">2026-09-01: All businesses must receive; Large &amp; Mid-sized (GE/ETI) must issue.</li>
+            <li class="highlight" data-i18n="tl_fr_s2">2027-09-01: Mandatory B2B issuance for SME &amp; Micro businesses via Plateforme Agréée (PA).</li>
+          </ul>
+          <p class="timeline-note" data-i18n="tl_fr_note">Structured Factur-X (EN 16931 CII) &amp; UBL routed through accredited Plateformes Agréées (PA).</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-card-head">
+            <h3 data-i18n="tl_be_title">Belgium</h3>
+            <span class="timeline-tag" data-i18n="tl_be_tag">Active</span>
+          </div>
+          <ul class="timeline-steps">
+            <li class="highlight" data-i18n="tl_be_s1">2026-01-01: Mandatory structured B2B e-invoicing via Peppol.</li>
+          </ul>
+          <p class="timeline-note" data-i18n="tl_be_note">EN 16931 structured XML (Peppol BIS Billing 3.0) required across VAT-registered Belgian B2B trades.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURES -->
   <section id="features">
     <div class="container">
@@ -589,13 +959,18 @@
   </section>
 
   <!-- FREE LOCAL XML INSPECTOR -->
-  <section id="inspector">
+  <section id="xml-inspector" style="scroll-margin-top: 72px;">
+    <span id="inspector" style="position:relative;top:-80px;display:block;height:0;" aria-hidden="true"></span>
     <div class="container">
       <h2 data-i18n="insp_title">Free Local EN 16931 / ZUGFeRD / XRechnung XML Inspector</h2>
       <p class="sec-lead" data-i18n="insp_lead">
         Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.
       </p>
       <div class="inspector-box">
+        <div class="rule-context-banner" id="ruleContextBanner">
+          <span id="ruleContextText"></span>
+          <a id="ruleContextLink" href="/rules/" style="font-weight:700;">View rule guide →</a>
+        </div>
         <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select XML file">
           <strong data-i18n="drop_title">Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select</strong>
           <p data-i18n="drop_sub">100% client-side DOMParser · Works offline · Zero file upload</p>
@@ -606,6 +981,19 @@
           <div class="inspect-grid" id="inspectGrid"></div>
         </div>
       </div>
+
+      <!-- VORSTEUERABZUG RISK CALLOUT -->
+      <aside class="risk-callout" id="vorsteuerabzug-risk" aria-labelledby="riskTitle">
+        <span class="risk-kicker" data-i18n="risk_kicker">German BMF Circular (Oct 15, 2026) · Input VAT Warning</span>
+        <h3 id="riskTitle" data-i18n="risk_title">Missing XML VAT Fields Risk Buyer Vorsteuerabzug Rejection</h3>
+        <p data-i18n="risk_body">
+          Under Germany's third BMF e-invoicing circular (Oct 15, 2026), all mandatory VAT elements (§14 UStG) must be written directly into the structured XML payload — displaying them only on the visual PDF layer is invalid and can block the buyer's input VAT deduction (Vorsteuerabzug), causing invoice rejection.
+        </p>
+        <div class="risk-actions">
+          <a class="btn btn-danger" href="#xml-inspector" data-i18n="risk_cta_inspect">Validate your XML locally now</a>
+          <a class="btn btn-danger-outline" href="/rules/" data-rules-link="true" data-i18n="risk_cta_rules">Browse 50 KoSIT / EN 16931 Error Fix Guides</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -616,6 +1004,29 @@
       <p class="sec-lead" data-i18n="price_lead">
         The open-source Free Core plugin on WordPress.org has no artificial locks or quotas. Upgrade to the standalone Pro Add-on ZIP only if you need hybrid PDF/A-3 rendering, automation, and bulk accountant exports.
       </p>
+
+      <!-- PRO V2.0 ROADMAP & EARLY-BIRD TRANSITION -->
+      <div class="transition-panel" id="pro-v2-roadmap">
+        <div class="transition-top">
+          <div class="transition-box early">
+            <span class="transition-pill early" data-i18n="eb_pill">Early-Bird One-Time Offer (Ends Dec 31, 2026)</span>
+            <p data-i18n="eb_desc">Current €59 single-site / €129 5-site one-time licenses remain available until 2026-12-31. Early-bird buyers keep their lifetime license forever.</p>
+          </div>
+          <div class="transition-box">
+            <span class="transition-pill next" data-i18n="v2_pill">Starting Jan 1, 2027 · Pro v2.0 Pricing</span>
+            <p data-i18n="v2_desc">Starting 2027-01-01, new Pro v2.0 licenses transition to €49–€99/site/year annual pricing. Lock in the one-time buyout before 2026-12-31.</p>
+          </div>
+        </div>
+        <div class="roadmap-head" data-i18n="rm_head">Pro v2.0 Roadmap (100% Pure Local PHP, Zero External APIs):</div>
+        <ol class="roadmap-grid">
+          <li><span class="roadmap-idx">1</span><span data-i18n="rm_1">XRechnung 3.0 dual syntax (UBL 2.1 + CII)</span></li>
+          <li><span class="roadmap-idx">2</span><span data-i18n="rm_2">Gutschrift / Credit Notes (TypeCode 381 / 384, with UBL 381 using &lt;CreditNote&gt; root element)</span></li>
+          <li><span class="roadmap-idx">3</span><span data-i18n="rm_3">Kleinunternehmer (§19 UStG) &amp; Reverse Charge (AE) with BT-120 / BT-121 exemption reasons</span></li>
+          <li><span class="roadmap-idx">4</span><span data-i18n="rm_4">Leitweg-ID (BT-10) format validation for B2G invoices</span></li>
+          <li><span class="roadmap-idx">5</span><span data-i18n="rm_5">Monthly batch ZIP export for tax advisors / DATEV archiving</span></li>
+          <li><span class="roadmap-idx">6</span><span data-i18n="rm_6">Automatic B2B order email XML/PDF attachment</span></li>
+        </ol>
+      </div>
 
       <div class="pricing-grid" style="margin-bottom: 36px;">
         <div class="price-card">
@@ -810,12 +1221,28 @@
   // === TRILINGUAL I18N (EN / DE / FR) ===
   const I18N = {
     en: {
-      nav_features: "Features", nav_inspector: "XML Inspector", nav_pricing: "Pricing", nav_faq: "FAQ",
+      nav_features: "Features", nav_inspector: "XML Inspector", nav_rules: "50 Error Guides", nav_pricing: "Pricing", nav_faq: "FAQ",
       hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
       hero_title: "100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.",
       cta_free: "Get Free Core Plugin", cta_inspect: "Inspect an E-Invoice XML Locally",
       trust_1: "✓ 100% Local PHP (GDPR-First)", trust_2: "✓ Verified with Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS Ready", trust_4: "✓ One-Time Buyout, No Subscriptions",
+      cd_kicker: "Germany B2B E-Invoicing Deadline · 2027-01-01 00:00 CET",
+      cd_title: "Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance",
+      cd_days: "Days", cd_hours: "Hours", cd_mins: "Mins",
+      cd_active: "Germany €800k+ B2B Issuance Mandate Active",
+      tl_de_title: "Germany (BMF Oct 15, 2026 letter)", tl_de_tag: "Next: 2027-01-01",
+      tl_de_s1: "2025-01-01: All domestic B2B businesses must receive structured e-invoices.",
+      tl_de_s2: "2027-01-01: Mandatory B2B issuance for prior-year revenue >€800k.",
+      tl_de_s3: "2028-01-01: Mandatory B2B issuance for all domestic businesses.",
+      tl_de_note: "Decentralized model (no central platform); ≤€250 small-invoice exemption (§33 UStDV).",
+      tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "PA Reform",
+      tl_fr_s1: "2026-09-01: All businesses must receive; Large & Mid-sized (GE/ETI) must issue.",
+      tl_fr_s2: "2027-09-01: Mandatory B2B issuance for SME & Micro businesses via Plateforme Agréée (PA).",
+      tl_fr_note: "Structured Factur-X (EN 16931 CII) & UBL routed through accredited Plateformes Agréées (PA).",
+      tl_be_title: "Belgium", tl_be_tag: "Active",
+      tl_be_s1: "2026-01-01: Mandatory structured B2B e-invoicing via Peppol.",
+      tl_be_note: "EN 16931 structured XML (Peppol BIS Billing 3.0) required across VAT-registered Belgian B2B trades.",
       feat_title: "Built for the 2026–2027 European E-Invoicing Mandates",
       feat_lead: "Plain PDFs are no longer valid B2B e-invoices under Germany's and France's phased mandates. LocalTools EU E-Invoice keeps your store compliant without handing customer order data to a third-party SaaS.",
       f1_t: "Three Official Profiles", f1_d: "Switch seamlessly between Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 (EN 16931), and XRechnung 3.0 (with German BT-23 business process URN).",
@@ -825,16 +1252,48 @@
       insp_lead: "Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.",
       drop_title: "Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select",
       drop_sub: "100% client-side DOMParser · Works offline · Zero file upload",
+      risk_kicker: "German BMF Circular (Oct 15, 2026) · Input VAT Warning",
+      risk_title: "Missing XML VAT Fields Risk Buyer Vorsteuerabzug Rejection",
+      risk_body: "Under Germany's third BMF e-invoicing circular (Oct 15, 2026), all mandatory VAT elements (§14 UStG) must be written directly into the structured XML payload — displaying them only on the visual PDF layer is invalid and can block the buyer's input VAT deduction (Vorsteuerabzug), causing invoice rejection.",
+      risk_cta_inspect: "Validate your XML locally now",
+      risk_cta_rules: "Browse 50 KoSIT / EN 16931 Error Fix Guides",
       price_title: "Simple, Honest Pricing — Free Core + Optional Pro Add-on",
-      price_lead: "The open-source Free Core plugin on WordPress.org has no artificial locks or quotas. Upgrade to the standalone Pro Add-on ZIP only if you need hybrid PDF/A-3 rendering, automation, and bulk accountant exports."
+      price_lead: "The open-source Free Core plugin on WordPress.org has no artificial locks or quotas. Upgrade to the standalone Pro Add-on ZIP only if you need hybrid PDF/A-3 rendering, automation, and bulk accountant exports.",
+      eb_pill: "Early-Bird One-Time Offer (Ends Dec 31, 2026)",
+      eb_desc: "Current €59 single-site / €129 5-site one-time licenses remain available until 2026-12-31. Early-bird buyers keep their lifetime license forever.",
+      v2_pill: "Starting Jan 1, 2027 · Pro v2.0 Pricing",
+      v2_desc: "Starting 2027-01-01, new Pro v2.0 licenses transition to €49–€99/site/year annual pricing. Lock in the one-time buyout before 2026-12-31.",
+      rm_head: "Pro v2.0 Roadmap (100% Pure Local PHP, Zero External APIs):",
+      rm_1: "XRechnung 3.0 dual syntax (UBL 2.1 + CII)",
+      rm_2: "Gutschrift / Credit Notes (TypeCode 381 / 384, with UBL 381 using <CreditNote> root element)",
+      rm_3: "Kleinunternehmer (§19 UStG) & Reverse Charge (AE) with BT-120 / BT-121 exemption reasons",
+      rm_4: "Leitweg-ID (BT-10) format validation for B2G invoices",
+      rm_5: "Monthly batch ZIP export for tax advisors / DATEV archiving",
+      rm_6: "Automatic B2B order email XML/PDF attachment"
     },
     de: {
-      nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_pricing: "Preise", nav_faq: "FAQ",
+      nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_rules: "50 Fehler-Guides", nav_pricing: "Preise", nav_faq: "FAQ",
       hero_badge: "EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0",
       hero_title: "100 % lokale E-Rechnungen für WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Erstellen Sie konforme EN-16931-CII-XML- und hybride PDF/A-3-E-Rechnungen direkt auf Ihrem eigenen WordPress-Server. Keine Cloud-Uploads, keine Gebühr pro Rechnung und vollständig HPOS-kompatibel.",
       cta_free: "Kostenloses Basis-Plugin", cta_inspect: "E-Rechnung XML lokal prüfen",
       trust_1: "✓ 100 % lokales PHP (DSGVO-konform)", trust_2: "✓ Geprüft mit Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS-kompatibel", trust_4: "✓ Einmalkauf statt Abo",
+      cd_kicker: "Deutsche B2B-E-Rechnungspflicht · 01.01.2027 00:00 MEZ",
+      cd_title: "Countdown zur B2B-Ausstellungspflicht (>800.000 € Vorjahresumsatz)",
+      cd_days: "Tage", cd_hours: "Std.", cd_mins: "Min.",
+      cd_active: "Deutsche B2B-Ausstellungspflicht (>800.000 €) ist aktiv",
+      tl_de_title: "Deutschland (BMF-Schreiben vom 15.10.2026)", tl_de_tag: "Nächste Frist: 01.01.2027",
+      tl_de_s1: "01.01.2025: Empfangspflicht für alle inländischen B2B-Unternehmen.",
+      tl_de_s2: "01.01.2027: Ausstellungspflicht bei Vorjahresumsatz >800.000 €.",
+      tl_de_s3: "01.01.2028: Allgemeine B2B-Ausstellungspflicht für alle Unternehmen.",
+      tl_de_note: "Dezentrales Modell (keine zentrale Plattform); Kleinbetragsrechnungen ≤250 € befreit (§33 UStDV).",
+      tl_fr_title: "Frankreich (impots.gouv.fr)", tl_fr_tag: "PA-Reform",
+      tl_fr_s1: "01.09.2026: Empfangspflicht für alle + Ausstellungspflicht für Groß-/Mittelbetriebe.",
+      tl_fr_s2: "01.09.2027: Ausstellungspflicht für KMU/Kleinstunternehmen über Plateforme Agréée (PA).",
+      tl_fr_note: "Strukturiertes Factur-X (EN 16931 CII) & UBL über zugelassene Plateformes Agréées (PA).",
+      tl_be_title: "Belgien", tl_be_tag: "Aktiv",
+      tl_be_s1: "01.01.2026: Verpflichtende strukturierte B2B-E-Rechnung über Peppol.",
+      tl_be_note: "EN-16931-XML (Peppol BIS Billing 3.0) im belgischen B2B-Geschäftsverkehr verbindlich.",
       feat_title: "Bereit für die E-Rechnungspflicht 2026–2027",
       feat_lead: "Einfache PDF-Dateien erfüllen die deutsche und französische B2B-E-Rechnungspflicht nicht mehr. Generieren Sie ZUGFeRD 2.5 und XRechnung 3.0 lokal ohne Drittanbieter-Cloud.",
       f1_t: "Drei offizielle Profile", f1_d: "Wechseln Sie nahtlos zwischen ZUGFeRD 2.5 (EN 16931), Factur-X 1.09 und XRechnung 3.0 (inkl. BT-23 Geschäftsprozess-URN).",
@@ -844,16 +1303,48 @@
       insp_lead: "Ziehen Sie eine CII-XML-Datei hierher, um Profil-URN, Verkäufer-/Käuferdaten, Umsatzsteuer und Gesamtbetrag zu prüfen. Läuft 100 % lokal im Browser.",
       drop_title: "EN-16931- / ZUGFeRD- / XRechnung-.xml-Datei hier ablegen oder klicken",
       drop_sub: "100 % lokal im Browser · Offline nutzbar · Kein Datei-Upload",
+      risk_kicker: "BMF-Schreiben (15.10.2026) · Vorsteuerabzug-Warnung",
+      risk_title: "Fehlende XML-USt-Pflichtangaben gefährden den Vorsteuerabzug",
+      risk_body: "Laut drittem BMF-Schreiben vom 15.10.2026 müssen alle gesetzlichen Umsatzsteuer-Pflichtangaben (§14 UStG) echt im strukturierten XML-Datensatz stehen – eine Darstellung nur im visuellen PDF-Teil reicht nicht aus und kann den Vorsteuerabzug des Käufers blockieren sowie zur Rechnungsablehnung führen.",
+      risk_cta_inspect: "XML jetzt lokal im Browser prüfen",
+      risk_cta_rules: "50 KoSIT- / EN-16931-Fehler-Guides durchsuchen",
       price_title: "Transparente Preise — Kostenloses Basis-Plugin + Pro Add-on",
-      price_lead: "Das Open-Source-Basis-Plugin auf WordPress.org hat keine künstlichen Sperren. Das optionale Pro Add-on ergänzt hybride PDF/A-3-Rechnungen, E-Mail-Versand und DATEV/Steuerberater-ZIP-Export."
+      price_lead: "Das Open-Source-Basis-Plugin auf WordPress.org hat keine künstlichen Sperren. Das optionale Pro Add-on ergänzt hybride PDF/A-3-Rechnungen, E-Mail-Versand und DATEV/Steuerberater-ZIP-Export.",
+      eb_pill: "Early-Bird-Einmalkauf (endet am 31.12.2026)",
+      eb_desc: "Die aktuellen Einmallizenzen (59 € Einzelseite / 129 € 5-Seiten) gelten noch bis zum 31.12.2026. Frühkäufer behalten ihre lebenslange Lizenz dauerhaft.",
+      v2_pill: "Ab 01.01.2027 · Pro v2.0 Jahreslizenz",
+      v2_desc: "Ab dem 01.01.2027 wechseln neue Pro-v2.0-Lizenzen auf 49–99 €/Website/Jahr. Sichern Sie sich bis 31.12.2026 die dauerhafte Einmallizenz.",
+      rm_head: "Pro v2.0 Roadmap (100 % reines lokales PHP, ohne externe APIs):",
+      rm_1: "XRechnung 3.0 Dual-Syntax (UBL 2.1 + CII)",
+      rm_2: "Gutschriften / Korrekturrechnungen (TypeCode 381 / 384; UBL 381 mit <CreditNote>-Wurzelelement)",
+      rm_3: "Kleinunternehmer (§19 UStG) & Reverse Charge (AE) mit BT-120 / BT-121 Befreiungsgrund",
+      rm_4: "Leitweg-ID (BT-10) Formatprüfung für B2G-Rechnungen",
+      rm_5: "Monatlicher Sammel-ZIP-Export für Steuerberater / DATEV-Archivierung",
+      rm_6: "Automatischer XML-/PDF-Anhang an WooCommerce-B2B-Bestell-E-Mails"
     },
     fr: {
-      nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_pricing: "Tarifs", nav_faq: "FAQ",
+      nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_rules: "50 Guides d'erreurs", nav_pricing: "Tarifs", nav_faq: "FAQ",
       hero_badge: "EN 16931 · Factur-X 1.09 · ZUGFeRD 2.5 · XRechnung 3.0",
       hero_title: "Factures électroniques UE 100 % locales pour WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Générez des factures EN 16931 CII XML et PDF/A-3 hybrides directement sur votre serveur WordPress. Zéro cloud, zéro frais par facture et compatibilité WooCommerce HPOS.",
       cta_free: "Obtenir le plugin gratuit", cta_inspect: "Inspecter un XML localement",
       trust_1: "✓ 100 % PHP local (RGPD)", trust_2: "✓ Validé avec Mustangproject EN 16931", trust_3: "✓ Compatible WooCommerce HPOS", trust_4: "✓ Achat unique, sans abonnement",
+      cd_kicker: "Échéance B2B Allemagne · 01/01/2027 00:00 CET",
+      cd_title: "Compte à rebours avant l'émission B2B obligatoire en Allemagne (>800 k€)",
+      cd_days: "Jours", cd_hours: "Heures", cd_mins: "Min.",
+      cd_active: "Obligation d'émission B2B Allemagne (>800 k€) en vigueur",
+      tl_de_title: "Allemagne (Circulaire BMF du 15/10/2026)", tl_de_tag: "Prochaine : 01/01/2027",
+      tl_de_s1: "01/01/2025 : Réception obligatoire pour toutes les entreprises B2B.",
+      tl_de_s2: "01/01/2027 : Émission B2B obligatoire si CA année précédente >800 k€.",
+      tl_de_s3: "01/01/2028 : Émission B2B obligatoire pour toutes les entreprises domestiques.",
+      tl_de_note: "Modèle décentralisé (sans plateforme centrale) ; exonération petites factures ≤250 €.",
+      tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "Réforme PA",
+      tl_fr_s1: "01/09/2026 : Réception pour tous + émission obligatoire GE & ETI.",
+      tl_fr_s2: "01/09/2027 : Émission obligatoire PME & Micro via Plateforme Agréée (PA).",
+      tl_fr_note: "Factur-X (EN 16931 CII) et UBL acheminés via des Plateformes Agréées (PA).",
+      tl_be_title: "Belgique", tl_be_tag: "En vigueur",
+      tl_be_s1: "01/01/2026 : Facturation électronique B2B structurée obligatoire via Peppol.",
+      tl_be_note: "XML structuré EN 16931 (Peppol BIS Billing 3.0) requis pour le B2B assujetti à la TVA.",
       feat_title: "Conçu pour la facturation électronique européenne 2026–2027",
       feat_lead: "Un simple PDF ne suffit plus pour les obligations B2B en France et en Allemagne. Produisez vos fichiers Factur-X 1.09 et ZUGFeRD 2.5 localement sans partager vos commandes avec un SaaS tiers.",
       f1_t: "Trois profils officiels", f1_d: "Basculez entre Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 et XRechnung 3.0 en un clic.",
@@ -863,26 +1354,106 @@
       insp_lead: "Déposez un fichier XML CII ci-dessous pour vérifier l'URN du profil, l'émetteur, l'acheteur, la TVA et le total TTC. Exécution 100 % dans votre navigateur.",
       drop_title: "Déposez un fichier .xml Factur-X / EN 16931 ici, ou cliquez pour choisir",
       drop_sub: "100 % côté client · Fonctionne hors ligne · Aucun envoi serveur",
+      risk_kicker: "Circulaire BMF Allemagne (15/10/2026) · Alerte TVA déductible",
+      risk_title: "Mentions TVA absentes du XML : risque de rejet du Vorsteuerabzug",
+      risk_body: "Selon la troisième circulaire allemande du BMF (15/10/2026), les mentions TVA obligatoires doivent figurer dans les balises XML structurées — leur présence uniquement sur le PDF visuel ne suffit pas et peut bloquer la déduction de TVA (Vorsteuerabzug) de l'acheteur et entraîner un rejet.",
+      risk_cta_inspect: "Valider votre XML localement",
+      risk_cta_rules: "Consulter les 50 guides d'erreurs KoSIT / EN 16931",
       price_title: "Tarification simple — Plugin gratuit + Extension Pro optionnelle",
-      price_lead: "Le cœur open-source sur WordPress.org est entièrement fonctionnel sans limite. L'extension Pro ajoute le PDF/A-3 hybride, l'envoi automatique par e-mail et l'export comptable mensuel ZIP."
+      price_lead: "Le cœur open-source sur WordPress.org est entièrement fonctionnel sans limite. L'extension Pro ajoute le PDF/A-3 hybride, l'envoi automatique par e-mail et l'export comptable mensuel ZIP.",
+      eb_pill: "Offre Early-Bird Achat Unique (jusqu'au 31/12/2026)",
+      eb_desc: "Les licences à vie actuelles (59 € mono-site / 129 € 5 sites) restent disponibles jusqu'au 31/12/2026. Les acheteurs Early-Bird conservent leur licence à vie.",
+      v2_pill: "À partir du 01/01/2027 · Tarifs Pro v2.0",
+      v2_desc: "Dès le 01/01/2027, les nouvelles licences Pro v2.0 passent à un abonnement annuel de 49 € à 99 €/site/an. Verrouillez l'achat unique avant le 31/12/2026.",
+      rm_head: "Feuille de route Pro v2.0 (100 % PHP local, zéro API externe) :",
+      rm_1: "Double syntaxe XRechnung 3.0 (UBL 2.1 + CII)",
+      rm_2: "Avoirs / Gutschrift (TypeCode 381 / 384, UBL 381 avec balise racine <CreditNote>)",
+      rm_3: "Kleinunternehmer (§19 UStG) & Autoliquidation (AE) avec motifs BT-120 / BT-121",
+      rm_4: "Validation du format Leitweg-ID (BT-10) pour les factures B2G",
+      rm_5: "Export mensuel ZIP par lots pour experts-comptables / archivage DATEV",
+      rm_6: "Pièce jointe XML/PDF automatique sur les e-mails de commandes B2B"
     }
   };
 
+  let currentLang = "en";
+
+  function renderCountdown() {
+    const container = document.getElementById("mandateCountdown");
+    if (!container) return;
+    const targetMs = Date.parse("2027-01-01T00:00:00+01:00");
+    const diff = targetMs - Date.now();
+    const dict = I18N[currentLang] || I18N.en;
+
+    if (diff <= 0) {
+      container.innerHTML = '<span class="cd-active-pill">' + dict.cd_active.replace(/</g, "&lt;") + '</span>';
+      return;
+    }
+
+    const totalMins = Math.floor(diff / 60000);
+    const days = Math.floor(totalMins / (60 * 24));
+    const hours = Math.floor((totalMins % (60 * 24)) / 60);
+    const mins = totalMins % 60;
+
+    let dEl = document.getElementById("cdDays");
+    let hEl = document.getElementById("cdHours");
+    let mEl = document.getElementById("cdMins");
+    if (!dEl || !hEl || !mEl) {
+      container.innerHTML =
+        '<div class="cd-box"><span class="cd-num" id="cdDays"></span><span class="cd-unit" data-i18n="cd_days">' + dict.cd_days + '</span></div>' +
+        '<div class="cd-box"><span class="cd-num" id="cdHours"></span><span class="cd-unit" data-i18n="cd_hours">' + dict.cd_hours + '</span></div>' +
+        '<div class="cd-box"><span class="cd-num" id="cdMins"></span><span class="cd-unit" data-i18n="cd_mins">' + dict.cd_mins + '</span></div>';
+      dEl = document.getElementById("cdDays");
+      hEl = document.getElementById("cdHours");
+      mEl = document.getElementById("cdMins");
+    }
+    dEl.textContent = String(days).padStart(2, "0");
+    hEl.textContent = String(hours).padStart(2, "0");
+    mEl.textContent = String(mins).padStart(2, "0");
+  }
+
+  function updateRuleContextBanner() {
+    const params = new URLSearchParams(window.location.search);
+    const rawRule = (params.get("rule") || "").trim().toUpperCase();
+    const banner = document.getElementById("ruleContextBanner");
+    const textEl = document.getElementById("ruleContextText");
+    const linkEl = document.getElementById("ruleContextLink");
+    if (!banner || !textEl || !linkEl || !/^BR-[A-Z0-9-]+$/.test(rawRule)) return;
+
+    const slug = rawRule.toLowerCase();
+    const isDe = currentLang === "de";
+    textEl.textContent = isDe
+      ? "Prüfkontext für KoSIT-/EN-16931-Regel " + rawRule + ": Laden Sie Ihre XML-Datei unten zur lokalen Kontrolle."
+      : "Inspecting context for KoSIT / EN 16931 rule " + rawRule + ": drop your XML file below to verify locally.";
+    linkEl.href = isDe ? "/de/regeln/" + slug + "/" : "/rules/" + slug + "/";
+    linkEl.textContent = isDe ? "Zurück zum Leitfaden " + rawRule + " →" : "Back to " + rawRule + " fix guide →";
+    banner.style.display = "flex";
+  }
+
   function setLang(lang) {
-    const dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
+    currentLang = I18N[lang] ? lang : "en";
+    const dict = I18N[currentLang];
+    document.documentElement.lang = currentLang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];
     });
-    document.querySelectorAll(".lang-btn").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    document.querySelectorAll("[data-rules-link]").forEach(function (a) {
+      a.setAttribute("href", currentLang === "de" ? "/de/regeln/" : "/rules/");
     });
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+    });
+    renderCountdown();
+    updateRuleContextBanner();
   }
 
   document.querySelectorAll(".lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
+
+  renderCountdown();
+  setInterval(renderCountdown, 30000);
+  updateRuleContextBanner();
 
   // === 100% LOCAL BROWSER EN 16931 XML INSPECTOR ===
   const dropzone = document.getElementById("dropzone");

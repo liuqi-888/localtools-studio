@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BR-IC-02: Missing Seller or Buyer EU VAT ID for Intra-Community Supply (&#x27;K&#x27;) — Fix Guide &amp; XML Example | LocalTools Studio</title>
+  <meta name="description" content="Any invoice containing Intra-Community Supply (&#x27;K&#x27;) lines must provide BOTH Seller VAT ID (BT-31 or BT-63) AND Buyer VAT ID (BT-48)." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/rules/br-ic-02/" />
+  <link rel="alternate" hreflang="en" href="https://localtoolsstudio.xyz/rules/br-ic-02/" />
+  <link rel="alternate" hreflang="de" href="https://localtoolsstudio.xyz/de/regeln/br-ic-02/" />
+  <link rel="alternate" hreflang="x-default" href="https://localtoolsstudio.xyz/rules/br-ic-02/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/rules/br-ic-02/" />
+  <meta property="og:title" content="BR-IC-02: Missing Seller or Buyer EU VAT ID for Intra-Community Supply (&#x27;K&#x27;) — Fix Guide &amp; XML Example | LocalTools Studio" />
+  <meta property="og:description" content="Any invoice containing Intra-Community Supply (&#x27;K&#x27;) lines must provide BOTH Seller VAT ID (BT-31 or BT-63) AND Buyer VAT ID (BT-48)." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "BR-IC-02: Missing Seller or Buyer EU VAT ID for Intra-Community Supply ('K')",
+  "description": "Any invoice containing Intra-Community Supply ('K') lines must provide BOTH Seller VAT ID (BT-31 or BT-63) AND Buyer VAT ID (BT-48).",
+  "inLanguage": "en",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "mainEntityOfPage": "https://localtoolsstudio.xyz/rules/br-ic-02/",
+  "proficiencyLevel": "Intermediate",
+  "dependencies": "EN 16931-1 (CII & UBL 2.1)",
+  "keywords": "BR-IC-02, EN 16931-1, EN 16931, XRechnung 3.0, ZUGFeRD, BT-31, BT-48, BT-63, BT-151",
+  "author": {
+    "@type": "Organization",
+    "name": "LocalTools Studio",
+    "url": "https://localtoolsstudio.xyz"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LocalTools Studio",
+    "url": "https://localtoolsstudio.xyz"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When should a WooCommerce store use 'K' instead of 'AE'?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 'K' (Intra-Community Supply, VATEX-EU-IC) for cross-border EU B2B physical goods shipments; use 'AE' (Reverse Charge, VATEX-EU-AE) for cross-border EU B2B services and digital supplies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BR-IC-02 accept Buyer Legal Registration ID (BT-47) instead of BT-48?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! Unlike BR-AE-02, BR-IC-02 strictly requires Buyer VAT Identifier (BT-48) with a valid EU country prefix."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --ok-bg: #ecfdf5;
+  --ok-ink: #065f46;
+  --ok-border: #a7f3d0;
+  --warn-bg: #fef2f2;
+  --warn-ink: #991b1b;
+  --warn-border: #fecaca;
+  --amber-bg: #fffbeb;
+  --amber-ink: #92400e;
+  --amber-border: #fde68a;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --radius: 12px;
+  --max: 1040px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand:hover { text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-links a { color: var(--ink-2); font-weight: 500; }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.lang-switch a {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+main { padding: 36px 0 64px; }
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--primary); }
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pill-fatal { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+.pill-warning { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+.pill-std { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+.pill-bt { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+h1 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.lead {
+  font-size: 17px;
+  color: var(--ink-2);
+  max-width: 72ch;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 32px 0 12px;
+}
+h3 { font-size: 16.5px; margin-bottom: 6px; }
+p { color: var(--ink-2); margin-bottom: 12px; }
+
+.spec-quote {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 18px 0 24px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.spec-quote strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px; }
+
+.xml-compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 16px 0 24px;
+}
+.xml-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.xml-card-head {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.xml-card.bad .xml-card-head { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--warn-border); }
+.xml-card.good .xml-card-head { background: var(--ok-bg); color: var(--ok-ink); border-bottom: 1px solid var(--ok-border); }
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.steps-list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+.steps-list li {
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 14px 50px;
+  position: relative;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #f8fafc;
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 28px 0;
+}
+.cta-box h2 { color: #ffffff; margin: 0 0 8px; font-size: 20px; }
+.cta-box p { color: #cbd5e1; margin-bottom: 16px; font-size: 14.5px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: #14b8a6; color: #042f2e; }
+.btn-primary:hover { background: #2dd4bf; }
+.btn-ghost { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+.faq-list { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 28px; }
+.faq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.faq-card h3 { color: var(--ink); margin-bottom: 6px; font-size: 15.5px; }
+.faq-card p { margin: 0; font-size: 14.5px; }
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rule-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+  text-decoration: none;
+}
+.rule-card-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.rule-card-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.rule-card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+/* Index page search & group nav */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0 24px;
+}
+.search-input {
+  flex: 1 1 280px;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: #ffffff;
+}
+.search-input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+.group-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.group-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.group-pill:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) {
+  .related-grid, .index-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="LocalTools Studio" width="24" height="24" style="border-radius:6px;display:block;" />
+      LocalTools Studio
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice Plugin</a>
+        <a href="/tools/eu-einvoice-woocommerce/#xml-inspector">XML Inspector</a>
+        <a href="/rules/">All 50 Rules</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="/rules/br-ic-02/" class="active">EN</a>
+        <a href="/de/regeln/br-ic-02/">DE</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LocalTools Studio</a><span>/</span>
+      <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice</a><span>/</span>
+      <a href="/rules/">50 Error Fix Guides</a><span>/</span>
+      <span aria-current="page">BR-IC-02</span>
+    </nav>
+
+    <div class="meta-row">
+      <span class="pill pill-fatal">Severity: FATAL</span>
+      <span class="pill pill-std">EN 16931-1</span>
+      <span class="pill">CII &amp; UBL 2.1</span>
+      <span class="pill pill-bt">BT-31</span><span class="pill pill-bt">BT-48</span><span class="pill pill-bt">BT-63</span><span class="pill pill-bt">BT-151</span>
+    </div>
+
+    <h1>BR-IC-02: Missing Seller or Buyer EU VAT ID for Intra-Community Supply (&#x27;K&#x27;)</h1>
+    <p class="lead">Any invoice containing Intra-Community Supply (&#x27;K&#x27;) lines must provide BOTH Seller VAT ID (BT-31 or BT-63) AND Buyer VAT ID (BT-48).</p>
+
+    <div class="spec-quote">
+      <strong>Official Business Rule · BR-IC-02</strong>
+      An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is &#x27;Intra-community supply&#x27; (&#x27;K&#x27;) shall contain the Seller VAT Identifier (BT-31) or the Seller tax representative VAT identifier (BT-63) and the Buyer VAT identifier (BT-48).
+    </div>
+
+    <h2>Root Cause in WooCommerce, ERP &amp; XML Generators</h2>
+    <p>Occurs on cross-border EU B2B physical goods shipments marked with CategoryCode &#x27;K&#x27; (§4 Nr. 1b / §6a UStG) when either the seller only entered a national Steuernummer (BT-32 is NOT accepted for BR-IC-02!) or the buyer&#x27;s EU VAT ID (BT-48) was omitted.</p>
+
+    <h2>Broken XML vs. Fixed Valid XML</h2>
+    <div class="xml-compare">
+      <div class="xml-card bad">
+        <div class="xml-card-head"><span>✕ Invalid XML (Triggers BR-IC-02)</span><span>XML</span></div>
+        <pre><code>&lt;!-- Fails BR-IC-02: Seller has only Steuernummer (FC) and Buyer lacks VAT ID (BT-48) --&gt;
+&lt;ram:SellerTradeParty&gt;
+  &lt;ram:Name&gt;Handel GmbH&lt;/ram:Name&gt;
+  &lt;ram:SpecifiedTaxRegistration&gt;
+    &lt;ram:ID schemeID=&quot;FC&quot;&gt;12/345/67890&lt;/ram:ID&gt;
+  &lt;/ram:SpecifiedTaxRegistration&gt;
+&lt;/ram:SellerTradeParty&gt;</code></pre>
+      </div>
+      <div class="xml-card good">
+        <div class="xml-card-head"><span>✓ Fixed Valid XML (Passes BR-IC-02)</span><span>XML</span></div>
+        <pre><code>&lt;!-- Valid BR-IC-02: both Seller (BT-31) and Buyer (BT-48) carry EU VAT IDs with schemeID=&quot;VA&quot; --&gt;
+&lt;ram:SellerTradeParty&gt;
+  &lt;ram:Name&gt;Handel GmbH&lt;/ram:Name&gt;
+  &lt;ram:SpecifiedTaxRegistration&gt;
+    &lt;ram:ID schemeID=&quot;VA&quot;&gt;DE123456789&lt;/ram:ID&gt;
+  &lt;/ram:SpecifiedTaxRegistration&gt;
+&lt;/ram:SellerTradeParty&gt;
+&lt;ram:BuyerTradeParty&gt;
+  &lt;ram:Name&gt;Nordic Parts BV&lt;/ram:Name&gt;
+  &lt;ram:SpecifiedTaxRegistration&gt;
+    &lt;ram:ID schemeID=&quot;VA&quot;&gt;NL123456789B01&lt;/ram:ID&gt;
+  &lt;/ram:SpecifiedTaxRegistration&gt;
+&lt;/ram:BuyerTradeParty&gt;</code></pre>
+      </div>
+    </div>
+
+    <h2>Step-by-Step Fix (WooCommerce &amp; ERP)</h2>
+    <ol class="steps-list">
+      <li>Enter your EU VAT ID (schemeID=&#x27;VA&#x27;, e.g., DE123456789) in Seller Settings — national Steuernummer (FC) cannot be used for intra-EU goods supplies.</li><li>Require and validate the Buyer&#x27;s EU VAT ID (BT-48) at WooCommerce checkout before zero-rating an intra-EU B2B goods shipment under Category &#x27;K&#x27;.</li><li>Also provide Actual Delivery Date (BT-72) and Delivery Country Code (BT-80) to satisfy companion rules BR-IC-11 and BR-IC-12.</li>
+    </ol>
+
+    <section class="cta-box" aria-label="Local XML Inspector CTA">
+      <h2>Validate Your XML for BR-IC-02 100% Locally</h2>
+      <p>Inspect Guideline URN, seller/buyer fields, VAT breakdown, and totals inside your browser with zero file upload — or generate compliant ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0 invoices locally in WooCommerce.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/tools/eu-einvoice-woocommerce/?rule=BR-IC-02#xml-inspector">Open Local XML Inspector (BR-IC-02)</a>
+        <a class="btn btn-ghost" href="/rules/">Browse All 50 Error Guides</a>
+        <a class="btn btn-ghost" href="/tools/eu-einvoice-woocommerce/#pricing">WooCommerce Plugin &amp; Early-Bird Pro</a>
+      </div>
+    </section>
+
+    <h2>Frequently Asked Questions (BR-IC-02)</h2>
+    <div class="faq-list">
+      <article class="faq-card"><h3>When should a WooCommerce store use &#x27;K&#x27; instead of &#x27;AE&#x27;?</h3><p>Use &#x27;K&#x27; (Intra-Community Supply, VATEX-EU-IC) for cross-border EU B2B physical goods shipments; use &#x27;AE&#x27; (Reverse Charge, VATEX-EU-AE) for cross-border EU B2B services and digital supplies.</p></article><article class="faq-card"><h3>Does BR-IC-02 accept Buyer Legal Registration ID (BT-47) instead of BT-48?</h3><p>No! Unlike BR-AE-02, BR-IC-02 strictly requires Buyer VAT Identifier (BT-48) with a valid EU country prefix.</p></article>
+    </div>
+
+    <h2>Related Rules in Reverse Charge, Exempt &amp; Intra-EU VAT (BR-AE / BR-E / BR-IC)</h2>
+    <div class="related-grid">
+      <a class="rule-card" href="/rules/br-ic-10/"><span class="rule-card-id">BR-IC-10</span><span class="rule-card-title">BR-IC-10: Missing Exemption Reason on Intra-Community Supply (&#x27;K&#x27;) Breakdown</span><span class="rule-card-desc">A VAT breakdown (BG-23) with CategoryCode &#x27;K&#x27; (Intra-Community Supply) must include Exemption Reason Code &#x27;VATEX-EU-IC&#x27; (BT-121) and/or Exemption Reason Text (BT-120).</span></a>
+<a class="rule-card" href="/rules/br-ae-01/"><span class="rule-card-id">BR-AE-01</span><span class="rule-card-title">BR-AE-01: Reverse Charge (&#x27;AE&#x27;) Invoice Must Have Exactly One &#x27;AE&#x27; VAT Breakdown</span><span class="rule-card-desc">An invoice containing any line, allowance, or charge with VAT category &#x27;AE&#x27; (Reverse Charge) must contain exactly ONE BG-23 VAT breakdown block with CategoryCode &#x27;AE&#x27;.</span></a>
+<a class="rule-card" href="/rules/br-ae-02/"><span class="rule-card-id">BR-AE-02</span><span class="rule-card-title">BR-AE-02: Missing Seller or Buyer VAT ID on Reverse Charge (&#x27;AE&#x27;) Invoice</span><span class="rule-card-desc">Every Reverse Charge (&#x27;AE&#x27;) invoice must identify BOTH the Seller (BT-31, BT-32, or BT-63) AND the Buyer (BT-48 VAT ID or BT-47 Legal Registration ID).</span></a>
+<a class="rule-card" href="/rules/br-ae-05/"><span class="rule-card-id">BR-AE-05</span><span class="rule-card-title">BR-AE-05: Reverse Charge (&#x27;AE&#x27;) Line Item Must Have 0% VAT Rate (BT-152)</span><span class="rule-card-desc">On any invoice line (BG-25) with VAT category &#x27;AE&#x27; (Reverse Charge), the Invoiced Item VAT Rate (BT-152) must be 0.</span></a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-flex">
+      <div>© 2026 <a href="/">LocalTools Studio</a> · 100% Local EU E-Invoice Tools</div>
+      <div>
+        <a href="/tools/eu-einvoice-woocommerce/">EU E-Invoice for WooCommerce</a> ·
+        <a href="/rules/">All 50 Error Fix Guides</a> ·
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:0;">Technical Disclaimer: This KoSIT / EN 16931 reference assists with technical XML troubleshooting for XRechnung, ZUGFeRD, and Factur-X invoices and does not constitute legal or tax advice.</p>
+  </div>
+</footer>
+</body>
+</html>
