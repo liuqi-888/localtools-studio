@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free EU EAA Accessibility Statement Generator (EN / DE, 7 EU Authorities) — LocalTools Studio</title>
+  <meta name="description" content="100% browser-local European Accessibility Act (EAA / BFSG) Accessibility Statement Generator with verified EU market surveillance authorities (DE, FR, NL, ES, IT, AT, CZ), microenterprise check, and Clean HTML/Markdown export. No overlay, zero tracking." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <link rel="alternate" hreflang="en" href="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <link rel="alternate" hreflang="de" href="https://localtoolsstudio.xyz/de/barrierefreiheitserklaerung-generator/" />
+  <link rel="alternate" hreflang="x-default" href="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <meta property="og:title" content="Free EU EAA Accessibility Statement Generator — LocalTools Studio" />
+  <meta property="og:description" content="Generate an EAA &amp; WCAG 2.1/2.2 AA Accessibility Statement 100% locally in your browser with 7 EU Member State authorities (DE, FR, NL, ES, IT, AT, CZ). No overlay, zero tracking." />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../lib/eaa/statement-wizard.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EU EAA Accessibility Statement Generator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (100% Client-Side Browser)",
+    "url": "https://localtoolsstudio.xyz/tools/eaa-statement-generator/",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "LocalTools Studio",
+      "url": "https://localtoolsstudio.xyz"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this EAA Accessibility Statement Generator send my business details to an external server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The generator runs 100% locally in your browser using static JSON authority data. Zero form inputs are uploaded or stored on any external server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who qualifies for the European Accessibility Act (EAA) microenterprise exemption?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under Directive (EU) 2019/882, microenterprises providing services (fewer than 10 employees and annual turnover or balance sheet total not exceeding EUR 2 million) are generally exempt from EAA service requirements, though publishing a voluntary accessibility statement remains good practice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which EU Member State market surveillance authorities are included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The generator includes verified national law citations and market surveillance authorities for Germany (MLBF AöR / BFSG), France (DGCCRF / Loi 2023-171), the Netherlands (ACM), Spain (Autonomous Community consumer authorities & UTAC / Ley 11/2023), Italy (AgID / D.Lgs. 82/2022), Austria (Sozialministeriumservice / BaFG), and Czechia (ČOI / Act No. 424/2023 Coll.)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does LocalTools Studio install an accessibility overlay widget?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We strictly oppose frontend accessibility overlays. The output is clean semantic HTML, Markdown, or Plain Text that you publish directly on your site alongside real WCAG 2.1/2.2 AA fixes."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a href="../../" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer">A11y Monitor</a>
+        <a href="../">Offline Tools</a>
+        <a href="../eaa-contrast-checker/">Contrast Checker</a>
+        <a href="../../de/barrierefreiheitserklaerung-generator/" class="lang-switch" hreflang="de" lang="de">Deutsch (DE)</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <h1>Free EU EAA Accessibility Statement Generator</h1>
+      <p class="subtitle">Generate a structured European Accessibility Act (Directive (EU) 2019/882) accessibility statement with verified market surveillance authorities across 7 EU Member States — 100% locally in your browser.</p>
+
+      <div class="trust-strip" role="note">
+        <span>No Overlay · Local-First · Informational only, not legal advice</span>
+      </div>
+
+      <div id="eaaWizardApp" data-eaa-base="../../data/eaa">
+        <div id="wizardLoadError" class="wizard-error" role="alert" hidden></div>
+
+        <nav class="step-nav" aria-label="Generator steps">
+          <button type="button" class="step-btn is-current" data-step-nav="1" aria-current="step">
+            <strong>Step 1</strong>
+            <span>Exemption &amp; Business</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="2">
+            <strong>Step 2</strong>
+            <span>EU Target Markets</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="3">
+            <strong>Step 3</strong>
+            <span>Compliance &amp; Contact</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="4">
+            <strong>Step 4</strong>
+            <span>Preview &amp; Export</span>
+          </button>
+        </nav>
+
+        <!-- STEP 1 -->
+        <section class="wizard-panel" data-step-panel="1" aria-labelledby="step1Heading">
+          <h2 id="step1Heading">Step 1: Microenterprise Check &amp; Service Profile</h2>
+          <p class="panel-intro">Check whether the EAA microenterprise service exemption may apply, then enter your organization and website details. Nothing leaves your browser.</p>
+
+          <fieldset class="exemption-fieldset">
+            <legend>Microenterprise Exemption Self-Check (Directive (EU) 2019/882)</legend>
+            <label class="check-row" for="eaaUnder10">
+              <input id="eaaUnder10" type="checkbox" />
+              <span>Fewer than 10 employees (&lt; 10 headcount)</span>
+            </label>
+            <label class="check-row" for="eaaUnder2m">
+              <input id="eaaUnder2m" type="checkbox" />
+              <span>Annual turnover or annual balance sheet total does not exceed &euro;2 million (&le; &euro;2M)</span>
+            </label>
+            <div id="eaaExemptionBanner" class="exemption-banner" role="status" hidden>
+              <strong>Microenterprise Service Exemption May Apply (Non-Blocking Notice)</strong>
+              <span>Service providers meeting both thresholds are generally exempt from mandatory EAA service obligations (hardware/product rules differ). You can still continue to publish a voluntary accessibility statement for customer trust and transparency.</span>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="eaaOrgName">Organization / Store Name</label>
+              <input id="eaaOrgName" type="text" maxlength="200" placeholder="e.g., Nordic Craft GmbH" value="Example Studio GmbH" />
+            </div>
+            <div class="field">
+              <label for="eaaLegalForm">Legal Form / VAT ID (optional)</label>
+              <input id="eaaLegalForm" type="text" maxlength="120" placeholder="e.g., GmbH, VAT DE123456789" />
+            </div>
+            <div class="field">
+              <label for="eaaWebsiteUrl">Website URL</label>
+              <input id="eaaWebsiteUrl" type="url" maxlength="300" placeholder="https://your-store.eu" value="https://example-store.eu" />
+              <span class="field-help">Must start with https:// or http:// to render as a clickable link.</span>
+            </div>
+            <div class="field">
+              <label for="eaaServiceType">Service Category</label>
+              <select id="eaaServiceType">
+                <option value="ecommerce" selected>E-commerce / Online Store</option>
+                <option value="saas">Web Application / SaaS</option>
+                <option value="content_portal">Informational Website / Portal</option>
+                <option value="banking_financial">Consumer Banking / Financial Service</option>
+                <option value="transport_ticketing">Passenger Transport / Ticketing</option>
+                <option value="other">Other Consumer Digital Service</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="eaaServiceDesc">Plain-Language Service Description</label>
+              <textarea id="eaaServiceDesc" maxlength="2000" placeholder="Describe what users can do on your site (e.g., browse products, manage cart, complete online checkout).">Online storefront allowing consumers to browse product pages, review specifications, manage a shopping cart, and complete digital checkout.</textarea>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <span></span>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Next: Select EU Markets &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="wizard-panel" data-step-panel="2" aria-labelledby="step2Heading" hidden>
+          <h2 id="step2Heading">Step 2: Select EU Target Markets &amp; Authorities</h2>
+          <p class="panel-intro">Select one or more EU Member States where you offer your digital service. Official transposition laws and market surveillance authorities update immediately below.</p>
+
+          <fieldset class="form-fieldset">
+            <legend>Target EU Markets (multi-select)</legend>
+            <div id="eaaCountriesGrid" class="countries-grid"></div>
+          </fieldset>
+
+          <div id="eaaAuthorityCards" class="authority-cards" aria-live="polite"></div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Back</button>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Next: Compliance &amp; Contact &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="wizard-panel" data-step-panel="3" aria-labelledby="step3Heading" hidden>
+          <h2 id="step3Heading">Step 3: Compliance Status, Known Issues &amp; Feedback Channel</h2>
+          <p class="panel-intro">Document your honest conformance level, any known accessibility barriers, alternatives offered, and how users can reach your team.</p>
+
+          <fieldset class="form-fieldset">
+            <legend>Conformance Status</legend>
+            <label class="check-row" for="statusFull">
+              <input id="statusFull" type="radio" name="conformance_status" value="fully_conformant" />
+              <span><strong>Fully conformant</strong> — all audited requirements are met</span>
+            </label>
+            <label class="check-row" for="statusPartial">
+              <input id="statusPartial" type="radio" name="conformance_status" value="partially_conformant" checked />
+              <span><strong>Partially conformant</strong> — most requirements are met, with known limitations listed below</span>
+            </label>
+            <label class="check-row" for="statusNon">
+              <input id="statusNon" type="radio" name="conformance_status" value="non_conformant" />
+              <span><strong>Non-conformant</strong> — significant gaps remain and remediation is scheduled</span>
+            </label>
+            <label class="check-row" for="statusNotEval">
+              <input id="statusNotEval" type="radio" name="conformance_status" value="not_yet_evaluated" />
+              <span><strong>Not yet evaluated</strong> — formal audit has not been completed yet</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend>Standards Applied</legend>
+            <label class="check-row" for="stdEn301549">
+              <input id="stdEn301549" type="checkbox" name="standards_applied" value="EN 301 549" checked />
+              <span>EN 301 549 (Harmonized European ICT Standard)</span>
+            </label>
+            <label class="check-row" for="stdWcag21">
+              <input id="stdWcag21" type="checkbox" name="standards_applied" value="WCAG 2.1 AA" checked />
+              <span>WCAG 2.1 Level AA</span>
+            </label>
+            <label class="check-row" for="stdWcag22">
+              <input id="stdWcag22" type="checkbox" name="standards_applied" value="WCAG 2.2 AA" />
+              <span>WCAG 2.2 Level AA</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend>Known Non-Conformities (optional, dynamic list)</legend>
+            <div id="eaaIssuesList"></div>
+            <button type="button" id="btnAddIssue" class="btn-sm">+ Add Known Accessibility Issue</button>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="eaaAlternatives">Accessible Alternatives Offered (optional)</label>
+              <textarea id="eaaAlternatives" maxlength="2000" placeholder="e.g., Customers can request product specifications or place orders via email or phone support during business hours."></textarea>
+            </div>
+            <div class="field">
+              <label for="eaaContactName">Accessibility Contact Person / Team</label>
+              <input id="eaaContactName" type="text" maxlength="160" placeholder="e.g., Accessibility Support Team" value="Accessibility Support Team" />
+            </div>
+            <div class="field">
+              <label for="eaaContactEmail">Feedback Email</label>
+              <input id="eaaContactEmail" type="email" maxlength="200" placeholder="accessibility@your-store.eu" value="accessibility@example-store.eu" />
+            </div>
+            <div class="field">
+              <label for="eaaContactPhone">Phone (optional)</label>
+              <input id="eaaContactPhone" type="tel" maxlength="60" placeholder="+49 30 000000" />
+            </div>
+            <div class="field">
+              <label for="eaaContactFormUrl">Feedback Form URL (optional)</label>
+              <input id="eaaContactFormUrl" type="url" maxlength="300" placeholder="https://your-store.eu/contact" />
+            </div>
+            <div class="field">
+              <label for="eaaResponseDays">Expected Response Time (business days)</label>
+              <input id="eaaResponseDays" type="number" min="1" max="90" value="5" />
+            </div>
+            <div class="field">
+              <label for="eaaEvalMethod">Assessment Method</label>
+              <select id="eaaEvalMethod">
+                <option value="self_assessment" selected>Internal self-assessment</option>
+                <option value="automated_plus_manual">Automated WCAG testing + manual keyboard/SR checks</option>
+                <option value="external_audit">Independent third-party audit</option>
+                <option value="in_progress">Evaluation currently in progress</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eaaPrepDate">Statement Preparation Date</label>
+              <input id="eaaPrepDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="eaaReviewDate">Last Review Date</label>
+              <input id="eaaReviewDate" type="date" />
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Back</button>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Next: Preview &amp; Export &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="wizard-panel" data-step-panel="4" aria-labelledby="step4Heading" hidden>
+          <h2 id="step4Heading">Step 4: Live Preview &amp; One-Click Export</h2>
+          <p class="panel-intro">Inspect your statement below and copy Clean HTML, Markdown, or Plain Text directly into your CMS or legal pages. All user input is escaped against XSS.</p>
+
+          <div class="preview-toolbar">
+            <div class="format-tabs" role="tablist" aria-label="Output format">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-format-tab="preview">Visual Preview</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="html">Clean HTML</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="markdown">Markdown</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="text">Plain Text</button>
+            </div>
+            <div class="copy-actions">
+              <button type="button" id="btnCopyHtml" class="btn-sm btn-primary">Copy HTML</button>
+              <button type="button" id="btnCopyMarkdown" class="btn-sm">Copy Markdown</button>
+              <button type="button" id="btnCopyText" class="btn-sm">Copy Plain Text</button>
+            </div>
+          </div>
+
+          <p id="eaaCopyStatus" class="copy-status" aria-live="polite" role="status"></p>
+
+          <div id="eaaPreviewRendered" class="preview-rendered"></div>
+          <pre id="eaaPreviewCode" class="preview-code" hidden></pre>
+
+          <div class="next-steps-grid">
+            <div class="cta-card">
+              <div>
+                <h3>Run a Free 3-Second External EAA Baseline Check</h3>
+                <p>Verify live WCAG 2.2 AA &amp; EAA issues on your homepage right now — pre-filled with your website URL, no signup required.</p>
+              </div>
+              <div>
+                <a id="eaaExternalScanCta" href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Scan This Site on A11y Monitor &nearr;</a>
+              </div>
+            </div>
+            <div class="cta-card">
+              <div>
+                <h3>Manage Statements Directly Inside WordPress</h3>
+                <p>Use our free overlay-free WordPress plugin with shortcode &amp; Gutenberg block support to publish and update your EAA statement locally.</p>
+              </div>
+              <div>
+                <a href="https://wordpress.org/plugins/localtools-studio-accessibility-audit/" target="_blank" rel="noopener noreferrer" class="btn-sm">View Free WordPress Plugin &nearr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Back to Compliance</button>
+            <button type="button" class="btn-sm" data-step-nav="1">Edit Step 1</button>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="faqHeading">
+        <h2 id="faqHeading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does this EAA Accessibility Statement Generator upload my data?</h3>
+            <p>No. Everything runs 100% locally inside your browser using static JSON authority records. No form entries are sent to any backend or third-party analytics service.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why are some national complaint deep links not shown as clickable buttons?</h3>
+            <p>To prevent broken links or outdated regulatory references, only directly verified complaint portals (such as France's SignalConso) are linked directly. For other Member States, we display the verified official authority portal and note that you should verify the latest complaint URL directly there.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does publishing an accessibility statement replace real WCAG fixes?</h3>
+            <p>No. Under Directive (EU) 2019/882, your statement must reflect real accessibility compliance against EN 301 549 / WCAG 2.1–2.2 AA and accurately document any remaining barriers. Avoid accessibility overlays and fix semantic markup directly.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this legal advice?</h3>
+            <p>No. This tool is informational only and helps structure your draft statement cleanly. Have qualified legal counsel verify country-specific wording where required.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 LocalTools Studio · No Overlay · Local-First</div>
+      <div>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../">All Tools</a>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="../../lib/eaa/statement-wizard.js"></script>
+</body>
+</html>
