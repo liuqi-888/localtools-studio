@@ -149,7 +149,16 @@ function runStaticAndUnitTests() {
   assert.ok(!outEn.markdown.includes(UNVERIFIED_PLACEHOLDER), "Placeholder text leaked into Markdown");
   assert.ok(!outEn.plainText.includes(UNVERIFIED_PLACEHOLDER), "Placeholder text leaked into PlainText");
   assert.ok(outEn.html.includes("https://mlbf-barrierefrei.de/"), "DE MLBF website missing");
-  assert.ok(outEn.html.includes("https://signal.conso.gouv.fr/"), "FR SignalConso complaint URL missing");
+  assert.ok(
+    outEn.html.includes(
+      "https://mlbf-barrierefrei.de/Informationen-f%C3%BCr-Verbraucherinnen-und-Verbraucher/Meldung-von-Barrieren/"
+    ),
+    "DE MLBF complaint URL missing"
+  );
+  assert.ok(
+    outEn.html.includes("https://signal.conso.gouv.fr/fr/accessibilite/faire-un-signalement"),
+    "FR SignalConso complaint URL missing"
+  );
   assert.ok(outEn.html.includes("https://www.acm.nl/"), "NL ACM website missing");
   assert.ok(outEn.html.includes("https://coi.gov.cz/"), "CZ COI website missing");
   assert.ok(
@@ -302,7 +311,15 @@ async function runBrowserQa(authorities) {
           );
         }
         assert.ok(
-          authorityAudit.authorityLinks.includes("https://signal.conso.gouv.fr/"),
+          authorityAudit.authorityLinks.includes(
+            "https://mlbf-barrierefrei.de/Informationen-f%C3%BCr-Verbraucherinnen-und-Verbraucher/Meldung-von-Barrieren/"
+          ),
+          "DE MLBF complaint portal link should be clickable"
+        );
+        assert.ok(
+          authorityAudit.authorityLinks.includes(
+            "https://signal.conso.gouv.fr/fr/accessibilite/faire-un-signalement"
+          ),
           "FR complaint portal link should be clickable"
         );
 
