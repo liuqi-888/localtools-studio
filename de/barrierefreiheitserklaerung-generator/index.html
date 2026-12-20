@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kostenloser BFSG &amp; EAA Barrierefreiheitserklärung-Generator (7 EU-Behörden) — LocalTools Studio</title>
+  <meta name="description" content="100 % lokaler BFSG- und EAA-Generator für Ihre Erklärung zur Barrierefreiheit (EN 301 549 / WCAG 2.1 &amp; 2.2 AA) mit geprüften EU-Marktüberwachungsbehörden (DE/MLBF, AT, FR, NL, ES, IT, CZ). Kein Overlay, kein Tracking." />
+  <link rel="canonical" href="https://localtoolsstudio.xyz/de/barrierefreiheitserklaerung-generator/" />
+  <link rel="alternate" hreflang="en" href="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <link rel="alternate" hreflang="de" href="https://localtoolsstudio.xyz/de/barrierefreiheitserklaerung-generator/" />
+  <link rel="alternate" hreflang="x-default" href="https://localtoolsstudio.xyz/tools/eaa-statement-generator/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://localtoolsstudio.xyz/de/barrierefreiheitserklaerung-generator/" />
+  <meta property="og:title" content="Kostenloser BFSG &amp; EAA Barrierefreiheitserklärung-Generator — LocalTools Studio" />
+  <meta property="og:description" content="Erstellen Sie Ihre Barrierefreiheitserklärung nach BFSG &amp; EAA 100 % lokal im Browser mit 7 geprüften EU-Marktüberwachungsbehörden. Kein Overlay, Export als HTML, Markdown oder Klartext." />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../lib/eaa/statement-wizard.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BFSG & EAA Barrierefreiheitserklärung-Generator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (100% Client-Side Browser)",
+    "url": "https://localtoolsstudio.xyz/de/barrierefreiheitserklaerung-generator/",
+    "inLanguage": "de",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "LocalTools Studio",
+      "url": "https://localtoolsstudio.xyz"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Welche Behörde ist in Deutschland für das BFSG zuständig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Für die Marktüberwachung nach dem Barrierefreiheitsstärkungsgesetz (BFSG) ist die Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF AöR) mit Sitz in Magdeburg zuständig."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wann greift die Kleinstunternehmen-Ausnahme nach dem BFSG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dienstleistungserbringer mit weniger als 10 Beschäftigten und einem Jahresumsatz bzw. einer Jahresbilanzsumme von höchstens 2 Mio. EUR sind im Dienstleistungsbereich grundsätzlich von den BFSG-Pflichten ausgenommen (für Produkte gelten gesonderte Vorschriften). Eine freiwillige Erklärung bleibt dennoch sinnvoll."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Werden meine Eingaben an einen externen Server übertragen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Der Generator läuft zu 100 % lokal in Ihrem Browser. Es werden keine Eingaben gespeichert, protokolliert oder an externe APIs übermittelt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ersetzt ein Overlay-Widget die Barrierefreiheit nach BFSG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Reine Overlay-Skripte beheben zugrunde liegende HTML-, Kontrast- und Tastaturfehler nicht zuverlässig. LocalTools Studio setzt strikt auf No Overlay und sauberes semantisches HTML."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+  <div class="container">
+    <nav aria-label="Hauptnavigation">
+      <a href="../../" class="brand">LocalTools Studio</a>
+      <div class="nav-links">
+        <a href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer">A11y Monitor</a>
+        <a href="../../tools/">Offline-Tools</a>
+        <a href="../regeln/">E-Rechnung Regeln</a>
+        <a href="../../tools/eaa-statement-generator/" class="lang-switch" hreflang="en" lang="en">English (EN)</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <h1>Kostenloser BFSG &amp; EAA Barrierefreiheitserklärung-Generator</h1>
+      <p class="subtitle">Erstellen Sie eine strukturierte Erklärung zur Barrierefreiheit nach BFSG und European Accessibility Act (Richtlinie (EU) 2019/882) mit geprüften Marktüberwachungsbehörden für 7 EU-Länder — 100 % lokal im Browser.</p>
+
+      <div class="trust-strip" role="note">
+        <span>No Overlay · Local-First · Nur zur Information, keine Rechtsberatung (Informational only, not legal advice)</span>
+      </div>
+
+      <div id="eaaWizardApp" data-eaa-base="../../data/eaa">
+        <div id="wizardLoadError" class="wizard-error" role="alert" hidden></div>
+
+        <nav class="step-nav" aria-label="Generator-Schritte">
+          <button type="button" class="step-btn is-current" data-step-nav="1" aria-current="step">
+            <strong>Schritt 1</strong>
+            <span>Ausnahme &amp; Anbieter</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="2">
+            <strong>Schritt 2</strong>
+            <span>EU-Zielmärkte</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="3">
+            <strong>Schritt 3</strong>
+            <span>Status &amp; Kontakt</span>
+          </button>
+          <button type="button" class="step-btn" data-step-nav="4">
+            <strong>Schritt 4</strong>
+            <span>Vorschau &amp; Export</span>
+          </button>
+        </nav>
+
+        <!-- SCHRITT 1 -->
+        <section class="wizard-panel" data-step-panel="1" aria-labelledby="step1Heading">
+          <h2 id="step1Heading">Schritt 1: Kleinstunternehmen-Check &amp; Angebotsprofil</h2>
+          <p class="panel-intro">Prüfen Sie unverbindlich, ob die Kleinstunternehmen-Ausnahme für Dienstleistungen greifen könnte, und tragen Sie Ihre Anbieterdaten ein. Alle Eingaben bleiben lokal im Browser.</p>
+
+          <fieldset class="exemption-fieldset">
+            <legend>Kleinstunternehmen-Selbstcheck (BFSG / Richtlinie (EU) 2019/882)</legend>
+            <label class="check-row" for="eaaUnder10">
+              <input id="eaaUnder10" type="checkbox" />
+              <span>Weniger als 10 Beschäftigte (&lt; 10 Personen)</span>
+            </label>
+            <label class="check-row" for="eaaUnder2m">
+              <input id="eaaUnder2m" type="checkbox" />
+              <span>Jahresumsatz oder Jahresbilanzsumme höchstens 2 Mio. EUR (&le; 2 Mio. &euro;)</span>
+            </label>
+            <div id="eaaExemptionBanner" class="exemption-banner" role="status" hidden>
+              <strong>Hinweis: Kleinstunternehmen-Ausnahme für Dienstleistungen möglich (nicht blockierend)</strong>
+              <span>Wenn beide Schwellenwerte zutreffen, greift im Dienstleistungsbereich regelmäßig die Ausnahme nach &sect; 3 Abs. 3 BFSG (für Produkte gelten gesonderte Regeln). Sie können dennoch problemlos fortfahren und eine freiwillige Erklärung erstellen.</span>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="eaaOrgName">Unternehmens- / Shop-Name</label>
+              <input id="eaaOrgName" type="text" maxlength="200" placeholder="z. B. Musterhandel GmbH" value="Musterstudio GmbH" />
+            </div>
+            <div class="field">
+              <label for="eaaLegalForm">Rechtsform / USt-IdNr. (optional)</label>
+              <input id="eaaLegalForm" type="text" maxlength="120" placeholder="z. B. GmbH, USt-IdNr. DE123456789" />
+            </div>
+            <div class="field">
+              <label for="eaaWebsiteUrl">Website-URL</label>
+              <input id="eaaWebsiteUrl" type="url" maxlength="300" placeholder="https://ihr-shop.de" value="https://beispiel-shop.de" />
+              <span class="field-help">Muss mit https:// oder http:// beginnen, um als anklickbarer Link zu erscheinen.</span>
+            </div>
+            <div class="field">
+              <label for="eaaServiceType">Dienstleistungskategorie</label>
+              <select id="eaaServiceType">
+                <option value="ecommerce" selected>E-Commerce / Online-Shop</option>
+                <option value="saas">Webanwendung / SaaS</option>
+                <option value="content_portal">Informationswebsite / Portal</option>
+                <option value="banking_financial">Bank- / Finanzdienstleistung für Verbraucher</option>
+                <option value="transport_ticketing">Personenbeförderung / Ticketing</option>
+                <option value="other">Sonstige digitale Verbraucherdienstleistung</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="eaaServiceDesc">Verständliche Beschreibung der Dienstleistung</label>
+              <textarea id="eaaServiceDesc" maxlength="2000" placeholder="Beschreiben Sie kurz, welche digitalen Dienste Nutzer auf Ihrer Website nutzen können.">Online-Shop, über den Verbraucher Produkte durchsuchen, Produktinformationen einsehen, den Warenkorb verwalten und Bestellungen elektronisch abschließen können.</textarea>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <span></span>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Weiter: EU-Zielmärkte wählen &rarr;</button>
+          </div>
+        </section>
+
+        <!-- SCHRITT 2 -->
+        <section class="wizard-panel" data-step-panel="2" aria-labelledby="step2Heading" hidden>
+          <h2 id="step2Heading">Schritt 2: EU-Zielmärkte &amp; Marktüberwachungsbehörden</h2>
+          <p class="panel-intro">Wählen Sie ein oder mehrere EU-Länder aus, in denen Sie Ihre Dienstleistung anbieten. Die jeweils zuständige Behörde und Rechtsgrundlage werden dynamisch eingeblendet.</p>
+
+          <fieldset class="form-fieldset">
+            <legend>EU-Zielmärkte (Mehrfachauswahl)</legend>
+            <div id="eaaCountriesGrid" class="countries-grid"></div>
+          </fieldset>
+
+          <div id="eaaAuthorityCards" class="authority-cards" aria-live="polite"></div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Zurück</button>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Weiter: Status &amp; Kontakt &rarr;</button>
+          </div>
+        </section>
+
+        <!-- SCHRITT 3 -->
+        <section class="wizard-panel" data-step-panel="3" aria-labelledby="step3Heading" hidden>
+          <h2 id="step3Heading">Schritt 3: Vereinbarkeitsstatus, bekannte Barrieren &amp; Feedback</h2>
+          <p class="panel-intro">Dokumentieren Sie ehrlich den Stand der Vereinbarkeit, bekannte Barrieren, Alternativen sowie Ihren Kontaktkanal für Nutzer-Feedback.</p>
+
+          <fieldset class="form-fieldset">
+            <legend>Stand der Vereinbarkeit</legend>
+            <label class="check-row" for="statusFull">
+              <input id="statusFull" type="radio" name="conformance_status" value="fully_conformant" />
+              <span><strong>Vollständig vereinbar</strong> — alle geprüften Anforderungen werden erfüllt</span>
+            </label>
+            <label class="check-row" for="statusPartial">
+              <input id="statusPartial" type="radio" name="conformance_status" value="partially_conformant" checked />
+              <span><strong>Teilweise vereinbar</strong> — wesentliche Anforderungen sind erfüllt, bekannte Einschränkungen stehen unten</span>
+            </label>
+            <label class="check-row" for="statusNon">
+              <input id="statusNon" type="radio" name="conformance_status" value="non_conformant" />
+              <span><strong>Nicht vereinbar</strong> — größere Barrieren bestehen noch, Behebung ist eingeplant</span>
+            </label>
+            <label class="check-row" for="statusNotEval">
+              <input id="statusNotEval" type="radio" name="conformance_status" value="not_yet_evaluated" />
+              <span><strong>Noch nicht vollständig bewertet</strong> — eine formale Prüfung steht noch aus</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend>Angewandte Standards</legend>
+            <label class="check-row" for="stdEn301549">
+              <input id="stdEn301549" type="checkbox" name="standards_applied" value="EN 301 549" checked />
+              <span>EN 301 549 (Harmonisierte europäische Norm)</span>
+            </label>
+            <label class="check-row" for="stdWcag21">
+              <input id="stdWcag21" type="checkbox" name="standards_applied" value="WCAG 2.1 AA" checked />
+              <span>WCAG 2.1 Konformitätsstufe AA</span>
+            </label>
+            <label class="check-row" for="stdWcag22">
+              <input id="stdWcag22" type="checkbox" name="standards_applied" value="WCAG 2.2 AA" />
+              <span>WCAG 2.2 Konformitätsstufe AA</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend>Bekannte Barrieren / Unvereinbarkeiten (optional, dynamisch)</legend>
+            <div id="eaaIssuesList"></div>
+            <button type="button" id="btnAddIssue" class="btn-sm">+ Bekannte Barriere hinzufügen</button>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="eaaAlternatives">Barrierefreie Alternativen (optional)</label>
+              <textarea id="eaaAlternatives" maxlength="2000" placeholder="z. B. Produktinformationen oder Bestellhilfe per E-Mail oder Telefon während der Geschäftszeiten."></textarea>
+            </div>
+            <div class="field">
+              <label for="eaaContactName">Ansprechpartner / Team</label>
+              <input id="eaaContactName" type="text" maxlength="160" placeholder="z. B. Team Barrierefreiheit" value="Team Barrierefreiheit" />
+            </div>
+            <div class="field">
+              <label for="eaaContactEmail">Feedback-E-Mail</label>
+              <input id="eaaContactEmail" type="email" maxlength="200" placeholder="barrierefreiheit@ihr-shop.de" value="barrierefreiheit@beispiel-shop.de" />
+            </div>
+            <div class="field">
+              <label for="eaaContactPhone">Telefon (optional)</label>
+              <input id="eaaContactPhone" type="tel" maxlength="60" placeholder="+49 30 000000" />
+            </div>
+            <div class="field">
+              <label for="eaaContactFormUrl">Kontaktformular-URL (optional)</label>
+              <input id="eaaContactFormUrl" type="url" maxlength="300" placeholder="https://ihr-shop.de/kontakt" />
+            </div>
+            <div class="field">
+              <label for="eaaResponseDays">Erwartete Antwortzeit (Werktage)</label>
+              <input id="eaaResponseDays" type="number" min="1" max="90" value="5" />
+            </div>
+            <div class="field">
+              <label for="eaaEvalMethod">Bewertungsmethode</label>
+              <select id="eaaEvalMethod">
+                <option value="self_assessment" selected>Interne Selbstbewertung</option>
+                <option value="automated_plus_manual">Automatisierte WCAG-Prüfung + manuelle Tastatur-/Screenreader-Tests</option>
+                <option value="external_audit">Unabhängige Prüfung durch Dritte</option>
+                <option value="in_progress">Bewertung befindet sich in Durchführung</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eaaPrepDate">Erstellungsdatum</label>
+              <input id="eaaPrepDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="eaaReviewDate">Datum der letzten Überprüfung</label>
+              <input id="eaaReviewDate" type="date" />
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Zurück</button>
+            <button type="button" class="btn-sm btn-primary" data-step-next>Weiter: Vorschau &amp; Export &rarr;</button>
+          </div>
+        </section>
+
+        <!-- SCHRITT 4 -->
+        <section class="wizard-panel" data-step-panel="4" aria-labelledby="step4Heading" hidden>
+          <h2 id="step4Heading">Schritt 4: Live-Vorschau &amp; Ein-Klick-Export</h2>
+          <p class="panel-intro">Prüfen Sie Ihre Erklärung unten und kopieren Sie sauberes HTML, Markdown oder Klartext direkt in Ihr CMS. Alle Nutzereingaben werden strikt gegen XSS maskiert.</p>
+
+          <div class="preview-toolbar">
+            <div class="format-tabs" role="tablist" aria-label="Ausgabeformat">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-format-tab="preview">Vorschau</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="html">Sauberes HTML</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="markdown">Markdown</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format-tab="text">Klartext</button>
+            </div>
+            <div class="copy-actions">
+              <button type="button" id="btnCopyHtml" class="btn-sm btn-primary">HTML kopieren</button>
+              <button type="button" id="btnCopyMarkdown" class="btn-sm">Markdown kopieren</button>
+              <button type="button" id="btnCopyText" class="btn-sm">Klartext kopieren</button>
+            </div>
+          </div>
+
+          <p id="eaaCopyStatus" class="copy-status" aria-live="polite" role="status"></p>
+
+          <div id="eaaPreviewRendered" class="preview-rendered"></div>
+          <pre id="eaaPreviewCode" class="preview-code" hidden></pre>
+
+          <div class="next-steps-grid">
+            <div class="cta-card">
+              <div>
+                <h3>Kostenloser 3-Sekunden-EAA-Basischeck</h3>
+                <p>Prüfen Sie Ihre Startseite sofort auf WCAG-2.2-AA- und BFSG-Schwachstellen — mit vorausgefüllter URL und ohne Anmeldung.</p>
+              </div>
+              <div>
+                <a id="eaaExternalScanCta" href="https://a11y.localtoolsstudio.xyz/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary">Website mit A11y Monitor prüfen &nearr;</a>
+              </div>
+            </div>
+            <div class="cta-card">
+              <div>
+                <h3>Barrierefreiheitserklärung direkt in WordPress pflegen</h3>
+                <p>Nutzen Sie unser kostenloses WordPress-Plugin ohne Overlay mit Shortcode und Gutenberg-Block für lokale Pflege im WP-Backend.</p>
+              </div>
+              <div>
+                <a href="https://wordpress.org/plugins/localtools-studio-accessibility-audit/" target="_blank" rel="noopener noreferrer" class="btn-sm">Kostenloses WordPress-Plugin ansehen &nearr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-sm" data-step-prev>&larr; Zurück zu Status &amp; Kontakt</button>
+            <button type="button" class="btn-sm" data-step-nav="1">Schritt 1 bearbeiten</button>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="faqHeading">
+        <h2 id="faqHeading">Häufige Fragen (FAQ)</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Welche Marktüberwachungsbehörde ist in Deutschland für das BFSG zuständig?</h3>
+            <p>Die Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF AöR) in Magdeburg (mlbf-barrierefrei.de).</p>
+          </div>
+          <div class="faq-item">
+            <h3>Warum werden nicht für jedes EU-Land direkte Beschwerde-Deeplinks verlinkt?</h3>
+            <p>Um tote Links und veraltete Formularpfade zu vermeiden, verlinken wir ausschließlich verifizierte Beschwerdeportale (z. B. SignalConso in Frankreich). Für alle übrigen Länder wird das geprüfte Hauptportal der Behörde samt Prüfhinweis angezeigt.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Reicht eine Barrierefreiheitserklärung ohne technische Anpassungen aus?</h3>
+            <p>Nein. Die Erklärung muss den tatsächlichen Stand der Barrierefreiheit nach EN 301 549 / WCAG 2.1–2.2 AA ehrlich abbilden und bekannte Barrieren benennen. Verlassen Sie sich nicht auf Overlay-Widgets.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Stellt dieser Generator eine Rechtsberatung dar?</h3>
+            <p>Nein. Die Inhalte dienen ausschließlich zu Informations- und Strukturierungszwecken und ersetzen keine individuelle Rechtsberatung.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 LocalTools Studio · No Overlay · Local-First</div>
+      <div>
+        <a href="../../privacy.html">Datenschutz</a>
+        <a href="../../terms.html">Nutzungsbedingungen</a>
+        <a href="../../tools/">Alle Tools</a>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="../../lib/eaa/statement-wizard.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "template_version": "2026.12.1",
+  "last_verified": "2026-12-19",
+  "languages": {
+    "en": {
+      "title": "Accessibility Statement",
+      "intro_template": "{{organization_name}}{{legal_suffix}} is committed to making its digital services available on {{website_url}} accessible in accordance with the European Accessibility Act (Directive (EU) 2019/882) and applicable national transposition laws.",
+      "exemption_heading": "Microenterprise Exemption Note (Voluntary Statement)",
+      "exemption_body": "Based on self-assessment (fewer than 10 employees and annual turnover or balance sheet total not exceeding EUR 2 million), this service provider may qualify for the microenterprise service exemption under Directive (EU) 2019/882. This accessibility statement is published voluntarily to provide transparency for users.",
+      "service_heading": "General Description of the Service",
+      "service_type_label": "Service category",
+      "service_types": {
+        "ecommerce": "E-commerce service (online store, checkout, or digital booking)",
+        "saas": "Web application / SaaS platform",
+        "content_portal": "Informational website / digital publication",
+        "banking_financial": "Consumer banking or financial service",
+        "transport_ticketing": "Passenger transport & ticketing service",
+        "other": "Other consumer digital service"
+      },
+      "conformance_heading": "Compliance Status & Applied Standards",
+      "standards_label": "Standards applied",
+      "conformance_statuses": {
+        "fully_conformant": {
+          "label": "Fully conformant",
+          "description": "This service is fully conformant with {{standards_list}} based on our latest assessment."
+        },
+        "partially_conformant": {
+          "label": "Partially conformant",
+          "description": "This service is partially conformant with {{standards_list}} due to the known limitations and non-conformities listed below."
+        },
+        "non_conformant": {
+          "label": "Non-conformant",
+          "description": "This service is currently non-conformant with {{standards_list}}. Remediation work is planned or underway as detailed below."
+        },
+        "not_yet_evaluated": {
+          "label": "Not yet evaluated",
+          "description": "A comprehensive accessibility evaluation against {{standards_list}} has not yet been completed. This statement documents our feedback channel and initial compliance scope."
+        }
+      },
+      "issues_heading": "Known Accessibility Limitations & Non-Conformities",
+      "issues_empty": "No specific accessibility non-conformities have been recorded at this time.",
+      "issue_wcag_label": "WCAG / EN 301 549",
+      "issue_area_label": "Affected area",
+      "issue_target_date_label": "Planned fix",
+      "alternatives_heading": "Accessible Alternatives & Support",
+      "feedback_heading": "Feedback & Accessibility Contact",
+      "feedback_intro": "If you encounter accessibility barriers on {{website_url}} or need content in an accessible alternative format, please contact us:",
+      "feedback_contact_label": "Contact person / team",
+      "feedback_email_label": "Email",
+      "feedback_phone_label": "Phone",
+      "feedback_form_label": "Online feedback form",
+      "feedback_response_template": "We aim to review and respond to accessibility feedback within {{expected_response_days}} business days.",
+      "authorities_heading": "Competent Market Surveillance Authorities",
+      "authorities_intro": "If you do not receive a satisfactory response to your accessibility inquiry, you may contact the competent national market surveillance authority:",
+      "authority_law_label": "National law",
+      "authority_name_label": "Authority",
+      "authority_address_label": "Address",
+      "authority_website_label": "Official portal",
+      "authority_contact_label": "Official contact",
+      "authority_complaint_label": "Complaint / reporting portal",
+      "unverified_complaint_notice": "Please verify latest complaint link on the official authority portal.",
+      "evaluation_heading": "Preparation & Assessment Information",
+      "preparation_date_label": "Statement prepared on",
+      "last_review_date_label": "Last reviewed on",
+      "evaluation_method_label": "Assessment method",
+      "evaluation_methods": {
+        "self_assessment": "Internal self-assessment",
+        "automated_plus_manual": "Automated WCAG testing combined with manual keyboard and screen-reader checks",
+        "external_audit": "Independent third-party accessibility audit",
+        "in_progress": "Evaluation currently in progress"
+      },
+      "new_tab_sr": "(opens in a new tab)",
+      "disclaimer": "Informational only — not legal advice. Please review this statement with qualified legal counsel for your specific EU Member State obligations.",
+      "attribution": "Statement structured with LocalTools Studio (No Overlay)"
+    },
+    "de": {
+      "title": "Erklärung zur Barrierefreiheit",
+      "intro_template": "{{organization_name}}{{legal_suffix}} ist bemüht, die unter {{website_url}} angebotenen digitalen Dienstleistungen im Einklang mit dem European Accessibility Act (Richtlinie (EU) 2019/882) sowie den geltenden nationalen Umsetzungsgesetzen barrierefrei zugänglich zu machen.",
+      "exemption_heading": "Hinweis zur Kleinstunternehmen-Ausnahme (Freiwillige Erklärung)",
+      "exemption_body": "Nach eigener Einschätzung (weniger als 10 Beschäftigte und ein Jahresumsatz bzw. eine Jahresbilanzsumme von höchstens 2 Mio. EUR) kann für diesen Dienstleistungsanbieter die Ausnahme für Kleinstunternehmen nach dem BFSG bzw. der Richtlinie (EU) 2019/882 gelten. Diese Erklärung wird freiwillig zur Transparenz veröffentlicht.",
+      "service_heading": "Allgemeine Beschreibung der Dienstleistung",
+      "service_type_label": "Dienstleistungskategorie",
+      "service_types": {
+        "ecommerce": "Dienstleistung im elektronischen Geschäftsverkehr (Online-Shop, Checkout oder Buchung)",
+        "saas": "Webanwendung / SaaS-Plattform",
+        "content_portal": "Informationswebsite / digitale Publikation",
+        "banking_financial": "Bankdienstleistung für Verbraucher",
+        "transport_ticketing": "Personenbeförderung & Ticketing",
+        "other": "Sonstige digitale Verbraucherdienstleistung"
+      },
+      "conformance_heading": "Stand der Vereinbarkeit & angewandte Standards",
+      "standards_label": "Angewandte Standards",
+      "conformance_statuses": {
+        "fully_conformant": {
+          "label": "Vollständig vereinbar",
+          "description": "Diese Dienstleistung ist nach unserer letzten Bewertung vollständig mit {{standards_list}} vereinbar."
+        },
+        "partially_conformant": {
+          "label": "Teilweise vereinbar",
+          "description": "Diese Dienstleistung ist wegen der nachstehend aufgeführten bekannten Barrieren und Unvereinbarkeiten teilweise mit {{standards_list}} vereinbar."
+        },
+        "non_conformant": {
+          "label": "Nicht vereinbar",
+          "description": "Diese Dienstleistung ist derzeit nicht mit {{standards_list}} vereinbar. Die Behebung der unten aufgeführten Mängel ist geplant oder in Arbeit."
+        },
+        "not_yet_evaluated": {
+          "label": "Noch nicht vollständig bewertet",
+          "description": "Eine vollständige Prüfung nach {{standards_list}} wurde noch nicht abgeschlossen. Diese Erklärung dokumentiert unsere Feedback-Möglichkeiten und den aktuellen Umsetzungsstand."
+        }
+      },
+      "issues_heading": "Bekannte Barrieren und nicht barrierefreie Inhalte",
+      "issues_empty": "Derzeit sind keine konkreten bekannten Barrieren dokumentiert.",
+      "issue_wcag_label": "WCAG / EN 301 549",
+      "issue_area_label": "Betroffener Bereich",
+      "issue_target_date_label": "Geplante Behebung",
+      "alternatives_heading": "Barrierefreie Alternativen & Unterstützung",
+      "feedback_heading": "Feedback und Kontaktangaben",
+      "feedback_intro": "Sollten Ihnen Barrieren auf {{website_url}} auffallen oder sollten Sie Inhalte in einer barrierefreien Alternative benötigen, kontaktieren Sie uns bitte:",
+      "feedback_contact_label": "Ansprechpartner / Team",
+      "feedback_email_label": "E-Mail",
+      "feedback_phone_label": "Telefon",
+      "feedback_form_label": "Online-Kontaktformular",
+      "feedback_response_template": "Wir bemühen uns, Ihre Rückmeldung innerhalb von {{expected_response_days}} Werktagen zu prüfen und zu beantworten.",
+      "authorities_heading": "Zuständige Marktüberwachungsbehörden",
+      "authorities_intro": "Wenn Sie auf Ihre Anfrage zur Barrierefreiheit keine zufriedenstellende Antwort erhalten, können Sie sich an die zuständige nationale Marktüberwachungsbehörde wenden:",
+      "authority_law_label": "Nationales Gesetz",
+      "authority_name_label": "Behörde",
+      "authority_address_label": "Anschrift",
+      "authority_website_label": "Offizielles Portal",
+      "authority_contact_label": "Offizieller Kontakt",
+      "authority_complaint_label": "Beschwerde- / Meldeportal",
+      "unverified_complaint_notice": "Bitte prüfen Sie den aktuellen Beschwerde-Link direkt auf dem offiziellen Portal der Behörde.",
+      "evaluation_heading": "Erstellung und Überprüfung dieser Erklärung",
+      "preparation_date_label": "Erstellt am",
+      "last_review_date_label": "Zuletzt überprüft am",
+      "evaluation_method_label": "Bewertungsmethode",
+      "evaluation_methods": {
+        "self_assessment": "Interne Selbstbewertung",
+        "automated_plus_manual": "Automatisierte WCAG-Prüfung kombiniert mit manueller Tastatur- und Screenreader-Prüfung",
+        "external_audit": "Unabhängige Prüfung durch Dritte",
+        "in_progress": "Bewertung befindet sich derzeit in Durchführung"
+      },
+      "new_tab_sr": "(öffnet in einem neuen Tab)",
+      "disclaimer": "Nur zur Information — keine Rechtsberatung. Bitte lassen Sie diese Erklärung bei Bedarf juristisch für Ihre jeweiligen EU-Mitgliedstaaten prüfen.",
+      "attribution": "Statement structured with LocalTools Studio (No Overlay)"
+    }
+  }
+}
