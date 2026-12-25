@@ -25,9 +25,9 @@
   "description": "Complete troubleshooting directory for 50 real KoSIT XRechnung 3.0 and EN 16931 validation rules (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) with broken vs. fixed XML examples and WooCommerce steps.",
   "inLanguage": "en",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-25",
   "mainEntityOfPage": "https://localtoolsstudio.xyz/rules/",
-  "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0 BR-DE, ZUGFeRD 2.5 XML errors, WooCommerce e-invoice",
+  "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0.2 BR-DE, ZUGFeRD 2.5 2.6 D25A-1 XML errors, Factur-X 1.10, WooCommerce e-invoice",
   "author": {
     "@type": "Organization",
     "name": "LocalTools Studio",
@@ -50,7 +50,7 @@
       "name": "Which European e-invoicing standards do these 50 error fix guides cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They cover Germany's KoSIT XRechnung 3.0 CIUS rules (BR-DE-*) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, and XRechnung 3.0 (CII & UBL 2.1)."
+        "text": "They cover Germany's KoSIT XRechnung 3.0.2 CIUS rules (BR-DE-*, valid at least through 2027-07-31) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5 and Factur-X 1.07–1.09 (CII & UBL 2.1). ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1, effective 2027-01-04) and XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap."
       }
     },
     {
@@ -59,6 +59,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Per Germany's BMF circular (Oct 15, 2026), statutory VAT elements must reside in the structured XML payload — showing them only on the visual PDF layer is invalid and causes buyers to reject non-compliant invoices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What changes with ZUGFeRD 2.6 / Factur-X 1.10 and Germany's 2027-06-30 grace period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published 2026-12-08 and effective 2027-01-04, ZUGFeRD 2.6 / Factur-X 1.10 upgrades CII syntax to D25A-1 with updated validation rules (Germany currently advises against enabling the new gross unit price field) — planned for Pro v2.0, while v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09. Separately, under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or plain PDF (with consent) until 2027-06-30."
       }
     }
   ]
@@ -433,13 +441,15 @@ footer {
 
     <div class="meta-row">
       <span class="pill pill-std">50 KoSIT / EN 16931 Rules</span>
-      <span class="pill">XRechnung 3.0</span>
-      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09</span>
+      <span class="pill">XRechnung 3.0.2 (4.0 Planned)</span>
+      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09 (2.6 / 1.10 Planned)</span>
       <span class="pill">CII &amp; UBL 2.1</span>
     </div>
 
     <h1>50 KoSIT / EN 16931 E-Invoice Error Fix Guides (XRechnung 3.0 &amp; ZUGFeRD)</h1>
     <p class="lead">Complete troubleshooting directory for 50 real KoSIT XRechnung 3.0 and EN 16931 validation rules (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) with broken vs. fixed XML examples and WooCommerce steps.</p>
+
+    <aside class="spec-quote" aria-label="2027 Specification &amp; BMF Transition Update"><strong>2027 Specification &amp; BMF Transition Status (Updated 2026-12-25)</strong>Tested &amp; supported in v1.0.0: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> and <strong>XRechnung 3.0.2</strong> (valid at least through <strong>2027-07-31</strong>). <strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (published 2026-12-08, effective <strong>2027-01-04</strong>, CII syntax <code>D25A-1</code>; new gross unit price field not recommended in Germany) and <strong>XRechnung 4.0</strong> (EN 16931-1:2026, expected Spring 2027) are <strong>Roadmap / Planned for Pro v2.0</strong>. Under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be billed on paper or PDF until <strong>2027-06-30</strong>. <br /><span style="font-size:13px;color:var(--muted);">References: <a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · <a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · <a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München (BMF 2027-06-30) ↗</a></span></aside>
 
     <div class="search-bar">
       <input class="search-input" id="ruleSearch" type="search" placeholder="Filter by rule ID, BT field, or keyword (e.g., BR-DE-15, IBAN, BT-119, Reverse Charge)..." aria-label="Filter rules" />
@@ -463,7 +473,7 @@ footer {
 
     <h2>Frequently Asked Questions</h2>
     <div class="faq-list">
-      <article class="faq-card"><h3>Which European e-invoicing standards do these 50 error fix guides cover?</h3><p>They cover Germany&#x27;s KoSIT XRechnung 3.0 CIUS rules (BR-DE-*) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, and XRechnung 3.0 (CII &amp; UBL 2.1).</p></article><article class="faq-card"><h3>Why do XML Schematron errors put German buyer VAT deduction (Vorsteuerabzug) at risk?</h3><p>Per Germany&#x27;s BMF circular (Oct 15, 2026), statutory VAT elements must reside in the structured XML payload — showing them only on the visual PDF layer is invalid and causes buyers to reject non-compliant invoices.</p></article>
+      <article class="faq-card"><h3>Which European e-invoicing standards do these 50 error fix guides cover?</h3><p>They cover Germany&#x27;s KoSIT XRechnung 3.0.2 CIUS rules (BR-DE-*, valid at least through 2027-07-31) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5 and Factur-X 1.07–1.09 (CII &amp; UBL 2.1). ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1, effective 2027-01-04) and XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.</p></article><article class="faq-card"><h3>Why do XML Schematron errors put German buyer VAT deduction (Vorsteuerabzug) at risk?</h3><p>Per Germany&#x27;s BMF circular (Oct 15, 2026), statutory VAT elements must reside in the structured XML payload — showing them only on the visual PDF layer is invalid and causes buyers to reject non-compliant invoices.</p></article><article class="faq-card"><h3>What changes with ZUGFeRD 2.6 / Factur-X 1.10 and Germany&#x27;s 2027-06-30 grace period?</h3><p>Published 2026-12-08 and effective 2027-01-04, ZUGFeRD 2.6 / Factur-X 1.10 upgrades CII syntax to D25A-1 with updated validation rules (Germany currently advises against enabling the new gross unit price field) — planned for Pro v2.0, while v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09. Separately, under Germany&#x27;s BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or plain PDF (with consent) until 2027-06-30.</p></article>
     </div>
   </div>
 </main>

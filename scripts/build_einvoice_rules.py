@@ -26,6 +26,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = REPO_ROOT / "data" / "einvoice_rules.json"
 SITEMAP_PATH = REPO_ROOT / "sitemap.xml"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+PUBLISHED_ISO = "2026-12-19"
+INDEX_MODIFIED_ISO = "2026-12-25"
 TODAY_ISO = datetime.date.today().isoformat()
 
 
@@ -521,8 +523,8 @@ def render_detail_page(rule: dict, lang: str, related: list[dict]) -> str:
         "headline": title_core,
         "description": summary,
         "inLanguage": lang,
-        "datePublished": TODAY_ISO,
-        "dateModified": TODAY_ISO,
+        "datePublished": PUBLISHED_ISO,
+        "dateModified": PUBLISHED_ISO,
         "mainEntityOfPage": canonical_url,
         "proficiencyLevel": "Intermediate",
         "dependencies": f"{rule['standard']} ({rule['syntax']})",
@@ -722,13 +724,30 @@ def render_index_page(rules: list[dict], lang: str) -> str:
         faqs = [
             {
                 "q": "Welche Standards decken diese 50 Fehler-Guides ab?",
-                "a": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0-Regeln (BR-DE-*) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09 und XRechnung 3.0 (CII & UBL 2.1) ab.",
+                "a": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0.2-Regeln (BR-DE-*, gültig mindestens bis 31.07.2027) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5 und Factur-X 1.07–1.09 (CII & UBL 2.1) ab. Die ab 04.01.2027 geltende Version ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für Pro v2.0 eingeplant.",
             },
             {
                 "q": "Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?",
                 "a": "Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren.",
             },
+            {
+                "q": "Was gilt ab 2027 für ZUGFeRD 2.6 (D25A-1) und die BMF-Frist 30.06.2027?",
+                "a": "ZUGFeRD 2.6 / Factur-X 1.10 wurde am 08.12.2026 veröffentlicht (gültig ab 04.01.2027, CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland derzeit nicht empfohlen) und ist Teil unserer Pro-v2.0-Roadmap (v1.0.0 bleibt für ZUGFeRD 2.5 / Factur-X 1.09 getestet). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen zudem Umsätze aus 2025/2026 noch bis zum 30.06.2027 als Papier- oder einfache PDF-Rechnung (mit Zustimmung) nachfakturiert werden.",
+            },
         ]
+        spec_notice_html = (
+            '<aside class="spec-quote" aria-label="Hinweis zu Normversionen 2027">'
+            "<strong>Stand der Normen &amp; BMF-Übergang (Update 25.12.2026)</strong>"
+            "Aktuell in v1.0.0 getestet: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> sowie <strong>XRechnung 3.0.2</strong> (mindestens bis <strong>31.07.2027</strong> gültig). "
+            "<strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (08.12.2026 veröffentlicht, gültig ab <strong>04.01.2027</strong>, CII-Syntax <code>D25A-1</code>; neue Brutto-Einzelpreise in Deutschland derzeit nicht empfohlen) "
+            "und <strong>XRechnung 4.0</strong> (EN 16931-1:2026, erwartet Frühjahr 2027) befinden sich auf der <strong>Pro-v2.0-Roadmap</strong>. "
+            "Für Leistungen aus 2025/2026 erlaubt das BMF (03.12.2026) noch bis <strong>30.06.2027</strong> Papier- oder PDF-Rechnungen. "
+            '<br /><span style="font-size:13px;color:var(--muted);">Quellen: '
+            '<a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · '
+            '<a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · '
+            '<a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München (BMF 30.06.2027) ↗</a></span>'
+            "</aside>"
+        )
     else:
         title = "50 KoSIT / EN 16931 E-Invoice Error Fix Guides (XRechnung 3.0 & ZUGFeRD) | LocalTools Studio"
         h1 = "50 KoSIT / EN 16931 E-Invoice Error Fix Guides (XRechnung 3.0 & ZUGFeRD)"
@@ -743,13 +762,30 @@ def render_index_page(rules: list[dict], lang: str) -> str:
         faqs = [
             {
                 "q": "Which European e-invoicing standards do these 50 error fix guides cover?",
-                "a": "They cover Germany's KoSIT XRechnung 3.0 CIUS rules (BR-DE-*) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, and XRechnung 3.0 (CII & UBL 2.1).",
+                "a": "They cover Germany's KoSIT XRechnung 3.0.2 CIUS rules (BR-DE-*, valid at least through 2027-07-31) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5 and Factur-X 1.07–1.09 (CII & UBL 2.1). ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1, effective 2027-01-04) and XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.",
             },
             {
                 "q": "Why do XML Schematron errors put German buyer VAT deduction (Vorsteuerabzug) at risk?",
                 "a": "Per Germany's BMF circular (Oct 15, 2026), statutory VAT elements must reside in the structured XML payload — showing them only on the visual PDF layer is invalid and causes buyers to reject non-compliant invoices.",
             },
+            {
+                "q": "What changes with ZUGFeRD 2.6 / Factur-X 1.10 and Germany's 2027-06-30 grace period?",
+                "a": "Published 2026-12-08 and effective 2027-01-04, ZUGFeRD 2.6 / Factur-X 1.10 upgrades CII syntax to D25A-1 with updated validation rules (Germany currently advises against enabling the new gross unit price field) — planned for Pro v2.0, while v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09. Separately, under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or plain PDF (with consent) until 2027-06-30.",
+            },
         ]
+        spec_notice_html = (
+            '<aside class="spec-quote" aria-label="2027 Specification &amp; BMF Transition Update">'
+            "<strong>2027 Specification &amp; BMF Transition Status (Updated 2026-12-25)</strong>"
+            "Tested &amp; supported in v1.0.0: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> and <strong>XRechnung 3.0.2</strong> (valid at least through <strong>2027-07-31</strong>). "
+            "<strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (published 2026-12-08, effective <strong>2027-01-04</strong>, CII syntax <code>D25A-1</code>; new gross unit price field not recommended in Germany) "
+            "and <strong>XRechnung 4.0</strong> (EN 16931-1:2026, expected Spring 2027) are <strong>Roadmap / Planned for Pro v2.0</strong>. "
+            "Under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be billed on paper or PDF until <strong>2027-06-30</strong>. "
+            '<br /><span style="font-size:13px;color:var(--muted);">References: '
+            '<a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · '
+            '<a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · '
+            '<a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München (BMF 2027-06-30) ↗</a></span>'
+            "</aside>"
+        )
 
     tech_article_ld = {
         "@context": "https://schema.org",
@@ -757,10 +793,10 @@ def render_index_page(rules: list[dict], lang: str) -> str:
         "headline": h1,
         "description": desc,
         "inLanguage": lang,
-        "datePublished": TODAY_ISO,
-        "dateModified": TODAY_ISO,
+        "datePublished": PUBLISHED_ISO,
+        "dateModified": INDEX_MODIFIED_ISO,
         "mainEntityOfPage": canonical_url,
-        "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0 BR-DE, ZUGFeRD 2.5 XML errors, WooCommerce e-invoice",
+        "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0.2 BR-DE, ZUGFeRD 2.5 2.6 D25A-1 XML errors, Factur-X 1.10, WooCommerce e-invoice",
         "author": {"@type": "Organization", "name": "LocalTools Studio", "url": SITE_ORIGIN},
         "publisher": {"@type": "Organization", "name": "LocalTools Studio", "url": SITE_ORIGIN},
     }
@@ -827,13 +863,15 @@ def render_index_page(rules: list[dict], lang: str) -> str:
 
     <div class="meta-row">
       <span class="pill pill-std">50 KoSIT / EN 16931 Rules</span>
-      <span class="pill">XRechnung 3.0</span>
-      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09</span>
+      <span class="pill">XRechnung 3.0.2 (4.0 Planned)</span>
+      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09 (2.6 / 1.10 Planned)</span>
       <span class="pill">CII &amp; UBL 2.1</span>
     </div>
 
     <h1>{html.escape(h1)}</h1>
     <p class="lead">{html.escape(desc)}</p>
+
+    {spec_notice_html}
 
     <div class="search-bar">
       <input class="search-input" id="ruleSearch" type="search" placeholder="{html.escape(search_ph)}" aria-label="Filter rules" />
@@ -929,6 +967,8 @@ def update_sitemap_idempotently(new_entries: dict[str, tuple[str, str]]) -> tupl
             existing[loc] = (lastmod, prio)
 
     original_non_new = {k: v for k, v in existing.items() if k not in new_entries}
+    if all(loc in existing for loc in new_entries):
+        return len(original_non_new), len(existing)
     merged: dict[str, tuple[str, str]] = {}
     merged.update(original_non_new)
     merged.update(new_entries)

@@ -25,9 +25,9 @@
   "description": "Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung.",
   "inLanguage": "de",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-25",
   "mainEntityOfPage": "https://localtoolsstudio.xyz/de/regeln/",
-  "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0 BR-DE, ZUGFeRD 2.5 XML errors, WooCommerce e-invoice",
+  "keywords": "KoSIT validator errors, EN 16931 Schematron, XRechnung 3.0.2 BR-DE, ZUGFeRD 2.5 2.6 D25A-1 XML errors, Factur-X 1.10, WooCommerce e-invoice",
   "author": {
     "@type": "Organization",
     "name": "LocalTools Studio",
@@ -50,7 +50,7 @@
       "name": "Welche Standards decken diese 50 Fehler-Guides ab?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0-Regeln (BR-DE-*) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09 und XRechnung 3.0 (CII & UBL 2.1) ab."
+        "text": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0.2-Regeln (BR-DE-*, gültig mindestens bis 31.07.2027) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5 und Factur-X 1.07–1.09 (CII & UBL 2.1) ab. Die ab 04.01.2027 geltende Version ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für Pro v2.0 eingeplant."
       }
     },
     {
@@ -59,6 +59,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was gilt ab 2027 für ZUGFeRD 2.6 (D25A-1) und die BMF-Frist 30.06.2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ZUGFeRD 2.6 / Factur-X 1.10 wurde am 08.12.2026 veröffentlicht (gültig ab 04.01.2027, CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland derzeit nicht empfohlen) und ist Teil unserer Pro-v2.0-Roadmap (v1.0.0 bleibt für ZUGFeRD 2.5 / Factur-X 1.09 getestet). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen zudem Umsätze aus 2025/2026 noch bis zum 30.06.2027 als Papier- oder einfache PDF-Rechnung (mit Zustimmung) nachfakturiert werden."
       }
     }
   ]
@@ -433,13 +441,15 @@ footer {
 
     <div class="meta-row">
       <span class="pill pill-std">50 KoSIT / EN 16931 Rules</span>
-      <span class="pill">XRechnung 3.0</span>
-      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09</span>
+      <span class="pill">XRechnung 3.0.2 (4.0 Planned)</span>
+      <span class="pill">ZUGFeRD 2.5 / Factur-X 1.09 (2.6 / 1.10 Planned)</span>
       <span class="pill">CII &amp; UBL 2.1</span>
     </div>
 
     <h1>50 KoSIT / EN 16931 Fehler-Guides für XRechnung 3.0 &amp; ZUGFeRD</h1>
     <p class="lead">Komplette deutschsprachige Referenz für 50 häufige KoSIT- und EN-16931-Validierungsfehler (BR-DE, BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) mit fehlerhaftem vs. korrigiertem XML und WooCommerce-Anleitung.</p>
+
+    <aside class="spec-quote" aria-label="Hinweis zu Normversionen 2027"><strong>Stand der Normen &amp; BMF-Übergang (Update 25.12.2026)</strong>Aktuell in v1.0.0 getestet: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> sowie <strong>XRechnung 3.0.2</strong> (mindestens bis <strong>31.07.2027</strong> gültig). <strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (08.12.2026 veröffentlicht, gültig ab <strong>04.01.2027</strong>, CII-Syntax <code>D25A-1</code>; neue Brutto-Einzelpreise in Deutschland derzeit nicht empfohlen) und <strong>XRechnung 4.0</strong> (EN 16931-1:2026, erwartet Frühjahr 2027) befinden sich auf der <strong>Pro-v2.0-Roadmap</strong>. Für Leistungen aus 2025/2026 erlaubt das BMF (03.12.2026) noch bis <strong>30.06.2027</strong> Papier- oder PDF-Rechnungen. <br /><span style="font-size:13px;color:var(--muted);">Quellen: <a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · <a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · <a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München (BMF 30.06.2027) ↗</a></span></aside>
 
     <div class="search-bar">
       <input class="search-input" id="ruleSearch" type="search" placeholder="Regel-ID, BT-Feld oder Stichwort filtern (z. B. BR-DE-15, IBAN, BT-119, Reverse Charge)..." aria-label="Filter rules" />
@@ -463,7 +473,7 @@ footer {
 
     <h2>Häufige Fragen</h2>
     <div class="faq-list">
-      <article class="faq-card"><h3>Welche Standards decken diese 50 Fehler-Guides ab?</h3><p>Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0-Regeln (BR-DE-*) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09 und XRechnung 3.0 (CII &amp; UBL 2.1) ab.</p></article><article class="faq-card"><h3>Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?</h3><p>Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren.</p></article>
+      <article class="faq-card"><h3>Welche Standards decken diese 50 Fehler-Guides ab?</h3><p>Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0.2-Regeln (BR-DE-*, gültig mindestens bis 31.07.2027) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5 und Factur-X 1.07–1.09 (CII &amp; UBL 2.1) ab. Die ab 04.01.2027 geltende Version ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für Pro v2.0 eingeplant.</p></article><article class="faq-card"><h3>Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?</h3><p>Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren.</p></article><article class="faq-card"><h3>Was gilt ab 2027 für ZUGFeRD 2.6 (D25A-1) und die BMF-Frist 30.06.2027?</h3><p>ZUGFeRD 2.6 / Factur-X 1.10 wurde am 08.12.2026 veröffentlicht (gültig ab 04.01.2027, CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland derzeit nicht empfohlen) und ist Teil unserer Pro-v2.0-Roadmap (v1.0.0 bleibt für ZUGFeRD 2.5 / Factur-X 1.09 getestet). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen zudem Umsätze aus 2025/2026 noch bis zum 30.06.2027 als Papier- oder einfache PDF-Rechnung (mit Zustimmung) nachfakturiert werden.</p></article>
     </div>
   </div>
 </main>

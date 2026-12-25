@@ -77,6 +77,22 @@
           "@type": "Answer",
           "text": "Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Does v1.0.0 already support ZUGFeRD 2.6 / Factur-X 1.10 or XRechnung 4.0?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet — current v1.0.0 (Free Core and Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01."
+        }
       }
     ]
   }
@@ -329,6 +345,51 @@
     tr:last-child td { border-bottom: 0; }
     .yes { color: var(--ok-ink); font-weight: 700; }
     .no { color: var(--muted); }
+    .status-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .status-tag.live {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #a7f3d0;
+    }
+    .status-tag.roadmap {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+    .spec-refs {
+      margin-top: 18px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .spec-refs strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .spec-refs ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .spec-refs li a {
+      font-weight: 600;
+    }
 
     /* Pricing */
     .pricing-grid {
@@ -897,7 +958,7 @@
       <div class="grid-3">
         <article class="timeline-card">
           <div class="timeline-card-head">
-            <h3 data-i18n="tl_de_title">Germany (BMF Oct 15, 2026 letter)</h3>
+            <h3 data-i18n="tl_de_title">Germany (BMF Oct 15 &amp; Dec 3, 2026)</h3>
             <span class="timeline-tag urgent" data-i18n="tl_de_tag">Next: 2027-01-01</span>
           </div>
           <ul class="timeline-steps">
@@ -905,7 +966,10 @@
             <li class="highlight" data-i18n="tl_de_s2">2027-01-01: Mandatory B2B issuance for prior-year revenue &gt;€800k.</li>
             <li data-i18n="tl_de_s3">2028-01-01: Mandatory B2B issuance for all domestic businesses.</li>
           </ul>
-          <p class="timeline-note" data-i18n="tl_de_note">Decentralized model (no central platform); ≤€250 small-invoice exemption (§33 UStDV).</p>
+          <p class="timeline-note" data-i18n="tl_de_note">Decentralized (no central platform); ≤€250 small-invoice exemption (§33 UStDV). Per BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or PDF (with consent) until 2027-06-30.</p>
+          <p class="timeline-note" style="border-top:0;padding-top:0;margin-top:4px;">
+            <a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer" data-i18n="tl_de_ref">Source: IHK München — 2026/2027 E-Invoice Transition Guide ↗</a>
+          </p>
         </article>
 
         <article class="timeline-card">
@@ -1113,9 +1177,9 @@
   <!-- COMPATIBILITY MATRIX -->
   <section id="compatibility">
     <div class="container">
-      <h2>ZUGFeRD 2.3 / 2.4 / 2.5, XRechnung 3.0 &amp; Factur-X Compatibility</h2>
+      <h2>ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 Planned), XRechnung 3.0.2 &amp; Factur-X Compatibility</h2>
       <p class="sec-lead">
-        Quick reference for how LocalTools EU E-Invoice supports the 2025–2027 German B2B e-invoicing mandate, ZUGFeRD 2.3–2.5, XRechnung 3.0, and French Factur-X 1.07–1.09 using local PHP generation and offline inspection.
+        Quick reference comparing what LocalTools EU E-Invoice <strong>v1.0.0</strong> generates and validates locally today (ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, XRechnung 3.0.2) versus upcoming 2027 specification releases (ZUGFeRD 2.6 / Factur-X 1.10 &amp; XRechnung 4.0) tracked on the Pro v2.0 roadmap.
       </p>
       <div class="table-wrap">
         <table>
@@ -1123,37 +1187,51 @@
             <tr>
               <th>Standard / Mandate</th>
               <th>Format &amp; Guideline URN</th>
-              <th>Local Offline Generation</th>
+              <th>Local Offline Generation &amp; Status</th>
               <th>Validation &amp; Inspection</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Germany B2B Mandate (2025–2027)</strong></td>
-              <td>EN 16931 CII XML &amp; Hybrid PDF/A-3 (mandatory receipt since Jan 2025; phased B2B issuance through 2027)</td>
-              <td>Free Core: local PHP CII XML · Pro: Hybrid PDF/A-3b, auto-email &amp; monthly ZIP export</td>
+              <td><strong>Germany B2B Mandate (2025–2028)</strong><br /><span class="status-tag live">Tested &amp; Active (v1.0.0)</span></td>
+              <td>EN 16931 CII XML &amp; Hybrid PDF/A-3 (receive since 2025-01-01; &gt;€800k issue from 2027-01-01; BMF 2026-12-03 allows paper/PDF for 2025/2026 supplies until <strong>2027-06-30</strong>)</td>
+              <td>Free Core v1.0.0: local PHP CII XML · Pro v1.0.0: Hybrid PDF/A-3b, auto-email &amp; monthly ZIP export</td>
               <td>Verified against official FACTUR-X EN 16931 XSD &amp; Mustangproject CLI Schematron</td>
             </tr>
             <tr>
-              <td><strong>ZUGFeRD 2.3 / 2.4 / 2.5</strong></td>
-              <td>EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>) shared across ZUGFeRD 2.3–2.5</td>
-              <td>Free Core: ZUGFeRD 2.5 CII XML · Pro: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code></td>
+              <td><strong>ZUGFeRD 2.3 / 2.4 / 2.5</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
+              <td>EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B) shared across ZUGFeRD 2.3–2.5</td>
+              <td>Free Core v1.0.0: ZUGFeRD 2.5 CII XML · Pro v1.0.0: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code></td>
               <td>Client-side browser <a href="#inspector">XML Inspector</a> + Mustangproject EN 16931 checks</td>
             </tr>
             <tr>
-              <td><strong>XRechnung 3.0 (DE B2B / B2G)</strong></td>
-              <td><code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN</td>
-              <td>Free Core: XRechnung 3.0 CII XML · Pro: Checkout B2B VAT ID &amp; German Leitweg-ID fields</td>
-              <td>Verified with official EN 16931 XSD &amp; Mustangproject CLI Schematron rules</td>
+              <td><strong>France Factur-X 1.07–1.09</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
+              <td>EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5</td>
+              <td>Free Core v1.0.0: Factur-X 1.09 CII XML · Pro v1.0.0: Hybrid PDF/A-3b &amp; EU Reverse Charge (AE)</td>
+              <td>Local browser <a href="#inspector">DOMParser XML Inspector</a> + official XSD validation</td>
             </tr>
             <tr>
-              <td><strong>France Factur-X 1.07–1.09</strong></td>
-              <td>EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5</td>
-              <td>Free Core: Factur-X 1.09 CII XML · Pro: Hybrid PDF/A-3b &amp; EU Reverse Charge (AE)</td>
-              <td>Local browser <a href="#inspector">DOMParser XML Inspector</a> + official XSD validation</td>
+              <td><strong>ZUGFeRD 2.6 / Factur-X 1.10</strong><br /><span class="status-tag roadmap">Roadmap / Planned for Pro v2.0</span></td>
+              <td>Published <strong>2026-12-08</strong> by FeRD / FNFE-MPE, effective <strong>2027-01-04</strong>. Upgrades CII syntax to <strong>D25A-1</strong> with updated validation rules. <em>Note: Germany currently advises against enabling the newly added gross unit price (tax-inclusive unit price) field.</em></td>
+              <td><strong>Planned for Pro v2.0</strong> (not yet in v1.0.0; v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09, keeping standard net unit prices)</td>
+              <td>Planned D25A-1 XSD &amp; updated Schematron regression testing in Pro v2.0</td>
+            </tr>
+            <tr>
+              <td><strong>XRechnung 3.0.2 (DE B2B / B2G)</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
+              <td><code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN. Valid at least through <strong>2027-07-31</strong>; <strong>XRechnung 4.0</strong> (aligned to EN 16931-1:2026) is expected in Spring 2027.</td>
+              <td>Free Core v1.0.0: XRechnung 3.0 CII XML · Pro v1.0.0: Checkout VAT ID &amp; Leitweg-ID · <strong>Pro v2.0 Roadmap:</strong> UBL 2.1 + CII dual syntax &amp; XRechnung 4.0 readiness</td>
+              <td>Verified with official EN 16931 XSD &amp; Mustangproject CLI Schematron rules</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="spec-refs" aria-label="Official Specification &amp; Regulatory References">
+        <strong>Official References (Verified)</strong>
+        <ul>
+          <li><a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE — Factur-X 1.09 / 1.10 Official Specification ↗</a></li>
+          <li><a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD Publishes ZUGFeRD 2.6 (Effective Jan 4, 2027, CII D25A-1) ↗</a></li>
+          <li><a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München — BMF Dec 3, 2026 Transition (2027-06-30 Deadline for 2025/2026 Supplies) ↗</a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1173,6 +1251,14 @@
       <div class="faq-item">
         <h3 data-i18n="q3">Have the generated XML files been validated against official rules?</h3>
         <p data-i18n="a3">Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q4">Does v1.0.0 already support ZUGFeRD 2.6 / Factur-X 1.10 or XRechnung 4.0?</h3>
+        <p data-i18n="a4">Not yet — current v1.0.0 (Free Core &amp; Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q5">What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?</h3>
+        <p data-i18n="a5">Even when a German business (&gt;€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by &gt;€800k businesses require structured EN 16931 e-invoices starting 2027-01-01.</p>
       </div>
     </div>
   </section>
@@ -1231,11 +1317,12 @@
       cd_title: "Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance",
       cd_days: "Days", cd_hours: "Hours", cd_mins: "Mins",
       cd_active: "Germany €800k+ B2B Issuance Mandate Active",
-      tl_de_title: "Germany (BMF Oct 15, 2026 letter)", tl_de_tag: "Next: 2027-01-01",
+      tl_de_title: "Germany (BMF Oct 15 & Dec 3, 2026)", tl_de_tag: "Next: 2027-01-01",
       tl_de_s1: "2025-01-01: All domestic B2B businesses must receive structured e-invoices.",
       tl_de_s2: "2027-01-01: Mandatory B2B issuance for prior-year revenue >€800k.",
       tl_de_s3: "2028-01-01: Mandatory B2B issuance for all domestic businesses.",
-      tl_de_note: "Decentralized model (no central platform); ≤€250 small-invoice exemption (§33 UStDV).",
+      tl_de_note: "Decentralized (no central platform); ≤€250 small-invoice exemption (§33 UStDV). Per BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or PDF (with consent) until 2027-06-30.",
+      tl_de_ref: "Source: IHK München — 2026/2027 E-Invoice Transition Guide ↗",
       tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "PA Reform",
       tl_fr_s1: "2026-09-01: All businesses must receive; Large & Mid-sized (GE/ETI) must issue.",
       tl_fr_s2: "2027-09-01: Mandatory B2B issuance for SME & Micro businesses via Plateforme Agréée (PA).",
@@ -1269,7 +1356,11 @@
       rm_3: "Kleinunternehmer (§19 UStG) & Reverse Charge (AE) with BT-120 / BT-121 exemption reasons",
       rm_4: "Leitweg-ID (BT-10) format validation for B2G invoices",
       rm_5: "Monthly batch ZIP export for tax advisors / DATEV archiving",
-      rm_6: "Automatic B2B order email XML/PDF attachment"
+      rm_6: "Automatic B2B order email XML/PDF attachment",
+      q4: "Does v1.0.0 already support ZUGFeRD 2.6 / Factur-X 1.10 or XRechnung 4.0?",
+      a4: "Not yet — current v1.0.0 (Free Core & Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.",
+      q5: "What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?",
+      a5: "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01."
     },
     de: {
       nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_rules: "50 Fehler-Guides", nav_pricing: "Preise", nav_faq: "FAQ",
@@ -1282,11 +1373,12 @@
       cd_title: "Countdown zur B2B-Ausstellungspflicht (>800.000 € Vorjahresumsatz)",
       cd_days: "Tage", cd_hours: "Std.", cd_mins: "Min.",
       cd_active: "Deutsche B2B-Ausstellungspflicht (>800.000 €) ist aktiv",
-      tl_de_title: "Deutschland (BMF-Schreiben vom 15.10.2026)", tl_de_tag: "Nächste Frist: 01.01.2027",
+      tl_de_title: "Deutschland (BMF 15.10. & 03.12.2026)", tl_de_tag: "Nächste Frist: 01.01.2027",
       tl_de_s1: "01.01.2025: Empfangspflicht für alle inländischen B2B-Unternehmen.",
       tl_de_s2: "01.01.2027: Ausstellungspflicht bei Vorjahresumsatz >800.000 €.",
       tl_de_s3: "01.01.2028: Allgemeine B2B-Ausstellungspflicht für alle Unternehmen.",
-      tl_de_note: "Dezentrales Modell (keine zentrale Plattform); Kleinbetragsrechnungen ≤250 € befreit (§33 UStDV).",
+      tl_de_note: "Dezentrales Modell (keine zentrale Plattform); Kleinbetragsrechnungen ≤250 € befreit (§33 UStDV). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen Leistungen aus 2025/2026 noch bis 30.06.2027 auf Papier oder als PDF (mit Zustimmung) abgerechnet werden.",
+      tl_de_ref: "Quelle: IHK München — Änderungen zum Jahreswechsel ↗",
       tl_fr_title: "Frankreich (impots.gouv.fr)", tl_fr_tag: "PA-Reform",
       tl_fr_s1: "01.09.2026: Empfangspflicht für alle + Ausstellungspflicht für Groß-/Mittelbetriebe.",
       tl_fr_s2: "01.09.2027: Ausstellungspflicht für KMU/Kleinstunternehmen über Plateforme Agréée (PA).",
@@ -1320,7 +1412,11 @@
       rm_3: "Kleinunternehmer (§19 UStG) & Reverse Charge (AE) mit BT-120 / BT-121 Befreiungsgrund",
       rm_4: "Leitweg-ID (BT-10) Formatprüfung für B2G-Rechnungen",
       rm_5: "Monatlicher Sammel-ZIP-Export für Steuerberater / DATEV-Archivierung",
-      rm_6: "Automatischer XML-/PDF-Anhang an WooCommerce-B2B-Bestell-E-Mails"
+      rm_6: "Automatischer XML-/PDF-Anhang an WooCommerce-B2B-Bestell-E-Mails",
+      q4: "Unterstützt v1.0.0 bereits ZUGFeRD 2.6 / Factur-X 1.10 oder XRechnung 4.0?",
+      a4: "Noch nicht – die aktuelle Version v1.0.0 (Free Core & Pro) ist für ZUGFeRD 2.5, Factur-X 1.09 und XRechnung 3.0.2 (gültig mindestens bis 31.07.2027) getestet und validiert. ZUGFeRD 2.6 / Factur-X 1.10 (veröffentlicht am 08.12.2026, gültig ab 04.01.2027 mit CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland vorerst nicht empfohlen) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für die Pro-v2.0-Roadmap eingeplant.",
+      q5: "Was besagt die BMF-Übergangsregelung vom 03.12.2026 für Leistungen aus 2025/2026?",
+      a5: "Auch wenn Unternehmen mit über 800.000 € Vorjahresumsatz ab dem 01.01.2027 grundsätzlich E-Rechnungen ausstellen müssen, stellte das BMF am 03.12.2026 klar: Für bereits 2025 oder 2026 ausgeführte Umsätze dürfen Rechnungen noch bis zum 30.06.2027 als Papier- oder (mit Zustimmung) einfache PDF-Rechnung nachgereicht werden. Für neue B2B-Umsätze ab 2027 gilt die E-Rechnungspflicht ab dem 01.01.2027."
     },
     fr: {
       nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_rules: "50 Guides d'erreurs", nav_pricing: "Tarifs", nav_faq: "FAQ",
@@ -1333,11 +1429,12 @@
       cd_title: "Compte à rebours avant l'émission B2B obligatoire en Allemagne (>800 k€)",
       cd_days: "Jours", cd_hours: "Heures", cd_mins: "Min.",
       cd_active: "Obligation d'émission B2B Allemagne (>800 k€) en vigueur",
-      tl_de_title: "Allemagne (Circulaire BMF du 15/10/2026)", tl_de_tag: "Prochaine : 01/01/2027",
+      tl_de_title: "Allemagne (BMF 15/10 & 03/12/2026)", tl_de_tag: "Prochaine : 01/01/2027",
       tl_de_s1: "01/01/2025 : Réception obligatoire pour toutes les entreprises B2B.",
       tl_de_s2: "01/01/2027 : Émission B2B obligatoire si CA année précédente >800 k€.",
       tl_de_s3: "01/01/2028 : Émission B2B obligatoire pour toutes les entreprises domestiques.",
-      tl_de_note: "Modèle décentralisé (sans plateforme centrale) ; exonération petites factures ≤250 €.",
+      tl_de_note: "Modèle décentralisé (sans plateforme centrale) ; exonération petites factures ≤250 €. Selon la règle transitoire BMF du 03/12/2026, les opérations réalisées en 2025/2026 peuvent encore être facturées en papier ou PDF (avec accord) jusqu'au 30/06/2027.",
+      tl_de_ref: "Source : IHK München — Règles de transition 2026/2027 ↗",
       tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "Réforme PA",
       tl_fr_s1: "01/09/2026 : Réception pour tous + émission obligatoire GE & ETI.",
       tl_fr_s2: "01/09/2027 : Émission obligatoire PME & Micro via Plateforme Agréée (PA).",
@@ -1371,7 +1468,11 @@
       rm_3: "Kleinunternehmer (§19 UStG) & Autoliquidation (AE) avec motifs BT-120 / BT-121",
       rm_4: "Validation du format Leitweg-ID (BT-10) pour les factures B2G",
       rm_5: "Export mensuel ZIP par lots pour experts-comptables / archivage DATEV",
-      rm_6: "Pièce jointe XML/PDF automatique sur les e-mails de commandes B2B"
+      rm_6: "Pièce jointe XML/PDF automatique sur les e-mails de commandes B2B",
+      q4: "La version v1.0.0 prend-elle déjà en charge ZUGFeRD 2.6 / Factur-X 1.10 ou XRechnung 4.0 ?",
+      a4: "Pas encore — la version actuelle v1.0.0 (Free Core & Pro) est testée et validée pour Factur-X 1.09, ZUGFeRD 2.5 et XRechnung 3.0.2 (valide au moins jusqu'au 31/07/2027). ZUGFeRD 2.6 / Factur-X 1.10 (publiés le 08/12/2026, applicables le 04/01/2027 en syntaxe CII D25A-1 ; prix unitaires TTC non recommandés en Allemagne) ainsi que XRechnung 4.0 (EN 16931-1:2026, prévu au printemps 2027) figurent sur la feuille de route Pro v2.0.",
+      q5: "Que prévoit la règle transitoire allemande BMF du 03/12/2026 pour les opérations 2025/2026 ?",
+      a5: "Même pour les entreprises allemandes (>800 k€ de CA) soumises à l'émission B2B obligatoire dès le 01/01/2027, le BMF a confirmé le 03/12/2026 que les livraisons ou prestations effectuées en 2025 ou 2026 peuvent encore être facturées sur papier ou en PDF simple (avec accord du client) jusqu'au 30/06/2027."
     }
   };
 
