@@ -98,37 +98,86 @@
   }
   </script>
   <style>
+    /* ===== LocalTools EU E-Invoice — Nordic FinTech Design System (100% Offline) ===== */
     :root {
       --bg: #ffffff;
-      --surface: #f8fafc;
-      --ink: #0f172a;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0b1220;
       --ink-2: #334155;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --primary: #0d6e66;
+      --primary-dark: #0a5550;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --primary-ring: rgba(13, 110, 102, 0.22);
+      --mint: #2dd4bf;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
       --ok-bg: #ecfdf5;
       --ok-ink: #065f46;
       --warn-bg: #fef2f2;
       --warn-ink: #991b1b;
-      --radius: 12px;
-      --max: 1080px;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --dark: #0b1220;
+      --dark-2: #111c33;
+      --dark-border: rgba(148, 163, 184, 0.2);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 44px -16px rgba(11, 18, 32, 0.22), 0 4px 12px rgba(11, 18, 32, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max: 1120px;
+      --font-sans: "Inter", "Inter var", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.65;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
     a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+    h1, h2, h3 { text-wrap: balance; color: var(--ink); }
+    p, li, td { text-wrap: pretty; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .nowrap { white-space: nowrap; }
 
     .container {
       width: 100%;
@@ -137,165 +186,372 @@
       padding: 0 24px;
     }
 
-    /* Header */
+    /* ===== Header ===== */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 68px;
       gap: 16px;
     }
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 16px;
+      letter-spacing: -0.02em;
       color: var(--ink);
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      background: var(--primary);
-      display: inline-block;
-    }
+    .brand:hover { text-decoration: none; }
+    .brand img { box-shadow: var(--shadow-xs); }
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
       font-size: 14px;
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: 4px;
     }
     .nav-links a {
       color: var(--ink-2);
       font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
     }
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface);
+      padding: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-2);
+      gap: 2px;
     }
     .lang-btn {
       border: 0;
       background: transparent;
       padding: 5px 10px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       color: var(--muted);
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
+    .lang-btn:hover { color: var(--ink); }
     .lang-btn.active {
-      background: var(--ink);
+      background: var(--dark);
       color: #ffffff;
+      box-shadow: var(--shadow-xs);
     }
 
-    /* Hero */
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: linear-gradient(180deg, #0f7f76 0%, var(--primary) 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 110, 102, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+      box-shadow: 0 8px 18px -6px rgba(13, 110, 102, 0.42);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: rgba(15, 23, 42, 0.28);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.24);
+    }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-danger-outline:hover { background: var(--danger-soft); border-color: #f87171; }
+
+    /* ===== Hero (Split Layout) ===== */
     .hero {
-      padding: 72px 0 56px;
+      position: relative;
+      padding: 68px 0 64px;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background:
+        radial-gradient(920px 420px at 88% -8%, rgba(20, 184, 166, 0.11), transparent 62%),
+        radial-gradient(640px 360px at 6% 12%, rgba(29, 78, 216, 0.06), transparent 65%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        #ffffff;
+      background-size: auto, auto, 44px 44px, 44px 44px, auto;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
+      align-items: center;
     }
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: var(--ok-bg);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
       color: var(--ok-ink);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
     }
     h1 {
-      font-size: clamp(32px, 4.4vw, 48px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      max-width: 30ch;
+      font-size: clamp(29px, 3.5vw, 42px);
+      line-height: 1.13;
+      letter-spacing: -0.032em;
+      font-weight: 800;
       margin-bottom: 18px;
     }
     .hero-sub {
-      font-size: 18px;
+      font-size: 17px;
+      line-height: 1.65;
       color: var(--ink-2);
-      max-width: 64ch;
+      max-width: 58ch;
       margin-bottom: 28px;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-    .btn:hover { text-decoration: none; }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover { background: var(--surface); }
-
     .trust-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--muted);
+      gap: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
     }
     .trust-bar span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
     }
 
-    /* Sections */
+    /* Hero Right Visual: Local Pipeline & XML Preview Card */
+    .hero-visual {
+      background: linear-gradient(165deg, #0f172a 0%, #0b1220 100%);
+      color: #e2e8f0;
+      border-radius: 16px;
+      border: 1px solid var(--dark-border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .hv-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .hv-dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .hv-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+      display: block;
+    }
+    .hv-dots i:nth-child(1) { background: #ef4444; opacity: 0.8; }
+    .hv-dots i:nth-child(2) { background: #f59e0b; opacity: 0.8; }
+    .hv-dots i:nth-child(3) { background: #10b981; opacity: 0.85; }
+    .hv-status {
+      color: #5eead4;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hv-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2dd4bf;
+    }
+    .hv-pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .hv-node {
+      flex: 1;
+      text-align: center;
+      padding: 7px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .hv-node.accent {
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(45, 212, 191, 0.36);
+      color: #99f6e4;
+    }
+    .hv-arrow { color: #64748b; font-size: 13px; flex-shrink: 0; }
+    .hv-code {
+      padding: 15px 16px;
+      font-family: var(--font-mono);
+      font-size: clamp(9.5px, 1.02vw, 11.5px);
+      line-height: 1.68;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .hv-code::-webkit-scrollbar { height: 6px; }
+    .hv-code::-webkit-scrollbar-track { background: transparent; }
+    .hv-code::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .hv-code .tk-c { color: #64748b; }
+    .hv-code .tk-t { color: #5eead4; }
+    .hv-code .tk-a { color: #93c5fd; }
+    .hv-code .tk-s { color: #fde68a; }
+    .hv-code .tk-v { color: #f8fafc; }
+    .hv-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .hv-metric {
+      padding: 12px 14px;
+      text-align: center;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .hv-metric:last-child { border-right: 0; }
+    .hv-metric strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .hv-metric span {
+      display: block;
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 1px;
+    }
+
+    /* ===== Sections (Alternating White / Subtle Gray) ===== */
     section {
-      padding: 64px 0;
+      padding: 72px 0;
       border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .mandate-section,
+    #xml-inspector,
+    #compatibility {
+      background: var(--bg-subtle);
     }
     h2 {
       font-size: clamp(24px, 3vw, 32px);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      font-weight: 800;
       margin-bottom: 12px;
     }
     .sec-lead {
       color: var(--ink-2);
-      max-width: 66ch;
+      max-width: 68ch;
       margin-bottom: 32px;
-      font-size: 16px;
+      font-size: 16.5px;
+      line-height: 1.65;
     }
 
-    /* Grids */
+    /* ===== Grids & Feature Cards ===== */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -310,22 +566,647 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
     }
     .card h3 {
       font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       margin-bottom: 8px;
     }
     .card p {
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--ink-2);
     }
 
-    /* Comparison Table */
-    .table-wrap {
-      overflow-x: auto;
+    /* ===== Mandate Countdown & Tri-Country Timeline ===== */
+    .mandate-section { padding: 52px 0 60px; }
+    .countdown-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+      background:
+        radial-gradient(520px 180px at 95% 50%, rgba(20, 184, 166, 0.2), transparent 70%),
+        linear-gradient(135deg, #0b1220 0%, #111c33 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border: 1px solid var(--dark-border);
+      box-shadow: var(--shadow-md);
+    }
+    .countdown-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 60ch;
+    }
+    .countdown-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5eead4;
+    }
+    .countdown-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.2);
+      flex-shrink: 0;
+    }
+    .countdown-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+    .countdown-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cd-box {
+      min-width: 74px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .cd-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #5eead4;
+    }
+    .cd-unit {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .cd-active-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .timeline-card {
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .timeline-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .timeline-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tl-head-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+    .country-badge.de { background: #fef9c3; border-color: #fde047; color: #713f12; }
+    .country-badge.fr { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .country-badge.be { background: #f3f4f6; border-color: #d1d5db; color: #111827; }
+    .timeline-card-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--ink);
+    }
+    .timeline-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .timeline-tag.urgent {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .timeline-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      position: relative;
+      padding-left: 16px;
+    }
+    .timeline-steps::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 8px;
+      bottom: 8px;
+      width: 1.5px;
+      background: #e2e8f0;
+    }
+    .timeline-steps li {
+      position: relative;
+      padding: 2px 0 2px 8px;
+    }
+    .timeline-steps li::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+    }
+    .timeline-steps li.highlight {
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--primary-soft);
+      border: 1px solid #cceee2;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .timeline-steps li.highlight::before {
+      background: var(--primary);
+      box-shadow: 0 0 0 2px rgba(13, 110, 102, 0.25);
+      top: 13px;
+      left: -17px;
+    }
+    .timeline-note {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+      margin-top: auto;
+    }
+    .timeline-note a { font-weight: 600; color: var(--primary); }
+
+    /* ===== Local XML Inspector Workbench ===== */
+    .inspector-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .workbench-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .wb-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .wb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .wb-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--ok-ink);
+      border: 1px solid var(--primary-border);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .workbench-body { padding: 24px; }
+    .rule-context-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #1e3a8a;
+      font-size: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dropzone {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fafcff 0%, #f8fafc 100%);
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dropzone:hover {
+      border-color: var(--primary);
+      background: #f4fbfa;
+    }
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+    .drop-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .dropzone strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .dropzone p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .inspect-result {
+      margin-top: 20px;
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .kv {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 9px;
+    }
+    .kv-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kv-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--primary-border); }
+    .status-err { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--danger-border); }
+
+    /* ===== Vorsteuerabzug Risk Callout ===== */
+    .risk-callout {
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .risk-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+    .risk-callout h3 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .risk-callout p {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      margin-bottom: 18px;
+      max-width: 78ch;
+    }
+    .risk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ===== Pro v2.0 Roadmap & Transition Panel ===== */
+    .transition-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .transition-top {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .transition-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .transition-box.early {
+      border-color: var(--primary-border);
+      box-shadow: inset 3px 0 0 var(--primary), var(--shadow-xs);
+    }
+    .transition-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 9px;
+    }
+    .transition-pill.early {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--primary-border);
+    }
+    .transition-pill.next {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .transition-box p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .roadmap-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .roadmap-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+    .roadmap-grid li {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .roadmap-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== Pricing Cards ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .price-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .price-card.featured {
+      border: 1.5px solid var(--primary);
+      border-top: 4px solid var(--primary);
+      background: linear-gradient(180deg, #f5fcfa 0%, #ffffff 42%);
+      box-shadow: var(--shadow-md);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(13, 110, 102, 0.3);
+    }
+    .price-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .price-tag {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin: 14px 0 6px;
+    }
+    .price-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .price-list {
+      list-style: none;
+      margin-bottom: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .price-list li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      padding: 7px 0 7px 22px;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+    .price-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .price-list li:last-child { border-bottom: 0; }
+
+    /* ===== Tables (Feature Comparison & Compatibility Matrix) ===== */
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }
     table {
       width: 100%;
@@ -338,496 +1219,193 @@
       border-bottom: 1px solid var(--border);
     }
     th {
-      background: var(--surface);
+      background: var(--bg-subtle);
+      font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
     tr:last-child td { border-bottom: 0; }
-    .yes { color: var(--ok-ink); font-weight: 700; }
-    .no { color: var(--muted); }
-    .status-tag {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
+    .yes { color: var(--ok-ink); font-weight: 700; white-space: nowrap; }
+    .no { color: #94a3b8; }
+
+    .compat-table { table-layout: fixed; font-size: 14px; }
+    .compat-table th { padding: 13px 18px; }
+    .compat-table td {
+      vertical-align: top;
+      line-height: 1.58;
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+    }
+    .compat-table td:first-child { color: var(--ink); }
+    .compat-name {
+      display: block;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      line-height: 1.35;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .compat-table tr.row-roadmap td { background: #f8fbff; }
+    .compat-table tr.row-roadmap td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+    .status-tag {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      white-space: normal;
+      max-width: 100%;
+    }
+    .status-tag::before {
+      content: "";
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: currentColor;
     }
     .status-tag.live {
       background: var(--ok-bg);
       color: var(--ok-ink);
-      border: 1px solid #a7f3d0;
+      border: 1px solid var(--primary-border);
     }
     .status-tag.roadmap {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
     }
+
     .spec-refs {
-      margin-top: 18px;
-      padding: 16px 20px;
-      background: var(--surface);
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
       font-size: 13.5px;
       color: var(--ink-2);
     }
     .spec-refs strong {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .spec-refs ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 20px;
+      gap: 10px 22px;
     }
     .spec-refs li a {
       font-weight: 600;
+      color: var(--accent);
     }
 
-    /* Pricing */
-    .pricing-grid {
+    /* ===== FAQ Cards ===== */
+    .faq-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-    .price-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      background: #ffffff;
-    }
-    .price-card.featured {
-      border: 2px solid var(--primary);
-      background: #f0fdfa;
-    }
-    .price-tag {
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin: 12px 0 4px;
-    }
-    .price-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .price-list {
-      list-style: none;
-      margin-bottom: 24px;
-      flex-grow: 1;
-    }
-    .price-list li {
-      font-size: 14px;
-      color: var(--ink-2);
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .price-list li:last-child { border-bottom: 0; }
-
-    /* Local XML Inspector */
-    .inspector-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .dropzone {
-      border: 2px dashed #94a3b8;
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 28px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .dropzone.dragover {
-      border-color: var(--primary);
-      background: var(--ok-bg);
-    }
-    .dropzone p {
-      font-size: 14px;
-      color: var(--ink-2);
-      margin-top: 6px;
-    }
-    .inspect-result {
-      margin-top: 20px;
-      display: none;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .inspect-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
-      margin-top: 12px;
+      counter-reset: faq;
     }
-    .kv {
-      background: var(--surface);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .kv-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .kv-val {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
-    .status-err { background: var(--warn-bg); color: var(--warn-ink); }
-
-    /* Mandate Countdown & Tri-Country Timeline */
-    .mandate-section {
-      padding: 40px 0 48px;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .countdown-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px 24px;
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      border: 1px solid #1e293b;
-    }
-    .countdown-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-width: 62ch;
-    }
-    .countdown-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #5eead4;
-    }
-    .countdown-title {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #ffffff;
-    }
-    .countdown-timer {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .cd-box {
-      min-width: 72px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      text-align: center;
-    }
-    .cd-num {
-      display: block;
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      color: #5eead4;
-    }
-    .cd-unit {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #cbd5e1;
-      margin-top: 3px;
-    }
-    .cd-active-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .timeline-card {
+    .faq-item {
+      counter-increment: faq;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .timeline-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .timeline-card-head h3 {
-      font-size: 16px;
-      margin: 0;
-      color: var(--ink);
-    }
-    .timeline-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .timeline-tag.urgent {
-      background: #fef2f2;
-      color: #991b1b;
-    }
-    .timeline-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--ink-2);
-    }
-    .timeline-steps li {
-      padding-left: 14px;
+      padding: 20px 24px 20px 60px;
       position: relative;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .timeline-steps li::before {
-      content: "→";
+    .faq-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item::before {
+      content: "0" counter(faq);
       position: absolute;
-      left: 0;
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .timeline-steps li.highlight {
-      color: var(--ink);
-      font-weight: 700;
-      background: #f0fdfa;
+      left: 20px;
+      top: 21px;
+      width: 28px;
+      height: 24px;
       border-radius: 6px;
-      padding: 6px 8px 6px 20px;
-    }
-    .timeline-steps li.highlight::before {
-      left: 6px;
-    }
-    .timeline-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      margin-top: auto;
-    }
-
-    /* Rule Query Context Banner inside Inspector */
-    .rule-context-banner {
-      display: none;
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Vorsteuerabzug Risk Callout */
-    .risk-callout {
-      margin-top: 24px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 5px solid #b91c1c;
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-    .risk-kicker {
-      display: inline-block;
-      font-size: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #991b1b;
-      margin-bottom: 6px;
-    }
-    .risk-callout h3 {
-      font-size: 19px;
-      color: #7f1d1d;
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .risk-callout p {
-      font-size: 14.5px;
-      color: #450a0a;
-      margin-bottom: 16px;
-      max-width: 78ch;
-    }
-    .risk-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn-danger {
-      background: #991b1b;
-      color: #ffffff;
-    }
-    .btn-danger:hover {
-      background: #7f1d1d;
-    }
-    .btn-danger-outline {
-      background: #ffffff;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-    .btn-danger-outline:hover {
-      background: #fff1f2;
-    }
-
-    /* Pro v2.0 Roadmap & Pricing Transition Banner */
-    .transition-panel {
-      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
-      border: 1px solid #99f6e4;
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 28px;
-    }
-    .transition-top {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .transition-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .transition-box.early {
-      border-color: var(--primary);
-      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.08);
-    }
-    .transition-pill {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .transition-pill.early {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-    }
-    .transition-pill.next {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .transition-box p {
-      font-size: 14px;
-      color: var(--ink-2);
-      margin: 0;
-    }
-    .roadmap-head {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-    .roadmap-grid {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 18px;
-    }
-    .roadmap-grid li {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .roadmap-idx {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 2px;
     }
-    @media (max-width: 860px) {
-      .transition-top, .roadmap-grid {
-        grid-template-columns: 1fr;
-      }
-      .countdown-timer {
-        width: 100%;
-        justify-content: flex-start;
-      }
+    .faq-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-2);
     }
 
-    /* FAQ */
-    .faq-item {
-      padding: 18px 0;
+    /* ===== Related Tools & Footer ===== */
+    .related-tools-bar {
+      padding: 32px 0;
+      background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
     }
-    .faq-item:last-child { border-bottom: 0; }
-    .faq-item h3 { font-size: 16px; margin-bottom: 6px; }
-    .faq-item p { font-size: 14px; color: var(--ink-2); }
+    .related-tools-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .related-tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .related-tool-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .related-tool-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--ok-ink);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
 
-    /* Footer */
     footer {
       padding: 40px 0 56px;
+      background: var(--bg-subtle);
       font-size: 13px;
       color: var(--muted);
     }
@@ -841,55 +1419,71 @@
     .disclaimer {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
       border-top: 1px solid var(--border);
       padding-top: 14px;
     }
 
-    /* Related Tools Strip */
-    .related-tools-bar {
-      padding: 28px 0;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hv-code { font-size: clamp(9.5px, 2.45vw, 11.5px); }
     }
-    .related-tools-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 12px;
-    }
-    .related-tools-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-    }
-    .related-tool-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .related-tool-link:hover {
-      border-color: var(--primary);
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-      text-decoration: none;
-    }
-
     @media (max-width: 860px) {
-      .grid-3, .grid-2, .pricing-grid, .inspect-grid {
+      .grid-3, .grid-2, .pricing-grid, .inspect-grid, .transition-top, .roadmap-grid {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
+      .countdown-timer { width: 100%; justify-content: flex-start; }
+    }
+    @media (max-width: 760px) {
+      .container { padding: 0 18px; }
+      section { padding: 50px 0; }
+      .hero { padding: 44px 0 40px; }
+      .hero-sub { font-size: 16px; }
+      .countdown-banner { padding: 20px; }
+      .hv-pipeline { flex-direction: column; }
+      .hv-arrow { transform: rotate(90deg); }
+      .hv-code { font-size: clamp(9px, 2.4vw, 10.5px); padding: 13px 12px; }
+      code { font-size: 0.77em; }
+      .faq-item { padding: 18px 18px 18px 54px; }
+      .faq-item::before { left: 16px; top: 19px; }
+
+      .compat-table, .compat-table tbody, .compat-table tr, .compat-table td { display: block; width: 100%; }
+      .compat-table colgroup { display: none; }
+      .compat-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .compat-table tr { padding: 18px; border-bottom: 1px solid var(--border); }
+      .compat-table tr:last-child { border-bottom: 0; }
+      .compat-table td { padding: 6px 0; border-bottom: 0; }
+      .compat-table td:first-child { padding-bottom: 10px; }
+      .compat-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .compat-table tr.row-roadmap {
+        background: #f8fbff;
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .compat-table tr.row-roadmap td,
+      .compat-table tr.row-roadmap td:first-child {
+        background: transparent;
+        box-shadow: none;
+      }
+      .spec-refs ul { flex-direction: column; gap: 8px; }
     }
   </style>
 </head>
@@ -921,22 +1515,54 @@
 <main>
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <div class="badge" data-i18n="hero_badge">EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0</div>
-      <h1 data-i18n="hero_title">100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 &amp; Factur-X)</h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#pricing" data-i18n="cta_free">Get Free Core Plugin</a>
-        <a class="btn btn-secondary" href="#inspector" data-i18n="cta_inspect">Inspect an E-Invoice XML Locally</a>
+    <div class="container hero-grid">
+      <div>
+        <div class="badge" data-i18n="hero_badge">EN 16931 · ZUGFeRD 2.5 · Factur-X 1.09 · XRechnung 3.0</div>
+        <h1 data-i18n="hero_title">100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 &amp; Factur-X)</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing" data-i18n="cta_free">Get Free Core Plugin</a>
+          <a class="btn btn-secondary" href="#inspector" data-i18n="cta_inspect">Inspect an E-Invoice XML Locally</a>
+        </div>
+        <div class="trust-bar">
+          <span data-i18n="trust_1">✓ 100% Local PHP (GDPR-First)</span>
+          <span data-i18n="trust_2">✓ Verified with Mustangproject EN 16931</span>
+          <span data-i18n="trust_3">✓ WooCommerce HPOS Ready</span>
+          <span data-i18n="trust_4">✓ One-Time Buyout, No Subscriptions</span>
+        </div>
       </div>
-      <div class="trust-bar">
-        <span data-i18n="trust_1">✓ 100% Local PHP (GDPR-First)</span>
-        <span data-i18n="trust_2">✓ Verified with Mustangproject EN 16931</span>
-        <span data-i18n="trust_3">✓ WooCommerce HPOS Ready</span>
-        <span data-i18n="trust_4">✓ One-Time Buyout, No Subscriptions</span>
-      </div>
+
+      <aside class="hero-visual" aria-label="Local PHP E-Invoice Architecture Preview">
+        <div class="hv-chrome">
+          <span class="hv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>factur-x.xml · CII D22B</span>
+          <span class="hv-status" data-i18n="hv_status">Local Only</span>
+        </div>
+        <div class="hv-pipeline" aria-label="Local pipeline">
+          <div class="hv-node">WC_Order</div>
+          <span class="hv-arrow" aria-hidden="true">→</span>
+          <div class="hv-node accent">PHP DOMDocument</div>
+          <span class="hv-arrow" aria-hidden="true">→</span>
+          <div class="hv-node">XML + PDF/A-3</div>
+        </div>
+        <div class="hv-code"><span class="tk-c" data-i18n="hv_comment">&lt;!-- Generated locally on WordPress --&gt;</span>
+&lt;<span class="tk-t">rsm:CrossIndustryInvoice</span>&gt;
+  &lt;<span class="tk-t">rsm:ExchangedDocument</span>&gt;
+    &lt;<span class="tk-t">ram:ID</span>&gt;<span class="tk-s">INV-2026-0042</span>&lt;/<span class="tk-t">ram:ID</span>&gt;
+    &lt;<span class="tk-t">ram:TypeCode</span>&gt;<span class="tk-v">380</span>&lt;/<span class="tk-t">ram:TypeCode</span>&gt;
+  &lt;/<span class="tk-t">rsm:ExchangedDocument</span>&gt;
+  &lt;<span class="tk-t">ram:TaxTotalAmount</span>
+    <span class="tk-a">currencyID</span>=<span class="tk-s">"EUR"</span>&gt;<span class="tk-v">19.00</span>&lt;/<span class="tk-t">ram:TaxTotalAmount</span>&gt;
+  &lt;<span class="tk-t">ram:GrandTotalAmount</span>&gt;<span class="tk-v">119.00</span>&lt;/<span class="tk-t">ram:GrandTotalAmount</span>&gt;
+&lt;/<span class="tk-t">rsm:CrossIndustryInvoice</span>&gt;</div>
+        <div class="hv-metrics">
+          <div class="hv-metric"><strong>0 KB</strong><span data-i18n="hv_m1">Cloud Upload</span></div>
+          <div class="hv-metric"><strong>~15 KB</strong><span data-i18n="hv_m2">Core PHP</span></div>
+          <div class="hv-metric"><strong>€0.00</strong><span data-i18n="hv_m3">Per Invoice</span></div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -958,7 +1584,7 @@
       <div class="grid-3">
         <article class="timeline-card">
           <div class="timeline-card-head">
-            <h3 data-i18n="tl_de_title">Germany (BMF Oct 15 &amp; Dec 3, 2026)</h3>
+            <div class="tl-head-left"><span class="country-badge de" aria-hidden="true">DE</span><h3 data-i18n="tl_de_title">Germany (BMF Oct 15 &amp; Dec 3, 2026)</h3></div>
             <span class="timeline-tag urgent" data-i18n="tl_de_tag">Next: 2027-01-01</span>
           </div>
           <ul class="timeline-steps">
@@ -974,7 +1600,7 @@
 
         <article class="timeline-card">
           <div class="timeline-card-head">
-            <h3 data-i18n="tl_fr_title">France (impots.gouv.fr)</h3>
+            <div class="tl-head-left"><span class="country-badge fr" aria-hidden="true">FR</span><h3 data-i18n="tl_fr_title">France (impots.gouv.fr)</h3></div>
             <span class="timeline-tag" data-i18n="tl_fr_tag">PA Reform</span>
           </div>
           <ul class="timeline-steps">
@@ -986,7 +1612,7 @@
 
         <article class="timeline-card">
           <div class="timeline-card-head">
-            <h3 data-i18n="tl_be_title">Belgium</h3>
+            <div class="tl-head-left"><span class="country-badge be" aria-hidden="true">BE</span><h3 data-i18n="tl_be_title">Belgium</h3></div>
             <span class="timeline-tag" data-i18n="tl_be_tag">Active</span>
           </div>
           <ul class="timeline-steps">
@@ -1007,14 +1633,23 @@
       </p>
       <div class="grid-3">
         <div class="card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          </div>
           <h3 data-i18n="f1_t">Three Official Profiles</h3>
           <p data-i18n="f1_d">Switch seamlessly between Factur-X 1.09 (EN 16931), ZUGFeRD 2.5 (EN 16931), and XRechnung 3.0 (with German BT-23 business process URN).</p>
         </div>
         <div class="card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
           <h3 data-i18n="f2_t">Zero Cloud, Zero Per-Invoice Tax</h3>
           <p data-i18n="f2_d">The free core plugin uses native PHP DOMDocument (~15 KB). No external HTTP requests, no API keys, and no €0.10/invoice usage meter.</p>
         </div>
         <div class="card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
           <h3 data-i18n="f3_t">Native WooCommerce HPOS</h3>
           <p data-i18n="f3_d">Explicitly declares custom_order_tables compatibility and stores sequential invoice numbers safely via WooCommerce CRUD APIs.</p>
         </div>
@@ -1031,18 +1666,27 @@
         Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.
       </p>
       <div class="inspector-box">
-        <div class="rule-context-banner" id="ruleContextBanner">
-          <span id="ruleContextText"></span>
-          <a id="ruleContextLink" href="/rules/" style="font-weight:700;">View rule guide →</a>
+        <div class="workbench-head">
+          <span class="wb-title"><span class="wb-dot" aria-hidden="true"></span>xml-inspector.local</span>
+          <span class="wb-badge" data-i18n="wb_badge">DOMParser · Zero Upload</span>
         </div>
-        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select XML file">
-          <strong data-i18n="drop_title">Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select</strong>
-          <p data-i18n="drop_sub">100% client-side DOMParser · Works offline · Zero file upload</p>
-          <input type="file" id="xmlFileInput" accept=".xml,application/xml,text/xml" style="display:none" />
-        </div>
-        <div class="inspect-result" id="inspectResult">
-          <div id="inspectStatus"></div>
-          <div class="inspect-grid" id="inspectGrid"></div>
+        <div class="workbench-body">
+          <div class="rule-context-banner" id="ruleContextBanner">
+            <span id="ruleContextText"></span>
+            <a id="ruleContextLink" href="/rules/" style="font-weight:700;">View rule guide →</a>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select XML file">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <strong data-i18n="drop_title">Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select</strong>
+            <p data-i18n="drop_sub">100% client-side DOMParser · Works offline · Zero file upload</p>
+            <input type="file" id="xmlFileInput" accept=".xml,application/xml,text/xml" style="display:none" />
+          </div>
+          <div class="inspect-result" id="inspectResult">
+            <div id="inspectStatus"></div>
+            <div class="inspect-grid" id="inspectGrid"></div>
+          </div>
         </div>
       </div>
 
@@ -1107,6 +1751,7 @@
         </div>
 
         <div class="price-card featured">
+          <span class="popular-badge" data-i18n="popular_badge">Early-Bird Lifetime</span>
           <h3 data-i18n="p_pro1_name">Pro Add-on — Single Site</h3>
           <div class="price-tag">€59</div>
           <div class="price-note" data-i18n="p_pro1_note">One-time buyout · Offline license key · No subscription</div>
@@ -1138,35 +1783,35 @@
           <thead>
             <tr>
               <th data-i18n="th_feat">Capability</th>
-              <th>Free Core</th>
-              <th>Pro Add-on ZIP</th>
+              <th data-i18n="th_free">Free Core</th>
+              <th data-i18n="th_pro">Pro Add-on ZIP</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td data-i18n="row_1">EN 16931 CII XML (Factur-X / ZUGFeRD / XRechnung)</td>
-              <td class="yes">✓ Included</td>
-              <td class="yes">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
             </tr>
             <tr>
               <td data-i18n="row_2">100% Local PHP Execution &amp; HPOS Compatibility</td>
-              <td class="yes">✓ Included</td>
-              <td class="yes">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
             </tr>
             <tr>
               <td data-i18n="row_3">Hybrid PDF/A-3b Visual Invoice with Embedded XML</td>
               <td class="no">—</td>
-              <td class="yes">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
             </tr>
             <tr>
               <td data-i18n="row_4">Auto-Attach to WooCommerce Order Emails</td>
               <td class="no">—</td>
-              <td class="yes">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
             </tr>
             <tr>
               <td data-i18n="row_5">Monthly Accountant Bulk ZIP Export (PDF/A-3 + XML + CSV)</td>
               <td class="no">—</td>
-              <td class="yes">✓ Included</td>
+              <td class="yes" data-i18n="tbl_included">✓ Included</td>
             </tr>
           </tbody>
         </table>
@@ -1177,60 +1822,66 @@
   <!-- COMPATIBILITY MATRIX -->
   <section id="compatibility">
     <div class="container">
-      <h2>ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 Planned), XRechnung 3.0.2 &amp; Factur-X Compatibility</h2>
-      <p class="sec-lead">
+      <h2 data-i18n="compat_title">ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 Planned), XRechnung 3.0.2 &amp; Factur-X Compatibility</h2>
+      <p class="sec-lead" data-i18n-html="compat_lead">
         Quick reference comparing what LocalTools EU E-Invoice <strong>v1.0.0</strong> generates and validates locally today (ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, XRechnung 3.0.2) versus upcoming 2027 specification releases (ZUGFeRD 2.6 / Factur-X 1.10 &amp; XRechnung 4.0) tracked on the Pro v2.0 roadmap.
       </p>
       <div class="table-wrap">
-        <table>
+        <table class="compat-table">
+          <colgroup>
+            <col style="width:24%" />
+            <col style="width:31%" />
+            <col style="width:25%" />
+            <col style="width:20%" />
+          </colgroup>
           <thead>
             <tr>
-              <th>Standard / Mandate</th>
-              <th>Format &amp; Guideline URN</th>
-              <th>Local Offline Generation &amp; Status</th>
-              <th>Validation &amp; Inspection</th>
+              <th scope="col" data-i18n="compat_th_std">Standard / Mandate</th>
+              <th scope="col" data-i18n="compat_th_fmt">Format &amp; Guideline URN</th>
+              <th scope="col" data-i18n="compat_th_gen">Local Offline Generation &amp; Status</th>
+              <th scope="col" data-i18n="compat_th_val">Validation &amp; Inspection</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Germany B2B Mandate (2025–2028)</strong><br /><span class="status-tag live">Tested &amp; Active (v1.0.0)</span></td>
-              <td>EN 16931 CII XML &amp; Hybrid PDF/A-3 (receive since 2025-01-01; &gt;€800k issue from 2027-01-01; BMF 2026-12-03 allows paper/PDF for 2025/2026 supplies until <strong>2027-06-30</strong>)</td>
-              <td>Free Core v1.0.0: local PHP CII XML · Pro v1.0.0: Hybrid PDF/A-3b, auto-email &amp; monthly ZIP export</td>
-              <td>Verified against official FACTUR-X EN 16931 XSD &amp; Mustangproject CLI Schematron</td>
+              <td><strong class="compat-name" data-i18n-html="compat_r1_name">Germany B2B Mandate <span class="nowrap">(2025–2028)</span></strong><span class="status-tag live" data-i18n="compat_r1_tag">Tested &amp; Active (v1.0.0)</span></td>
+              <td data-label="Format &amp; Guideline URN" data-label-i18n="compat_th_fmt" data-i18n-html="compat_r1_fmt">EN 16931 CII XML &amp; Hybrid PDF/A-3 (receive since 2025-01-01; &gt;€800k issue from 2027-01-01; BMF 2026-12-03 allows paper/PDF for 2025/2026 supplies until <strong>2027-06-30</strong>)</td>
+              <td data-label="Local Offline Generation &amp; Status" data-label-i18n="compat_th_gen" data-i18n="compat_r1_gen">Free Core v1.0.0: local PHP CII XML · Pro v1.0.0: Hybrid PDF/A-3b, auto-email &amp; monthly ZIP export</td>
+              <td data-label="Validation &amp; Inspection" data-label-i18n="compat_th_val" data-i18n="compat_r1_val">Verified against official FACTUR-X EN 16931 XSD &amp; Mustangproject CLI Schematron</td>
             </tr>
             <tr>
-              <td><strong>ZUGFeRD 2.3 / 2.4 / 2.5</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
-              <td>EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B) shared across ZUGFeRD 2.3–2.5</td>
-              <td>Free Core v1.0.0: ZUGFeRD 2.5 CII XML · Pro v1.0.0: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code></td>
-              <td>Client-side browser <a href="#inspector">XML Inspector</a> + Mustangproject EN 16931 checks</td>
+              <td><strong class="compat-name">ZUGFeRD 2.3 / 2.4 / 2.5</strong><span class="status-tag live" data-i18n="compat_r2_tag">Tested &amp; Supported (v1.0.0)</span></td>
+              <td data-label="Format &amp; Guideline URN" data-label-i18n="compat_th_fmt" data-i18n-html="compat_r2_fmt">EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B) shared across ZUGFeRD 2.3–2.5</td>
+              <td data-label="Local Offline Generation &amp; Status" data-label-i18n="compat_th_gen" data-i18n-html="compat_r2_gen">Free Core v1.0.0: ZUGFeRD 2.5 CII XML · Pro v1.0.0: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code></td>
+              <td data-label="Validation &amp; Inspection" data-label-i18n="compat_th_val" data-i18n-html="compat_r2_val">Client-side browser <a href="#inspector">XML Inspector</a> + Mustangproject EN 16931 checks</td>
             </tr>
             <tr>
-              <td><strong>France Factur-X 1.07–1.09</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
-              <td>EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5</td>
-              <td>Free Core v1.0.0: Factur-X 1.09 CII XML · Pro v1.0.0: Hybrid PDF/A-3b &amp; EU Reverse Charge (AE)</td>
-              <td>Local browser <a href="#inspector">DOMParser XML Inspector</a> + official XSD validation</td>
+              <td><strong class="compat-name" data-i18n-html="compat_r3_name">France <span class="nowrap">Factur-X 1.07–1.09</span></strong><span class="status-tag live" data-i18n="compat_r3_tag">Tested &amp; Supported (v1.0.0)</span></td>
+              <td data-label="Format &amp; Guideline URN" data-label-i18n="compat_th_fmt" data-i18n-html="compat_r3_fmt">EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5</td>
+              <td data-label="Local Offline Generation &amp; Status" data-label-i18n="compat_th_gen" data-i18n="compat_r3_gen">Free Core v1.0.0: Factur-X 1.09 CII XML · Pro v1.0.0: Hybrid PDF/A-3b &amp; EU Reverse Charge (AE)</td>
+              <td data-label="Validation &amp; Inspection" data-label-i18n="compat_th_val" data-i18n-html="compat_r3_val">Local browser <a href="#inspector">DOMParser XML Inspector</a> + official XSD validation</td>
+            </tr>
+            <tr class="row-roadmap">
+              <td><strong class="compat-name"><span class="nowrap">ZUGFeRD 2.6</span> / <span class="nowrap">Factur-X 1.10</span></strong><span class="status-tag roadmap" data-i18n="compat_r4_tag">Roadmap / Planned for Pro v2.0</span></td>
+              <td data-label="Format &amp; Guideline URN" data-label-i18n="compat_th_fmt" data-i18n-html="compat_r4_fmt">Published <strong>2026-12-08</strong> by FeRD / FNFE-MPE, effective <strong>2027-01-04</strong>. Upgrades CII syntax to <strong>D25A-1</strong> with updated validation rules. <em>Note: Germany currently advises against enabling the newly added gross unit price (tax-inclusive unit price) field.</em></td>
+              <td data-label="Local Offline Generation &amp; Status" data-label-i18n="compat_th_gen" data-i18n-html="compat_r4_gen"><strong>Planned for Pro v2.0</strong> (not yet in v1.0.0; v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09, keeping standard net unit prices)</td>
+              <td data-label="Validation &amp; Inspection" data-label-i18n="compat_th_val" data-i18n="compat_r4_val">Planned D25A-1 XSD &amp; updated Schematron regression testing in Pro v2.0</td>
             </tr>
             <tr>
-              <td><strong>ZUGFeRD 2.6 / Factur-X 1.10</strong><br /><span class="status-tag roadmap">Roadmap / Planned for Pro v2.0</span></td>
-              <td>Published <strong>2026-12-08</strong> by FeRD / FNFE-MPE, effective <strong>2027-01-04</strong>. Upgrades CII syntax to <strong>D25A-1</strong> with updated validation rules. <em>Note: Germany currently advises against enabling the newly added gross unit price (tax-inclusive unit price) field.</em></td>
-              <td><strong>Planned for Pro v2.0</strong> (not yet in v1.0.0; v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09, keeping standard net unit prices)</td>
-              <td>Planned D25A-1 XSD &amp; updated Schematron regression testing in Pro v2.0</td>
-            </tr>
-            <tr>
-              <td><strong>XRechnung 3.0.2 (DE B2B / B2G)</strong><br /><span class="status-tag live">Tested &amp; Supported (v1.0.0)</span></td>
-              <td><code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN. Valid at least through <strong>2027-07-31</strong>; <strong>XRechnung 4.0</strong> (aligned to EN 16931-1:2026) is expected in Spring 2027.</td>
-              <td>Free Core v1.0.0: XRechnung 3.0 CII XML · Pro v1.0.0: Checkout VAT ID &amp; Leitweg-ID · <strong>Pro v2.0 Roadmap:</strong> UBL 2.1 + CII dual syntax &amp; XRechnung 4.0 readiness</td>
-              <td>Verified with official EN 16931 XSD &amp; Mustangproject CLI Schematron rules</td>
+              <td><strong class="compat-name">XRechnung 3.0.2 <span class="nowrap">(DE B2B / B2G)</span></strong><span class="status-tag live" data-i18n="compat_r5_tag">Tested &amp; Supported (v1.0.0)</span></td>
+              <td data-label="Format &amp; Guideline URN" data-label-i18n="compat_th_fmt" data-i18n-html="compat_r5_fmt"><code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN. Valid at least through <strong>2027-07-31</strong>; <strong>XRechnung 4.0</strong> (aligned to EN 16931-1:2026) is expected in Spring 2027.</td>
+              <td data-label="Local Offline Generation &amp; Status" data-label-i18n="compat_th_gen" data-i18n-html="compat_r5_gen">Free Core v1.0.0: XRechnung 3.0 CII XML · Pro v1.0.0: Checkout VAT ID &amp; Leitweg-ID · <strong>Pro v2.0 Roadmap:</strong> UBL 2.1 + CII dual syntax &amp; XRechnung 4.0 readiness</td>
+              <td data-label="Validation &amp; Inspection" data-label-i18n="compat_th_val" data-i18n="compat_r5_val">Verified with official EN 16931 XSD &amp; Mustangproject CLI Schematron rules</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="spec-refs" aria-label="Official Specification &amp; Regulatory References">
-        <strong>Official References (Verified)</strong>
+        <strong data-i18n="spec_refs_title">Official References (Verified)</strong>
         <ul>
-          <li><a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE — Factur-X 1.09 / 1.10 Official Specification ↗</a></li>
-          <li><a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD Publishes ZUGFeRD 2.6 (Effective Jan 4, 2027, CII D25A-1) ↗</a></li>
-          <li><a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer">IHK München — BMF Dec 3, 2026 Transition (2027-06-30 Deadline for 2025/2026 Supplies) ↗</a></li>
+          <li><a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer" data-i18n="spec_ref_1">FNFE-MPE — Factur-X 1.09 / 1.10 Official Specification ↗</a></li>
+          <li><a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer" data-i18n="spec_ref_2">FeRD Publishes ZUGFeRD 2.6 (Effective Jan 4, 2027, CII D25A-1) ↗</a></li>
+          <li><a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer" data-i18n="spec_ref_3">IHK München — BMF Dec 3, 2026 Transition (2027-06-30 Deadline for 2025/2026 Supplies) ↗</a></li>
         </ul>
       </div>
     </div>
@@ -1240,6 +1891,7 @@
   <section id="faq">
     <div class="container">
       <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div class="faq-list">
       <div class="faq-item">
         <h3 data-i18n="q1">Does any customer or order data leave my WordPress server?</h3>
         <p data-i18n="a1">No. Both the Free Core plugin and the Pro Add-on generate XML and PDF/A-3 files 100% locally in PHP. Pro license activation also uses offline cryptographic key verification with zero recurring phone-home requests.</p>
@@ -1260,13 +1912,14 @@
         <h3 data-i18n="q5">What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?</h3>
         <p data-i18n="a5">Even when a German business (&gt;€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by &gt;€800k businesses require structured EN 16931 e-invoices starting 2027-01-01.</p>
       </div>
+      </div>
     </div>
   </section>
 </main>
 
 <aside class="related-tools-bar" aria-label="More 100% Offline Tools &amp; Plugins">
   <div class="container">
-    <div class="related-tools-title">More 100% Offline Tools &amp; Plugins</div>
+    <div class="related-tools-title" data-i18n="rel_title">More 100% Offline Tools &amp; Plugins</div>
     <div class="related-tools-list">
       <a class="related-tool-link" href="/tools/qr-code-generator.html">Offline QR Code Generator</a>
       <a class="related-tool-link" href="/tools/eaa-contrast-checker/">EAA 2026 Contrast Checker</a>
@@ -1279,9 +1932,9 @@
 <footer>
   <div class="container">
     <div class="footer-flex">
-      <div>© 2026 <a href="https://localtoolsstudio.xyz">LocalTools Studio</a> · All rights reserved.</div>
+      <div>© 2026 <a href="https://localtoolsstudio.xyz">LocalTools Studio</a> · <span data-i18n="footer_rights">All rights reserved.</span></div>
       <div>
-        <a href="https://localtoolsstudio.xyz">Home</a> ·
+        <a href="https://localtoolsstudio.xyz" data-i18n="footer_home">Home</a> ·
         <a href="mailto:wzdhxcb679@gmail.com">wzdhxcb679@gmail.com</a>
       </div>
     </div>
@@ -1312,6 +1965,9 @@
       hero_title: "100% Local EU E-Invoices for WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Generate standards-compliant EN 16931 CII XML and hybrid PDF/A-3 e-invoices directly on your WordPress server. Zero cloud API uploads, zero per-invoice fees, and full WooCommerce HPOS compatibility.",
       cta_free: "Get Free Core Plugin", cta_inspect: "Inspect an E-Invoice XML Locally",
+      hv_status: "Local Only",
+      hv_comment: "<!-- Generated locally on WordPress -->",
+      hv_m1: "Cloud Upload", hv_m2: "Core PHP", hv_m3: "Per Invoice",
       trust_1: "✓ 100% Local PHP (GDPR-First)", trust_2: "✓ Verified with Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS Ready", trust_4: "✓ One-Time Buyout, No Subscriptions",
       cd_kicker: "Germany B2B E-Invoicing Deadline · 2027-01-01 00:00 CET",
       cd_title: "Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance",
@@ -1339,6 +1995,17 @@
       insp_lead: "Drop any CII XML e-invoice file below to inspect its Guideline URN, seller/buyer details, VAT breakdown, and grand total. Runs 100% inside your browser — nothing is ever uploaded.",
       drop_title: "Drop an EN 16931 / Factur-X / XRechnung .xml file here, or click to select",
       drop_sub: "100% client-side DOMParser · Works offline · Zero file upload",
+      wb_badge: "DOMParser · Zero Upload",
+      insp_err_syntax: "Invalid XML syntax in ",
+      insp_ok_cii: "✓ Valid UN/CEFACT CrossIndustryInvoice (CII) Structure",
+      insp_err_root: "Not a CrossIndustryInvoice (root: ",
+      insp_lbl_inv: "Invoice Number",
+      insp_lbl_date: "Issue Date (YYYYMMDD)",
+      insp_lbl_urn: "Guideline URN",
+      insp_lbl_seller: "Seller",
+      insp_lbl_buyer: "Buyer",
+      insp_lbl_total: "Grand Total / VAT",
+      insp_vat_word: "VAT",
       risk_kicker: "German BMF Circular (Oct 15, 2026) · Input VAT Warning",
       risk_title: "Missing XML VAT Fields Risk Buyer Vorsteuerabzug Rejection",
       risk_body: "Under Germany's third BMF e-invoicing circular (Oct 15, 2026), all mandatory VAT elements (§14 UStG) must be written directly into the structured XML payload — displaying them only on the visual PDF layer is invalid and can block the buyer's input VAT deduction (Vorsteuerabzug), causing invoice rejection.",
@@ -1357,10 +2024,84 @@
       rm_4: "Leitweg-ID (BT-10) format validation for B2G invoices",
       rm_5: "Monthly batch ZIP export for tax advisors / DATEV archiving",
       rm_6: "Automatic B2B order email XML/PDF attachment",
+      p_free_name: "Free Core (WordPress.org)",
+      p_free_note: "GPLv2+ · Open source · Unlimited orders",
+      pf_1: "EN 16931 CII XML (Factur-X 1.09 / ZUGFeRD 2.5 / XRechnung 3.0)",
+      pf_2: "One-click XML download on WooCommerce Order screen",
+      pf_3: "HPOS-safe sequential invoice numbering",
+      pf_4: "Seller compliance readiness indicator",
+      pf_btn: "View on WordPress.org",
+      popular_badge: "Early-Bird Lifetime",
+      p_pro1_name: "Pro Add-on — Single Site",
+      p_pro1_note: "One-time buyout · Offline license key · No subscription",
+      pp_1: "Hybrid PDF/A-3 + embedded XML (ZUGFeRD 2.5 / Factur-X 1.09)",
+      pp_2: "Auto-attach e-invoice to WooCommerce customer emails",
+      pp_3: "Checkout B2B VAT ID & German Leitweg-ID fields",
+      pp_4: "EU Reverse Charge (AE) & monthly accountant ZIP export",
+      pp_btn1: "Buy Single Site (€59)",
+      p_pro5_name: "Pro Add-on — 5-Site Agency",
+      p_pro5_note: "One-time buyout · Up to 5 WooCommerce stores",
+      pa_1: "Everything in Single Site Pro Add-on",
+      pa_2: "5 independent offline site activations",
+      pa_3: "Custom brand logo & legal footer templates",
+      pa_4: "Free minor compliance & WP/WC updates",
+      pp_btn5: "Buy 5-Site Agency (€129)",
+      th_feat: "Capability",
+      th_free: "Free Core",
+      th_pro: "Pro Add-on ZIP",
+      tbl_included: "✓ Included",
+      row_1: "EN 16931 CII XML (Factur-X / ZUGFeRD / XRechnung)",
+      row_2: "100% Local PHP Execution & HPOS Compatibility",
+      row_3: "Hybrid PDF/A-3b Visual Invoice with Embedded XML",
+      row_4: "Auto-Attach to WooCommerce Order Emails",
+      row_5: "Monthly Accountant Bulk ZIP Export (PDF/A-3 + XML + CSV)",
+      compat_title: "ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 Planned), XRechnung 3.0.2 & Factur-X Compatibility",
+      compat_lead: "Quick reference comparing what LocalTools EU E-Invoice <strong>v1.0.0</strong> generates and validates locally today (ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, XRechnung 3.0.2) versus upcoming 2027 specification releases (ZUGFeRD 2.6 / Factur-X 1.10 &amp; XRechnung 4.0) tracked on the Pro v2.0 roadmap.",
+      compat_th_std: "Standard / Mandate",
+      compat_th_fmt: "Format & Guideline URN",
+      compat_th_gen: "Local Offline Generation & Status",
+      compat_th_val: "Validation & Inspection",
+      compat_r1_name: "Germany B2B Mandate <span class='nowrap'>(2025–2028)</span>",
+      compat_r1_tag: "Tested & Active (v1.0.0)",
+      compat_r1_fmt: "EN 16931 CII XML &amp; Hybrid PDF/A-3 (receive since 2025-01-01; &gt;€800k issue from 2027-01-01; BMF 2026-12-03 allows paper/PDF for 2025/2026 supplies until <strong>2027-06-30</strong>)",
+      compat_r1_gen: "Free Core v1.0.0: local PHP CII XML · Pro v1.0.0: Hybrid PDF/A-3b, auto-email & monthly ZIP export",
+      compat_r1_val: "Verified against official FACTUR-X EN 16931 XSD & Mustangproject CLI Schematron",
+      compat_r2_tag: "Tested & Supported (v1.0.0)",
+      compat_r2_fmt: "EN 16931 CII profile (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B) shared across ZUGFeRD 2.3–2.5",
+      compat_r2_gen: "Free Core v1.0.0: ZUGFeRD 2.5 CII XML · Pro v1.0.0: Hybrid PDF/A-3b with embedded <code>factur-x.xml</code>",
+      compat_r2_val: "Client-side browser <a href='#inspector'>XML Inspector</a> + Mustangproject EN 16931 checks",
+      compat_r3_name: "France <span class='nowrap'>Factur-X 1.07–1.09</span>",
+      compat_r3_tag: "Tested & Supported (v1.0.0)",
+      compat_r3_fmt: "EN 16931 CII XML (<code>urn:cen.eu:en16931:2017</code>), harmonized with ZUGFeRD 2.3–2.5",
+      compat_r3_gen: "Free Core v1.0.0: Factur-X 1.09 CII XML · Pro v1.0.0: Hybrid PDF/A-3b & EU Reverse Charge (AE)",
+      compat_r3_val: "Local browser <a href='#inspector'>DOMParser XML Inspector</a> + official XSD validation",
+      compat_r4_tag: "Roadmap / Planned for Pro v2.0",
+      compat_r4_fmt: "Published <strong>2026-12-08</strong> by FeRD / FNFE-MPE, effective <strong>2027-01-04</strong>. Upgrades CII syntax to <strong>D25A-1</strong> with updated validation rules. <em>Note: Germany currently advises against enabling the newly added gross unit price (tax-inclusive unit price) field.</em>",
+      compat_r4_gen: "<strong>Planned for Pro v2.0</strong> (not yet in v1.0.0; v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09, keeping standard net unit prices)",
+      compat_r4_val: "Planned D25A-1 XSD & updated Schematron regression testing in Pro v2.0",
+      compat_r5_tag: "Tested & Supported (v1.0.0)",
+      compat_r5_fmt: "<code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23 URN. Valid at least through <strong>2027-07-31</strong>; <strong>XRechnung 4.0</strong> (aligned to EN 16931-1:2026) is expected in Spring 2027.",
+      compat_r5_gen: "Free Core v1.0.0: XRechnung 3.0 CII XML · Pro v1.0.0: Checkout VAT ID &amp; Leitweg-ID · <strong>Pro v2.0 Roadmap:</strong> UBL 2.1 + CII dual syntax &amp; XRechnung 4.0 readiness",
+      compat_r5_val: "Verified with official EN 16931 XSD & Mustangproject CLI Schematron rules",
+      spec_refs_title: "Official References (Verified)",
+      spec_ref_1: "FNFE-MPE — Factur-X 1.09 / 1.10 Official Specification ↗",
+      spec_ref_2: "FeRD Publishes ZUGFeRD 2.6 (Effective Jan 4, 2027, CII D25A-1) ↗",
+      spec_ref_3: "IHK München — BMF Dec 3, 2026 Transition (2027-06-30 Deadline for 2025/2026 Supplies) ↗",
+      faq_title: "Frequently Asked Questions",
+      q1: "Does any customer or order data leave my WordPress server?",
+      a1: "No. Both the Free Core plugin and the Pro Add-on generate XML and PDF/A-3 files 100% locally in PHP. Pro license activation also uses offline cryptographic key verification with zero recurring phone-home requests.",
+      q2: "How is the Pro Add-on delivered and billed?",
+      a2: "Payments and EU VAT invoices are processed securely by Paddle (Merchant of Record). Immediately after checkout, you receive your Pro Add-on ZIP download and offline activation key.",
+      q3: "Have the generated XML files been validated against official rules?",
+      a3: "Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules.",
       q4: "Does v1.0.0 already support ZUGFeRD 2.6 / Factur-X 1.10 or XRechnung 4.0?",
       a4: "Not yet — current v1.0.0 (Free Core & Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.",
       q5: "What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?",
-      a5: "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01."
+      a5: "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01.",
+      rel_title: "More 100% Offline Tools & Plugins",
+      footer_rights: "All rights reserved.",
+      footer_home: "Home",
+      disclaimer: "Technical Disclaimer: LocalTools EU E-Invoice for WooCommerce provides technical generation of EN 16931 / ZUGFeRD / Factur-X / XRechnung files and does not constitute legal or tax advice. Merchants remain responsible for verifying fiscal compliance with their tax advisor."
     },
     de: {
       nav_features: "Funktionen", nav_inspector: "XML-Prüfer", nav_rules: "50 Fehler-Guides", nav_pricing: "Preise", nav_faq: "FAQ",
@@ -1368,6 +2109,9 @@
       hero_title: "100 % lokale E-Rechnungen für WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Erstellen Sie konforme EN-16931-CII-XML- und hybride PDF/A-3-E-Rechnungen direkt auf Ihrem eigenen WordPress-Server. Keine Cloud-Uploads, keine Gebühr pro Rechnung und vollständig HPOS-kompatibel.",
       cta_free: "Kostenloses Basis-Plugin", cta_inspect: "E-Rechnung XML lokal prüfen",
+      hv_status: "Nur lokal",
+      hv_comment: "<!-- Lokal in WordPress erstellt -->",
+      hv_m1: "Cloud-Upload", hv_m2: "Basis-PHP", hv_m3: "Pro Rechnung",
       trust_1: "✓ 100 % lokales PHP (DSGVO-konform)", trust_2: "✓ Geprüft mit Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS-kompatibel", trust_4: "✓ Einmalkauf statt Abo",
       cd_kicker: "Deutsche B2B-E-Rechnungspflicht · 01.01.2027 00:00 MEZ",
       cd_title: "Countdown zur B2B-Ausstellungspflicht (>800.000 € Vorjahresumsatz)",
@@ -1395,6 +2139,17 @@
       insp_lead: "Ziehen Sie eine CII-XML-Datei hierher, um Profil-URN, Verkäufer-/Käuferdaten, Umsatzsteuer und Gesamtbetrag zu prüfen. Läuft 100 % lokal im Browser.",
       drop_title: "EN-16931- / ZUGFeRD- / XRechnung-.xml-Datei hier ablegen oder klicken",
       drop_sub: "100 % lokal im Browser · Offline nutzbar · Kein Datei-Upload",
+      wb_badge: "DOMParser · Kein Upload",
+      insp_err_syntax: "Ungültige XML-Syntax in ",
+      insp_ok_cii: "✓ Gültige UN/CEFACT-CrossIndustryInvoice-(CII)-Struktur",
+      insp_err_root: "Keine CrossIndustryInvoice (Wurzelelement: ",
+      insp_lbl_inv: "Rechnungsnummer",
+      insp_lbl_date: "Ausstellungsdatum (JJJJMMTT)",
+      insp_lbl_urn: "Guideline-URN",
+      insp_lbl_seller: "Verkäufer",
+      insp_lbl_buyer: "Käufer",
+      insp_lbl_total: "Gesamtbetrag / USt.",
+      insp_vat_word: "USt.",
       risk_kicker: "BMF-Schreiben (15.10.2026) · Vorsteuerabzug-Warnung",
       risk_title: "Fehlende XML-USt-Pflichtangaben gefährden den Vorsteuerabzug",
       risk_body: "Laut drittem BMF-Schreiben vom 15.10.2026 müssen alle gesetzlichen Umsatzsteuer-Pflichtangaben (§14 UStG) echt im strukturierten XML-Datensatz stehen – eine Darstellung nur im visuellen PDF-Teil reicht nicht aus und kann den Vorsteuerabzug des Käufers blockieren sowie zur Rechnungsablehnung führen.",
@@ -1413,10 +2168,84 @@
       rm_4: "Leitweg-ID (BT-10) Formatprüfung für B2G-Rechnungen",
       rm_5: "Monatlicher Sammel-ZIP-Export für Steuerberater / DATEV-Archivierung",
       rm_6: "Automatischer XML-/PDF-Anhang an WooCommerce-B2B-Bestell-E-Mails",
+      p_free_name: "Basis-Plugin (WordPress.org)",
+      p_free_note: "GPLv2+ · Open Source · Unbegrenzte Bestellungen",
+      pf_1: "EN-16931-CII-XML (Factur-X 1.09 / ZUGFeRD 2.5 / XRechnung 3.0)",
+      pf_2: "Ein-Klick-XML-Download direkt in der WooCommerce-Bestellung",
+      pf_3: "HPOS-sichere, fortlaufende Rechnungsnummerierung",
+      pf_4: "Prüfanzeige für Verkäufer-Pflichtangaben",
+      pf_btn: "Auf WordPress.org ansehen",
+      popular_badge: "Early-Bird Lebenslang",
+      p_pro1_name: "Pro Add-on — Einzelseite",
+      p_pro1_note: "Einmalkauf · Offline-Lizenzschlüssel · Kein Abo",
+      pp_1: "Hybrides PDF/A-3 + eingebettetes XML (ZUGFeRD 2.5 / Factur-X 1.09)",
+      pp_2: "E-Rechnung automatisch an WooCommerce-Kunden-E-Mails anhängen",
+      pp_3: "B2B-USt-IdNr.- & deutsche Leitweg-ID-Felder im Checkout",
+      pp_4: "EU-Reverse-Charge (AE) & monatlicher Steuerberater-ZIP-Export",
+      pp_btn1: "Einzelseite kaufen (59 €)",
+      p_pro5_name: "Pro Add-on — 5-Seiten-Agentur",
+      p_pro5_note: "Einmalkauf · Bis zu 5 WooCommerce-Shops",
+      pa_1: "Alle Funktionen des Einzelseiten-Pro-Add-ons",
+      pa_2: "5 unabhängige Offline-Website-Aktivierungen",
+      pa_3: "Eigenes Markenlogo & rechtliche Fußzeilenvorlagen",
+      pa_4: "Kostenlose Minor-Compliance- & WP/WC-Updates",
+      pp_btn5: "5-Seiten-Agentur kaufen (129 €)",
+      th_feat: "Funktion",
+      th_free: "Basis-Plugin",
+      th_pro: "Pro Add-on ZIP",
+      tbl_included: "✓ Enthalten",
+      row_1: "EN-16931-CII-XML (Factur-X / ZUGFeRD / XRechnung)",
+      row_2: "100 % lokale PHP-Ausführung & HPOS-Kompatibilität",
+      row_3: "Hybride PDF/A-3b-Sichtrechnung mit eingebettetem XML",
+      row_4: "Automatischer Anhang an WooCommerce-Bestell-E-Mails",
+      row_5: "Monatlicher Steuerberater-Sammel-ZIP-Export (PDF/A-3 + XML + CSV)",
+      compat_title: "ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 geplant), XRechnung 3.0.2 & Factur-X-Kompatibilität",
+      compat_lead: "Kurzübersicht zum Vergleich: Was LocalTools EU E-Invoice <strong>v1.0.0</strong> heute lokal erzeugt und prüft (ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, XRechnung 3.0.2) gegenüber den kommenden Spezifikationen für 2027 (ZUGFeRD 2.6 / Factur-X 1.10 &amp; XRechnung 4.0) auf der Pro-v2.0-Roadmap.",
+      compat_th_std: "Standard / Pflicht",
+      compat_th_fmt: "Format & Guideline-URN",
+      compat_th_gen: "Lokale Offline-Erzeugung & Status",
+      compat_th_val: "Validierung & Prüfung",
+      compat_r1_name: "Deutsche B2B-Pflicht <span class='nowrap'>(2025–2028)</span>",
+      compat_r1_tag: "Getestet & aktiv (v1.0.0)",
+      compat_r1_fmt: "EN-16931-CII-XML &amp; hybrides PDF/A-3 (Empfang ab 01.01.2025; Ausstellung &gt;800.000 € ab 01.01.2027; laut BMF vom 03.12.2026 für Leistungen aus 2025/2026 Papier/PDF bis <strong>30.06.2027</strong> zulässig)",
+      compat_r1_gen: "Basis-Plugin v1.0.0: lokales PHP-CII-XML · Pro v1.0.0: hybrides PDF/A-3b, Auto-E-Mail & monatlicher ZIP-Export",
+      compat_r1_val: "Geprüft gegen offizielle FACTUR-X-EN-16931-XSD & Mustangproject-CLI-Schematron",
+      compat_r2_tag: "Getestet & unterstützt (v1.0.0)",
+      compat_r2_fmt: "EN-16931-CII-Profil (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B), gemeinsam genutzt von ZUGFeRD 2.3–2.5",
+      compat_r2_gen: "Basis-Plugin v1.0.0: ZUGFeRD-2.5-CII-XML · Pro v1.0.0: hybrides PDF/A-3b mit eingebetteter <code>factur-x.xml</code>",
+      compat_r2_val: "Lokaler Browser-<a href='#inspector'>XML-Prüfer</a> + Mustangproject-EN-16931-Prüfungen",
+      compat_r3_name: "Frankreich <span class='nowrap'>Factur-X 1.07–1.09</span>",
+      compat_r3_tag: "Getestet & unterstützt (v1.0.0)",
+      compat_r3_fmt: "EN-16931-CII-XML (<code>urn:cen.eu:en16931:2017</code>), harmonisiert mit ZUGFeRD 2.3–2.5",
+      compat_r3_gen: "Basis-Plugin v1.0.0: Factur-X-1.09-CII-XML · Pro v1.0.0: hybrides PDF/A-3b & EU-Reverse-Charge (AE)",
+      compat_r3_val: "Lokaler Browser-<a href='#inspector'>DOMParser-XML-Prüfer</a> + offizielle XSD-Validierung",
+      compat_r4_tag: "Roadmap / Geplant für Pro v2.0",
+      compat_r4_fmt: "Veröffentlicht am <strong>08.12.2026</strong> von FeRD / FNFE-MPE, gültig ab <strong>04.01.2027</strong>. Aktualisiert die CII-Syntax auf <strong>D25A-1</strong> inkl. neuer Prüfregeln. <em>Hinweis: In Deutschland wird von den neuen Brutto-Einzelpreisen (inkl. USt.) vorerst abgeraten.</em>",
+      compat_r4_gen: "<strong>Geplant für Pro v2.0</strong> (noch nicht in v1.0.0; v1.0.0 ist auf ZUGFeRD 2.5 / Factur-X 1.09 mit Standard-Netto-Einzelpreisen getestet)",
+      compat_r4_val: "Geplante D25A-1-XSD- & aktualisierte Schematron-Regressionstests in Pro v2.0",
+      compat_r5_tag: "Getestet & unterstützt (v1.0.0)",
+      compat_r5_fmt: "<code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + BT-23-URN. Gültig mindestens bis <strong>31.07.2027</strong>; <strong>XRechnung 4.0</strong> (ausgerichtet auf EN 16931-1:2026) wird im Frühjahr 2027 erwartet.",
+      compat_r5_gen: "Basis-Plugin v1.0.0: XRechnung-3.0-CII-XML · Pro v1.0.0: Checkout-USt-IdNr. &amp; Leitweg-ID · <strong>Pro-v2.0-Roadmap:</strong> UBL 2.1 + CII Dual-Syntax &amp; XRechnung-4.0-Vorbereitung",
+      compat_r5_val: "Geprüft mit offizieller EN-16931-XSD & Mustangproject-CLI-Schematron-Regeln",
+      spec_refs_title: "Offizielle Referenzen (verifiziert)",
+      spec_ref_1: "FNFE-MPE — Offizielle Factur-X-Spezifikation 1.09 / 1.10 ↗",
+      spec_ref_2: "FeRD veröffentlicht ZUGFeRD 2.6 (gültig ab 04.01.2027, CII D25A-1) ↗",
+      spec_ref_3: "IHK München — BMF-Übergangsregelung 03.12.2026 (Frist 30.06.2027 für Leistungen 2025/2026) ↗",
+      faq_title: "Häufig gestellte Fragen",
+      q1: "Verlassen Kunden- oder Bestelldaten meinen WordPress-Server?",
+      a1: "Nein. Sowohl das kostenlose Basis-Plugin als auch das Pro Add-on erzeugen XML- und PDF/A-3-Dateien zu 100 % lokal in PHP. Auch die Pro-Lizenzaktivierung arbeitet mit kryptografischer Offline-Schlüsselprüfung ohne regelmäßige Server-Abfragen.",
+      q2: "Wie wird das Pro Add-on ausgeliefert und abgerechnet?",
+      a2: "Zahlungen und EU-USt.-Rechnungen werden sicher über Paddle (Merchant of Record) abgewickelt. Direkt nach dem Kauf erhalten Sie den ZIP-Download des Pro Add-ons und Ihren Offline-Aktivierungsschlüssel.",
+      q3: "Wurden die erzeugten XML-Dateien gegen offizielle Regeln geprüft?",
+      a3: "Ja. Beispielausgaben für Factur-X 1.09, ZUGFeRD 2.5 und XRechnung 3.0 werden mit offiziellen FACTUR-X-EN-16931-XSD-Schemata und Mustangproject-CLI-Schematron-Regeln validiert.",
       q4: "Unterstützt v1.0.0 bereits ZUGFeRD 2.6 / Factur-X 1.10 oder XRechnung 4.0?",
       a4: "Noch nicht – die aktuelle Version v1.0.0 (Free Core & Pro) ist für ZUGFeRD 2.5, Factur-X 1.09 und XRechnung 3.0.2 (gültig mindestens bis 31.07.2027) getestet und validiert. ZUGFeRD 2.6 / Factur-X 1.10 (veröffentlicht am 08.12.2026, gültig ab 04.01.2027 mit CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland vorerst nicht empfohlen) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für die Pro-v2.0-Roadmap eingeplant.",
       q5: "Was besagt die BMF-Übergangsregelung vom 03.12.2026 für Leistungen aus 2025/2026?",
-      a5: "Auch wenn Unternehmen mit über 800.000 € Vorjahresumsatz ab dem 01.01.2027 grundsätzlich E-Rechnungen ausstellen müssen, stellte das BMF am 03.12.2026 klar: Für bereits 2025 oder 2026 ausgeführte Umsätze dürfen Rechnungen noch bis zum 30.06.2027 als Papier- oder (mit Zustimmung) einfache PDF-Rechnung nachgereicht werden. Für neue B2B-Umsätze ab 2027 gilt die E-Rechnungspflicht ab dem 01.01.2027."
+      a5: "Auch wenn Unternehmen mit über 800.000 € Vorjahresumsatz ab dem 01.01.2027 grundsätzlich E-Rechnungen ausstellen müssen, stellte das BMF am 03.12.2026 klar: Für bereits 2025 oder 2026 ausgeführte Umsätze dürfen Rechnungen noch bis zum 30.06.2027 als Papier- oder (mit Zustimmung) einfache PDF-Rechnung nachgereicht werden. Für neue B2B-Umsätze ab 2027 gilt die E-Rechnungspflicht ab dem 01.01.2027.",
+      rel_title: "Weitere 100-%-Offline-Tools & Plugins",
+      footer_rights: "Alle Rechte vorbehalten.",
+      footer_home: "Startseite",
+      disclaimer: "Technischer Hinweis: LocalTools EU E-Invoice for WooCommerce bietet die technische Erstellung von EN-16931- / ZUGFeRD- / Factur-X- / XRechnung-Dateien und stellt keine Rechts- oder Steuerberatung dar. Händler bleiben selbst für die Prüfung der steuerlichen Konformität mit ihrem Steuerberater verantwortlich."
     },
     fr: {
       nav_features: "Fonctionnalités", nav_inspector: "Inspecteur XML", nav_rules: "50 Guides d'erreurs", nav_pricing: "Tarifs", nav_faq: "FAQ",
@@ -1424,6 +2253,9 @@
       hero_title: "Factures électroniques UE 100 % locales pour WooCommerce (ZUGFeRD 2.5, XRechnung 3.0 & Factur-X)",
       hero_sub: "Générez des factures EN 16931 CII XML et PDF/A-3 hybrides directement sur votre serveur WordPress. Zéro cloud, zéro frais par facture et compatibilité WooCommerce HPOS.",
       cta_free: "Obtenir le plugin gratuit", cta_inspect: "Inspecter un XML localement",
+      hv_status: "100 % local",
+      hv_comment: "<!-- Généré localement sous WordPress -->",
+      hv_m1: "Envoi cloud", hv_m2: "PHP natif", hv_m3: "Par facture",
       trust_1: "✓ 100 % PHP local (RGPD)", trust_2: "✓ Validé avec Mustangproject EN 16931", trust_3: "✓ Compatible WooCommerce HPOS", trust_4: "✓ Achat unique, sans abonnement",
       cd_kicker: "Échéance B2B Allemagne · 01/01/2027 00:00 CET",
       cd_title: "Compte à rebours avant l'émission B2B obligatoire en Allemagne (>800 k€)",
@@ -1451,6 +2283,17 @@
       insp_lead: "Déposez un fichier XML CII ci-dessous pour vérifier l'URN du profil, l'émetteur, l'acheteur, la TVA et le total TTC. Exécution 100 % dans votre navigateur.",
       drop_title: "Déposez un fichier .xml Factur-X / EN 16931 ici, ou cliquez pour choisir",
       drop_sub: "100 % côté client · Fonctionne hors ligne · Aucun envoi serveur",
+      wb_badge: "DOMParser · Zéro envoi",
+      insp_err_syntax: "Syntaxe XML invalide dans ",
+      insp_ok_cii: "✓ Structure UN/CEFACT CrossIndustryInvoice (CII) valide",
+      insp_err_root: "N'est pas un CrossIndustryInvoice (racine : ",
+      insp_lbl_inv: "Numéro de facture",
+      insp_lbl_date: "Date d'émission (AAAAMMJJ)",
+      insp_lbl_urn: "URN du profil",
+      insp_lbl_seller: "Vendeur",
+      insp_lbl_buyer: "Acheteur",
+      insp_lbl_total: "Total TTC / TVA",
+      insp_vat_word: "TVA",
       risk_kicker: "Circulaire BMF Allemagne (15/10/2026) · Alerte TVA déductible",
       risk_title: "Mentions TVA absentes du XML : risque de rejet du Vorsteuerabzug",
       risk_body: "Selon la troisième circulaire allemande du BMF (15/10/2026), les mentions TVA obligatoires doivent figurer dans les balises XML structurées — leur présence uniquement sur le PDF visuel ne suffit pas et peut bloquer la déduction de TVA (Vorsteuerabzug) de l'acheteur et entraîner un rejet.",
@@ -1469,10 +2312,84 @@
       rm_4: "Validation du format Leitweg-ID (BT-10) pour les factures B2G",
       rm_5: "Export mensuel ZIP par lots pour experts-comptables / archivage DATEV",
       rm_6: "Pièce jointe XML/PDF automatique sur les e-mails de commandes B2B",
+      p_free_name: "Cœur gratuit (WordPress.org)",
+      p_free_note: "GPLv2+ · Open source · Commandes illimitées",
+      pf_1: "XML CII EN 16931 (Factur-X 1.09 / ZUGFeRD 2.5 / XRechnung 3.0)",
+      pf_2: "Téléchargement XML en un clic depuis la commande WooCommerce",
+      pf_3: "Numérotation séquentielle compatible HPOS",
+      pf_4: "Indicateur de conformité des mentions vendeur",
+      pf_btn: "Voir sur WordPress.org",
+      popular_badge: "Early-Bird À vie",
+      p_pro1_name: "Extension Pro — Mono-site",
+      p_pro1_note: "Achat unique · Clé hors ligne · Sans abonnement",
+      pp_1: "PDF/A-3 hybride + XML intégré (Factur-X 1.09 / ZUGFeRD 2.5)",
+      pp_2: "Pièce jointe automatique sur les e-mails clients WooCommerce",
+      pp_3: "Champs N° TVA B2B et Leitweg-ID allemand au paiement",
+      pp_4: "Autoliquidation UE (AE) et export ZIP comptable mensuel",
+      pp_btn1: "Acheter 1 site (59 €)",
+      p_pro5_name: "Extension Pro — Agence 5 sites",
+      p_pro5_note: "Achat unique · Jusqu'à 5 boutiques WooCommerce",
+      pa_1: "Tout ce qui est inclus dans l'extension Pro mono-site",
+      pa_2: "5 activations hors ligne indépendantes",
+      pa_3: "Logo de marque et pied de page légal personnalisables",
+      pa_4: "Mises à jour mineures de conformité et WP/WC gratuites",
+      pp_btn5: "Acheter Agence 5 sites (129 €)",
+      th_feat: "Fonctionnalité",
+      th_free: "Cœur gratuit",
+      th_pro: "Extension Pro ZIP",
+      tbl_included: "✓ Inclus",
+      row_1: "XML CII EN 16931 (Factur-X / ZUGFeRD / XRechnung)",
+      row_2: "Exécution 100 % PHP local et compatibilité HPOS",
+      row_3: "Facture visuelle PDF/A-3b hybride avec XML intégré",
+      row_4: "Pièce jointe automatique aux e-mails de commande WooCommerce",
+      row_5: "Export mensuel ZIP comptable (PDF/A-3 + XML + CSV)",
+      compat_title: "Compatibilité ZUGFeRD 2.3 / 2.4 / 2.5 (2.6 prévu), XRechnung 3.0.2 & Factur-X",
+      compat_lead: "Aperçu rapide comparant ce que LocalTools EU E-Invoice <strong>v1.0.0</strong> génère et valide localement aujourd'hui (ZUGFeRD 2.3–2.5, Factur-X 1.07–1.09, XRechnung 3.0.2) aux futures versions 2027 (ZUGFeRD 2.6 / Factur-X 1.10 &amp; XRechnung 4.0) prévues sur la feuille de route Pro v2.0.",
+      compat_th_std: "Norme / Obligation",
+      compat_th_fmt: "Format & URN de profil",
+      compat_th_gen: "Génération locale & Statut",
+      compat_th_val: "Validation & Inspection",
+      compat_r1_name: "Obligation B2B Allemagne <span class='nowrap'>(2025–2028)</span>",
+      compat_r1_tag: "Testé & actif (v1.0.0)",
+      compat_r1_fmt: "XML CII EN 16931 &amp; PDF/A-3 hybride (réception dès le 01/01/2025 ; émission &gt;800 k€ dès le 01/01/2027 ; règle BMF du 03/12/2026 autorisant papier/PDF pour les opérations 2025/2026 jusqu'au <strong>30/06/2027</strong>)",
+      compat_r1_gen: "Cœur gratuit v1.0.0 : XML CII PHP local · Pro v1.0.0 : PDF/A-3b hybride, e-mail auto & export ZIP mensuel",
+      compat_r1_val: "Vérifié avec les XSD officiels FACTUR-X EN 16931 & Schematron Mustangproject CLI",
+      compat_r2_tag: "Testé & pris en charge (v1.0.0)",
+      compat_r2_fmt: "Profil CII EN 16931 (<code>urn:cen.eu:en16931:2017</code>, UN/CEFACT CII D22B) partagé par ZUGFeRD 2.3–2.5",
+      compat_r2_gen: "Cœur gratuit v1.0.0 : XML CII ZUGFeRD 2.5 · Pro v1.0.0 : PDF/A-3b hybride avec <code>factur-x.xml</code> intégré",
+      compat_r2_val: "<a href='#inspector'>Inspecteur XML</a> côté client + contrôles Mustangproject EN 16931",
+      compat_r3_name: "France <span class='nowrap'>Factur-X 1.07–1.09</span>",
+      compat_r3_tag: "Testé & pris en charge (v1.0.0)",
+      compat_r3_fmt: "XML CII EN 16931 (<code>urn:cen.eu:en16931:2017</code>), harmonisé avec ZUGFeRD 2.3–2.5",
+      compat_r3_gen: "Cœur gratuit v1.0.0 : XML CII Factur-X 1.09 · Pro v1.0.0 : PDF/A-3b hybride & autoliquidation UE (AE)",
+      compat_r3_val: "<a href='#inspector'>Inspecteur XML DOMParser</a> local + validation XSD officielle",
+      compat_r4_tag: "Feuille de route / Prévu pour Pro v2.0",
+      compat_r4_fmt: "Publié le <strong>08/12/2026</strong> par FeRD / FNFE-MPE, applicable le <strong>04/01/2027</strong>. Passe la syntaxe CII à <strong>D25A-1</strong> avec règles mises à jour. <em>Note : l'Allemagne déconseille actuellement d'activer le nouveau prix unitaire TTC.</em>",
+      compat_r4_gen: "<strong>Prévu pour Pro v2.0</strong> (pas encore dans v1.0.0 ; v1.0.0 reste testé sur ZUGFeRD 2.5 / Factur-X 1.09 avec prix unitaires HT)",
+      compat_r4_val: "Tests de régression XSD D25A-1 & Schematron mis à jour prévus dans Pro v2.0",
+      compat_r5_tag: "Testé & pris en charge (v1.0.0)",
+      compat_r5_fmt: "<code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code> + URN BT-23. Valide au moins jusqu'au <strong>31/07/2027</strong> ; <strong>XRechnung 4.0</strong> (aligné EN 16931-1:2026) est attendu au printemps 2027.",
+      compat_r5_gen: "Cœur gratuit v1.0.0 : XML CII XRechnung 3.0 · Pro v1.0.0 : N° TVA &amp; Leitweg-ID au paiement · <strong>Feuille de route Pro v2.0 :</strong> double syntaxe UBL 2.1 + CII &amp; préparation XRechnung 4.0",
+      compat_r5_val: "Vérifié avec les XSD officiels EN 16931 & règles Schematron Mustangproject CLI",
+      spec_refs_title: "Références officielles (vérifiées)",
+      spec_ref_1: "FNFE-MPE — Spécification officielle Factur-X 1.09 / 1.10 ↗",
+      spec_ref_2: "FeRD publie ZUGFeRD 2.6 (applicable le 04/01/2027, CII D25A-1) ↗",
+      spec_ref_3: "IHK München — Transition BMF du 03/12/2026 (échéance 30/06/2027 pour opérations 2025/2026) ↗",
+      faq_title: "Questions fréquentes",
+      q1: "Des données clients ou de commande quittent-elles mon serveur WordPress ?",
+      a1: "Non. Le plugin gratuit et l'extension Pro génèrent les fichiers XML et PDF/A-3 à 100 % localement en PHP. L'activation de licence Pro utilise également une vérification cryptographique hors ligne sans requête serveur récurrente.",
+      q2: "Comment l'extension Pro est-elle livrée et facturée ?",
+      a2: "Les paiements et factures de TVA UE sont traités de façon sécurisée par Paddle (Merchant of Record). Juste après la commande, vous recevez le téléchargement ZIP de l'extension Pro et votre clé d'activation hors ligne.",
+      q3: "Les fichiers XML générés sont-ils validés selon les règles officielles ?",
+      a3: "Oui. Des échantillons pour Factur-X 1.09, ZUGFeRD 2.5 et XRechnung 3.0 sont vérifiés avec les schémas XSD officiels FACTUR-X EN 16931 et les règles Schematron Mustangproject CLI.",
       q4: "La version v1.0.0 prend-elle déjà en charge ZUGFeRD 2.6 / Factur-X 1.10 ou XRechnung 4.0 ?",
       a4: "Pas encore — la version actuelle v1.0.0 (Free Core & Pro) est testée et validée pour Factur-X 1.09, ZUGFeRD 2.5 et XRechnung 3.0.2 (valide au moins jusqu'au 31/07/2027). ZUGFeRD 2.6 / Factur-X 1.10 (publiés le 08/12/2026, applicables le 04/01/2027 en syntaxe CII D25A-1 ; prix unitaires TTC non recommandés en Allemagne) ainsi que XRechnung 4.0 (EN 16931-1:2026, prévu au printemps 2027) figurent sur la feuille de route Pro v2.0.",
       q5: "Que prévoit la règle transitoire allemande BMF du 03/12/2026 pour les opérations 2025/2026 ?",
-      a5: "Même pour les entreprises allemandes (>800 k€ de CA) soumises à l'émission B2B obligatoire dès le 01/01/2027, le BMF a confirmé le 03/12/2026 que les livraisons ou prestations effectuées en 2025 ou 2026 peuvent encore être facturées sur papier ou en PDF simple (avec accord du client) jusqu'au 30/06/2027."
+      a5: "Même pour les entreprises allemandes (>800 k€ de CA) soumises à l'émission B2B obligatoire dès le 01/01/2027, le BMF a confirmé le 03/12/2026 que les livraisons ou prestations effectuées en 2025 ou 2026 peuvent encore être facturées sur papier ou en PDF simple (avec accord du client) jusqu'au 30/06/2027.",
+      rel_title: "Autres outils & plugins 100 % hors ligne",
+      footer_rights: "Tous droits réservés.",
+      footer_home: "Accueil",
+      disclaimer: "Avertissement technique : LocalTools EU E-Invoice for WooCommerce assure la génération technique de fichiers EN 16931 / ZUGFeRD / Factur-X / XRechnung et ne constitue pas un conseil juridique ou fiscal. Les commerçants restent responsables de vérifier leur conformité fiscale avec leur expert-comptable."
     }
   };
 
@@ -1521,12 +2438,19 @@
     if (!banner || !textEl || !linkEl || !/^BR-[A-Z0-9-]+$/.test(rawRule)) return;
 
     const slug = rawRule.toLowerCase();
-    const isDe = currentLang === "de";
-    textEl.textContent = isDe
-      ? "Prüfkontext für KoSIT-/EN-16931-Regel " + rawRule + ": Laden Sie Ihre XML-Datei unten zur lokalen Kontrolle."
-      : "Inspecting context for KoSIT / EN 16931 rule " + rawRule + ": drop your XML file below to verify locally.";
-    linkEl.href = isDe ? "/de/regeln/" + slug + "/" : "/rules/" + slug + "/";
-    linkEl.textContent = isDe ? "Zurück zum Leitfaden " + rawRule + " →" : "Back to " + rawRule + " fix guide →";
+    if (currentLang === "de") {
+      textEl.textContent = "Prüfkontext für KoSIT-/EN-16931-Regel " + rawRule + ": Laden Sie Ihre XML-Datei unten zur lokalen Kontrolle.";
+      linkEl.href = "/de/regeln/" + slug + "/";
+      linkEl.textContent = "Zurück zum Leitfaden " + rawRule + " →";
+    } else if (currentLang === "fr") {
+      textEl.textContent = "Contexte d'inspection pour la règle KoSIT / EN 16931 " + rawRule + " : déposez votre fichier XML ci-dessous pour vérification locale.";
+      linkEl.href = "/rules/" + slug + "/";
+      linkEl.textContent = "Retour au guide " + rawRule + " →";
+    } else {
+      textEl.textContent = "Inspecting context for KoSIT / EN 16931 rule " + rawRule + ": drop your XML file below to verify locally.";
+      linkEl.href = "/rules/" + slug + "/";
+      linkEl.textContent = "Back to " + rawRule + " fix guide →";
+    }
     banner.style.display = "flex";
   }
 
@@ -1537,6 +2461,14 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      const k = el.getAttribute("data-i18n-html");
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll("[data-label-i18n]").forEach(function (el) {
+      const k = el.getAttribute("data-label-i18n");
+      if (dict[k]) el.setAttribute("data-label", dict[k]);
     });
     document.querySelectorAll("[data-rules-link]").forEach(function (a) {
       a.setAttribute("href", currentLang === "de" ? "/de/regeln/" : "/rules/");
@@ -1575,8 +2507,9 @@
     const parseErr = doc.getElementsByTagName("parsererror");
     resultBox.style.display = "block";
 
+    const dict = I18N[currentLang] || I18N.en;
     if (parseErr.length) {
-      statusEl.innerHTML = '<span class="status-pill status-err">Invalid XML syntax in ' + fileName.replace(/</g, "&lt;") + '</span>';
+      statusEl.innerHTML = '<span class="status-pill status-err">' + dict.insp_err_syntax + fileName.replace(/</g, "&lt;") + '</span>';
       gridEl.innerHTML = "";
       return;
     }
@@ -1595,16 +2528,16 @@
     const taxTotal = firstText(doc, "TaxTotalAmount");
 
     statusEl.innerHTML = isCII
-      ? '<span class="status-pill status-ok">✓ Valid UN/CEFACT CrossIndustryInvoice (CII) Structure</span>'
-      : '<span class="status-pill status-err">Not a CrossIndustryInvoice (root: ' + rootName.replace(/</g, "&lt;") + ')</span>';
+      ? '<span class="status-pill status-ok">' + dict.insp_ok_cii + '</span>'
+      : '<span class="status-pill status-err">' + dict.insp_err_root + rootName.replace(/</g, "&lt;") + ')</span>';
 
     const rows = [
-      ["Invoice Number", invNo],
-      ["Issue Date (YYYYMMDD)", issueDate],
-      ["Guideline URN", guideline],
-      ["Seller", sellerName],
-      ["Buyer", buyerName],
-      ["Grand Total / VAT", grandTotal + " " + currency + " (VAT: " + taxTotal + ")"]
+      [dict.insp_lbl_inv, invNo],
+      [dict.insp_lbl_date, issueDate],
+      [dict.insp_lbl_urn, guideline],
+      [dict.insp_lbl_seller, sellerName],
+      [dict.insp_lbl_buyer, buyerName],
+      [dict.insp_lbl_total, grandTotal + " " + currency + " (" + dict.insp_vat_word + ": " + taxTotal + ")"]
     ];
 
     gridEl.innerHTML = rows.map(function (r) {
