@@ -246,7 +246,7 @@ def main() -> int:
         "2027-01-01T00:00:00+01:00",
         "Germany €800k+ B2B Issuance Mandate Active",
         "Vorsteuerabzug",
-        "2026-12-31",
+        "2027 Compliance Launch Price",
         "49",
         "99",
         "/rules/",
@@ -279,7 +279,7 @@ def main() -> int:
         6,
         "Landing page includes P0 modules & preserves Inspector/Matrix/FAQ/Checkout",
         c6_ok,
-        "All required tokens (2027-01-01, Vorsteuerabzug, 2026-12-31, 49/99, /rules/, /de/regeln/) & original assets verified"
+        "All required tokens (2027-01-01, Vorsteuerabzug, 2027 Compliance Launch Price, 49/99, /rules/, /de/regeln/) & original assets verified"
         if c6_ok
         else f"Missing/broken: {missing_tokens}",
     ))

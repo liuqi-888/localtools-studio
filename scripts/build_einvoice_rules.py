@@ -611,7 +611,7 @@ def render_detail_page(rule: dict, lang: str, related: list[dict]) -> str:
     )
     lbl_cta_btn1 = f"XML lokal prüfen ({rule_id})" if is_de else f"Open Local XML Inspector ({rule_id})"
     lbl_cta_btn2 = "Alle 50 Fehler-Guides" if is_de else "Browse All 50 Error Guides"
-    lbl_cta_btn3 = "WooCommerce Plugin & Early-Bird Pro" if is_de else "WooCommerce Plugin & Early-Bird Pro"
+    lbl_cta_btn3 = "WooCommerce Plugin & Pro (2027 Einführungspreis)" if is_de else "WooCommerce Plugin & Pro (2027 Launch Price)"
     lbl_faq = f"Häufige Fragen zu {rule_id}" if is_de else f"Frequently Asked Questions ({rule_id})"
     lbl_rel = f"Verwandte Regeln in „{group_label}“" if is_de else f"Related Rules in {group_label}"
 
