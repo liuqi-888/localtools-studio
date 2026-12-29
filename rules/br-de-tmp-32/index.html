@@ -52,7 +52,7 @@
       "name": "Is BR-DE-TMP-32 a fatal error or a warning in KoSIT Validator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It was introduced as an informative/warning rule, but omitting the delivery/service date violates German §14 Abs. 4 Nr. 6 UStG and can endanger the buyer's Vorsteuerabzug. Always populate BT-72 or BG-14."
+        "text": "KoSIT classifies BR-DE-TMP-32 as an informative warning rather than a fatal abort. Under BMF's late-2026 guidance, minor technical validation warnings do not automatically block Vorsteuerabzug when all statutory §14(4) UStG elements are complete — however, the delivery or service date itself IS a statutory mandatory field (§14(4) No. 6 UStG), so always write it into structured field BT-72 or BG-14 to keep both tax audits and buyer ERP imports clean."
       }
     },
     {
@@ -489,7 +489,7 @@ footer {
 
     <h2>Frequently Asked Questions (BR-DE-TMP-32)</h2>
     <div class="faq-list">
-      <article class="faq-card"><h3>Is BR-DE-TMP-32 a fatal error or a warning in KoSIT Validator?</h3><p>It was introduced as an informative/warning rule, but omitting the delivery/service date violates German §14 Abs. 4 Nr. 6 UStG and can endanger the buyer&#x27;s Vorsteuerabzug. Always populate BT-72 or BG-14.</p></article><article class="faq-card"><h3>Can I just write &#x27;Leistungsdatum entspricht Rechnungsdatum&#x27; in a text note (BT-22)?</h3><p>No. Relying on free text triggers BR-DE-TMP-32 and prevents automated ERP tax-period booking. Always put the exact date into structured field BT-72.</p></article>
+      <article class="faq-card"><h3>Is BR-DE-TMP-32 a fatal error or a warning in KoSIT Validator?</h3><p>KoSIT classifies BR-DE-TMP-32 as an informative warning rather than a fatal abort. Under BMF&#x27;s late-2026 guidance, minor technical validation warnings do not automatically block Vorsteuerabzug when all statutory §14(4) UStG elements are complete — however, the delivery or service date itself IS a statutory mandatory field (§14(4) No. 6 UStG), so always write it into structured field BT-72 or BG-14 to keep both tax audits and buyer ERP imports clean.</p></article><article class="faq-card"><h3>Can I just write &#x27;Leistungsdatum entspricht Rechnungsdatum&#x27; in a text note (BT-22)?</h3><p>No. Relying on free text triggers BR-DE-TMP-32 and prevents automated ERP tax-period booking. Always put the exact date into structured field BT-72.</p></article>
     </div>
 
     <h2>Related Rules in XRechnung 3.0 / German CIUS (BR-DE)</h2>

@@ -88,10 +88,34 @@
       },
       {
         "@type": "Question",
-        "name": "What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?",
+        "name": "Can invoices for 2025–2026 deliveries still be sent as PDF or paper after January 1, 2027?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01."
+          "text": "Yes, with conditions. Following the German Federal Ministry of Finance (BMF) letter of December 3, 2026 to the DStV, domestic B2B deliveries and services completed in 2025 or 2026 may still be invoiced as paper or consented PDF until June 30, 2027, even if the issuer's annual turnover exceeded €800,000. Issuers must still respect the statutory 6-month invoicing deadline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should gross-pricing WooCommerce shops handle structured line items in 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Until December 31, 2027, shops using gross (VAT-inclusive) pricing may enter tax-rate-aggregated totals in the structured e-invoice data, provided a human-readable itemized breakdown is embedded as an attachment (such as inside a hybrid ZUGFeRD/Factur-X PDF)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who must issue structured B2B e-invoices in Germany starting January 1, 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "From January 1, 2027, German businesses whose total turnover (Gesamtumsatz under §19(2) UStG) exceeded €800,000 in 2026 must issue EN 16931 e-invoices (XRechnung or ZUGFeRD/Factur-X) for domestic B2B supplies. In early December 2026, Germany's BMF urged affected companies to complete technical preparations while confirming two key transition rules: businesses at or below €800,000 in 2026 may continue using paper or PDF (with buyer consent) through December 31, 2027, and invoices for 2025/2026 supplies may still be issued in legacy formats until June 30, 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a format mistake or plain PDF immediately invalidate the buyer's input VAT deduction (Vorsteuerabzug)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not automatically under current BMF transitional guidance (Oct & Dec 2026): as long as the invoice is substantively correct and includes all statutory mandatory details under §14(4) UStG, the buyer's input VAT deduction (Vorsteuerabzug) remains unaffected for now, and minor technical validation warnings do not automatically void it. Nevertheless, because B2B buyers have a legal right to a compliant e-invoice once the mandate applies, automated ERP systems still reject non-compliant files and delay settlement — making clean XML generation and local pre-validation essential."
         }
       }
     ]
@@ -648,6 +672,12 @@
       line-height: 1.3;
       letter-spacing: -0.015em;
       color: #ffffff;
+    }
+    .countdown-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 2px 0 0;
     }
     .countdown-timer {
       display: inline-flex;
@@ -1573,6 +1603,7 @@
         <div class="countdown-meta">
           <span class="countdown-kicker" data-i18n="cd_kicker">Germany B2B E-Invoicing Deadline · 2027-01-01 00:00 CET</span>
           <div class="countdown-title" data-i18n="cd_title">Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance</div>
+          <p class="countdown-sub" data-i18n="cd_sub">BMF December 2026 reminder: Germany's Federal Ministry of Finance urged businesses in early December 2026 to finalize their e-invoicing workflows ahead of January 1, 2027, when domestic B2B issuance becomes mandatory for companies whose 2026 total turnover (Gesamtumsatz) exceeded €800,000.</p>
         </div>
         <div class="countdown-timer" id="mandateCountdown" aria-live="polite">
           <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit" data-i18n="cd_days">Days</span></div>
@@ -1584,15 +1615,15 @@
       <div class="grid-3">
         <article class="timeline-card">
           <div class="timeline-card-head">
-            <div class="tl-head-left"><span class="country-badge de" aria-hidden="true">DE</span><h3 data-i18n="tl_de_title">Germany (BMF Oct 15 &amp; Dec 3, 2026)</h3></div>
+            <div class="tl-head-left"><span class="country-badge de" aria-hidden="true">DE</span><h3 data-i18n="tl_de_title">Germany (BMF Oct &amp; Dec 2026 guidance)</h3></div>
             <span class="timeline-tag urgent" data-i18n="tl_de_tag">Next: 2027-01-01</span>
           </div>
           <ul class="timeline-steps">
-            <li data-i18n="tl_de_s1">2025-01-01: All domestic B2B businesses must receive structured e-invoices.</li>
-            <li class="highlight" data-i18n="tl_de_s2">2027-01-01: Mandatory B2B issuance for prior-year revenue &gt;€800k.</li>
-            <li data-i18n="tl_de_s3">2028-01-01: Mandatory B2B issuance for all domestic businesses.</li>
+            <li data-i18n="tl_de_s1">2025-01-01: All domestic B2B businesses must receive structured EN 16931 e-invoices.</li>
+            <li class="highlight" data-i18n="tl_de_s2">2027-01-01: Mandatory B2B issuance for companies with 2026 turnover &gt;€800k (BMF urged final readiness in early Dec 2026).</li>
+            <li data-i18n="tl_de_s3">2028-01-01: Mandatory B2B issuance for all remaining domestic businesses (≤€800k 2026 turnover allowed paper/PDF with consent through 2027-12-31).</li>
           </ul>
-          <p class="timeline-note" data-i18n="tl_de_note">Decentralized (no central platform); ≤€250 small-invoice exemption (§33 UStDV). Per BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or PDF (with consent) until 2027-06-30.</p>
+          <p class="timeline-note" data-i18n="tl_de_note">Decentralized (no central portal); ≤€250 small-invoice &amp; §19 UStG issuance exemptions. Per BMF Dec 2026 clarification, supplies made in 2025/2026 may still be invoiced via paper/PDF (with consent) until 2027-06-30.</p>
           <p class="timeline-note" style="border-top:0;padding-top:0;margin-top:4px;">
             <a href="https://www.ihk-muenchen.de/ratgeber/aenderungen-zum-jahreswechsel/" target="_blank" rel="noopener noreferrer" data-i18n="tl_de_ref">Source: IHK München — 2026/2027 E-Invoice Transition Guide ↗</a>
           </p>
@@ -1692,11 +1723,9 @@
 
       <!-- VORSTEUERABZUG RISK CALLOUT -->
       <aside class="risk-callout" id="vorsteuerabzug-risk" aria-labelledby="riskTitle">
-        <span class="risk-kicker" data-i18n="risk_kicker">German BMF Circular (Oct 15, 2026) · Input VAT Warning</span>
-        <h3 id="riskTitle" data-i18n="risk_title">Missing XML VAT Fields Risk Buyer Vorsteuerabzug Rejection</h3>
-        <p data-i18n="risk_body">
-          Under Germany's third BMF e-invoicing circular (Oct 15, 2026), all mandatory VAT elements (§14 UStG) must be written directly into the structured XML payload — displaying them only on the visual PDF layer is invalid and can block the buyer's input VAT deduction (Vorsteuerabzug), causing invoice rejection.
-        </p>
+        <span class="risk-kicker" data-i18n="risk_kicker">BMF Guidance (Oct &amp; Dec 2026) · Input VAT (Vorsteuerabzug) &amp; Buyer Acceptance</span>
+        <h3 id="riskTitle" data-i18n="risk_title">Keep Mandatory VAT Fields in Structured XML — Avoid Buyer Rejections in 2027</h3>
+        <p data-i18n="risk_body">Under Germany's BMF guidance (updated Oct &amp; early Dec 2026), statutory mandatory VAT elements (§14(4) UStG) belong inside the structured EN 16931 XML payload rather than only on the visual PDF layer. Good news for the transition: as long as an invoice contains all statutory mandatory details, input VAT deduction (Vorsteuerabzug) is currently not automatically lost solely because of a format issue or minor technical validation warning. In practice, however, corporate buyers and DATEV/AP portals increasingly reject plain PDFs or failing XML files and withhold payment until a compliant XRechnung or ZUGFeRD file is issued.</p>
         <div class="risk-actions">
           <a class="btn btn-danger" href="#xml-inspector" data-i18n="risk_cta_inspect">Validate your XML locally now</a>
           <a class="btn btn-danger-outline" href="/rules/" data-rules-link="true" data-i18n="risk_cta_rules">Browse 50 KoSIT / EN 16931 Error Fix Guides</a>
@@ -1909,8 +1938,20 @@
         <p data-i18n="a4">Not yet — current v1.0.0 (Free Core &amp; Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.</p>
       </div>
       <div class="faq-item">
-        <h3 data-i18n="q5">What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?</h3>
-        <p data-i18n="a5">Even when a German business (&gt;€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by &gt;€800k businesses require structured EN 16931 e-invoices starting 2027-01-01.</p>
+        <h3 data-i18n="q5">Can invoices for 2025–2026 deliveries still be sent as PDF or paper after January 1, 2027?</h3>
+        <p data-i18n="a5">Yes, with conditions. Following the German Federal Ministry of Finance (BMF) letter of December 3, 2026 to the DStV, domestic B2B deliveries and services completed in 2025 or 2026 may still be invoiced as paper or consented PDF until June 30, 2027, even if the issuer's annual turnover exceeded €800,000. Issuers must still respect the statutory 6-month invoicing deadline.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q6">How should gross-pricing WooCommerce shops handle structured line items in 2027?</h3>
+        <p data-i18n="a6">Until December 31, 2027, shops using gross (VAT-inclusive) pricing may enter tax-rate-aggregated totals in the structured e-invoice data, provided a human-readable itemized breakdown is embedded as an attachment (such as inside a hybrid ZUGFeRD/Factur-X PDF).</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q7">Who must issue structured B2B e-invoices in Germany starting January 1, 2027?</h3>
+        <p data-i18n="a7">From January 1, 2027, German businesses whose total turnover (Gesamtumsatz under §19(2) UStG) exceeded €800,000 in 2026 must issue EN 16931 e-invoices (XRechnung or ZUGFeRD/Factur-X) for domestic B2B supplies. In early December 2026, Germany's BMF urged affected companies to complete technical preparations while confirming two key transition rules: businesses at or below €800,000 in 2026 may continue using paper or PDF (with buyer consent) through December 31, 2027, and invoices for 2025/2026 supplies may still be issued in legacy formats until June 30, 2027.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="q8">Does a format mistake or plain PDF immediately invalidate the buyer's input VAT deduction (Vorsteuerabzug)?</h3>
+        <p data-i18n="a8">Not automatically under current BMF transitional guidance (Oct &amp; Dec 2026): as long as the invoice is substantively correct and includes all statutory mandatory details under §14(4) UStG, the buyer's input VAT deduction (Vorsteuerabzug) remains unaffected for now, and minor technical validation warnings do not automatically void it. Nevertheless, because B2B buyers have a legal right to a compliant e-invoice once the mandate applies, automated ERP systems still reject non-compliant files and delay settlement — making clean XML generation and local pre-validation essential.</p>
       </div>
       </div>
     </div>
@@ -1971,13 +2012,14 @@
       trust_1: "✓ 100% Local PHP (GDPR-First)", trust_2: "✓ Verified with Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS Ready", trust_4: "✓ One-Time Buyout, No Subscriptions",
       cd_kicker: "Germany B2B E-Invoicing Deadline · 2027-01-01 00:00 CET",
       cd_title: "Countdown to Germany's €800k+ Mandatory B2B E-Invoice Issuance",
+      cd_sub: "BMF December 2026 reminder: Germany's Federal Ministry of Finance urged businesses in early December 2026 to finalize their e-invoicing workflows ahead of January 1, 2027, when domestic B2B issuance becomes mandatory for companies whose 2026 total turnover (Gesamtumsatz) exceeded €800,000.",
       cd_days: "Days", cd_hours: "Hours", cd_mins: "Mins",
       cd_active: "Germany €800k+ B2B Issuance Mandate Active",
-      tl_de_title: "Germany (BMF Oct 15 & Dec 3, 2026)", tl_de_tag: "Next: 2027-01-01",
-      tl_de_s1: "2025-01-01: All domestic B2B businesses must receive structured e-invoices.",
-      tl_de_s2: "2027-01-01: Mandatory B2B issuance for prior-year revenue >€800k.",
-      tl_de_s3: "2028-01-01: Mandatory B2B issuance for all domestic businesses.",
-      tl_de_note: "Decentralized (no central platform); ≤€250 small-invoice exemption (§33 UStDV). Per BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or PDF (with consent) until 2027-06-30.",
+      tl_de_title: "Germany (BMF Oct & Dec 2026 guidance)", tl_de_tag: "Next: 2027-01-01",
+      tl_de_s1: "2025-01-01: All domestic B2B businesses must receive structured EN 16931 e-invoices.",
+      tl_de_s2: "2027-01-01: Mandatory B2B issuance for companies with 2026 turnover >€800k (BMF urged final readiness in early Dec 2026).",
+      tl_de_s3: "2028-01-01: Mandatory B2B issuance for all remaining domestic businesses (≤€800k 2026 turnover allowed paper/PDF with consent through 2027-12-31).",
+      tl_de_note: "Decentralized (no central portal); ≤€250 small-invoice & §19 UStG issuance exemptions. Per BMF Dec 2026 clarification, supplies made in 2025/2026 may still be invoiced via paper/PDF (with consent) until 2027-06-30.",
       tl_de_ref: "Source: IHK München — 2026/2027 E-Invoice Transition Guide ↗",
       tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "PA Reform",
       tl_fr_s1: "2026-09-01: All businesses must receive; Large & Mid-sized (GE/ETI) must issue.",
@@ -2006,9 +2048,9 @@
       insp_lbl_buyer: "Buyer",
       insp_lbl_total: "Grand Total / VAT",
       insp_vat_word: "VAT",
-      risk_kicker: "German BMF Circular (Oct 15, 2026) · Input VAT Warning",
-      risk_title: "Missing XML VAT Fields Risk Buyer Vorsteuerabzug Rejection",
-      risk_body: "Under Germany's third BMF e-invoicing circular (Oct 15, 2026), all mandatory VAT elements (§14 UStG) must be written directly into the structured XML payload — displaying them only on the visual PDF layer is invalid and can block the buyer's input VAT deduction (Vorsteuerabzug), causing invoice rejection.",
+      risk_kicker: "BMF Guidance (Oct & Dec 2026) · Input VAT (Vorsteuerabzug) & Buyer Acceptance",
+      risk_title: "Keep Mandatory VAT Fields in Structured XML — Avoid Buyer Rejections in 2027",
+      risk_body: "Under Germany's BMF guidance (updated Oct & early Dec 2026), statutory mandatory VAT elements (§14(4) UStG) belong inside the structured EN 16931 XML payload rather than only on the visual PDF layer. Good news for the transition: as long as an invoice contains all statutory mandatory details, input VAT deduction (Vorsteuerabzug) is currently not automatically lost solely because of a format issue or minor technical validation warning. In practice, however, corporate buyers and DATEV/AP portals increasingly reject plain PDFs or failing XML files and withhold payment until a compliant XRechnung or ZUGFeRD file is issued.",
       risk_cta_inspect: "Validate your XML locally now",
       risk_cta_rules: "Browse 50 KoSIT / EN 16931 Error Fix Guides",
       price_title: "Simple, Honest Pricing — Free Core + Optional Pro Add-on",
@@ -2096,8 +2138,14 @@
       a3: "Yes. Sample outputs across Factur-X 1.09, ZUGFeRD 2.5, and XRechnung 3.0 are verified with official FACTUR-X EN 16931 XSD schemas and Mustangproject CLI Schematron rules.",
       q4: "Does v1.0.0 already support ZUGFeRD 2.6 / Factur-X 1.10 or XRechnung 4.0?",
       a4: "Not yet — current v1.0.0 (Free Core & Pro) is tested and validated for ZUGFeRD 2.5, Factur-X 1.09, and XRechnung 3.0.2 (which remains valid at least through 2027-07-31). ZUGFeRD 2.6 / Factur-X 1.10 (published 2026-12-08, effective 2027-01-04 with CII D25A-1 syntax; gross unit prices not recommended in Germany) and upcoming XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.",
-      q5: "What is Germany's BMF Dec 3, 2026 transition rule for 2025/2026 supplies?",
-      a5: "Even when a German business (>€800k prior-year turnover) enters mandatory B2B e-invoice issuance on 2027-01-01, Germany's BMF clarified on 2026-12-03 that invoices for supplies performed in 2025 or 2026 may still be issued on paper or as plain PDFs (with recipient consent) until 2027-06-30. New 2027 B2B supplies by >€800k businesses require structured EN 16931 e-invoices starting 2027-01-01.",
+      q5: "Can invoices for 2025–2026 deliveries still be sent as PDF or paper after January 1, 2027?",
+      a5: "Yes, with conditions. Following the German Federal Ministry of Finance (BMF) letter of December 3, 2026 to the DStV, domestic B2B deliveries and services completed in 2025 or 2026 may still be invoiced as paper or consented PDF until June 30, 2027, even if the issuer's annual turnover exceeded €800,000. Issuers must still respect the statutory 6-month invoicing deadline.",
+      q6: "How should gross-pricing WooCommerce shops handle structured line items in 2027?",
+      a6: "Until December 31, 2027, shops using gross (VAT-inclusive) pricing may enter tax-rate-aggregated totals in the structured e-invoice data, provided a human-readable itemized breakdown is embedded as an attachment (such as inside a hybrid ZUGFeRD/Factur-X PDF).",
+      q7: "Who must issue structured B2B e-invoices in Germany starting January 1, 2027?",
+      a7: "From January 1, 2027, German businesses whose total turnover (Gesamtumsatz under §19(2) UStG) exceeded €800,000 in 2026 must issue EN 16931 e-invoices (XRechnung or ZUGFeRD/Factur-X) for domestic B2B supplies. In early December 2026, Germany's BMF urged affected companies to complete technical preparations while confirming two key transition rules: businesses at or below €800,000 in 2026 may continue using paper or PDF (with buyer consent) through December 31, 2027, and invoices for 2025/2026 supplies may still be issued in legacy formats until June 30, 2027.",
+      q8: "Does a format mistake or plain PDF immediately invalidate the buyer's input VAT deduction (Vorsteuerabzug)?",
+      a8: "Not automatically under current BMF transitional guidance (Oct & Dec 2026): as long as the invoice is substantively correct and includes all statutory mandatory details under §14(4) UStG, the buyer's input VAT deduction (Vorsteuerabzug) remains unaffected for now, and minor technical validation warnings do not automatically void it. Nevertheless, because B2B buyers have a legal right to a compliant e-invoice once the mandate applies, automated ERP systems still reject non-compliant files and delay settlement — making clean XML generation and local pre-validation essential.",
       rel_title: "More 100% Offline Tools & Plugins",
       footer_rights: "All rights reserved.",
       footer_home: "Home",
@@ -2115,13 +2163,14 @@
       trust_1: "✓ 100 % lokales PHP (DSGVO-konform)", trust_2: "✓ Geprüft mit Mustangproject EN 16931", trust_3: "✓ WooCommerce HPOS-kompatibel", trust_4: "✓ Einmalkauf statt Abo",
       cd_kicker: "Deutsche B2B-E-Rechnungspflicht · 01.01.2027 00:00 MEZ",
       cd_title: "Countdown zur B2B-Ausstellungspflicht (>800.000 € Vorjahresumsatz)",
+      cd_sub: "Aktueller BMF-Hinweis (Dezember 2026): Das Bundesministerium der Finanzen hat Unternehmen Anfang Dezember 2026 ausdrücklich dazu aufgerufen, ihre Systeme rechtzeitig vor dem 1. Januar 2027 umzustellen. Ab diesem Stichtag gilt die B2B-Ausstellungspflicht für Unternehmen mit einem Gesamtumsatz 2026 von über 800.000 €.",
       cd_days: "Tage", cd_hours: "Std.", cd_mins: "Min.",
       cd_active: "Deutsche B2B-Ausstellungspflicht (>800.000 €) ist aktiv",
-      tl_de_title: "Deutschland (BMF 15.10. & 03.12.2026)", tl_de_tag: "Nächste Frist: 01.01.2027",
-      tl_de_s1: "01.01.2025: Empfangspflicht für alle inländischen B2B-Unternehmen.",
-      tl_de_s2: "01.01.2027: Ausstellungspflicht bei Vorjahresumsatz >800.000 €.",
-      tl_de_s3: "01.01.2028: Allgemeine B2B-Ausstellungspflicht für alle Unternehmen.",
-      tl_de_note: "Dezentrales Modell (keine zentrale Plattform); Kleinbetragsrechnungen ≤250 € befreit (§33 UStDV). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen Leistungen aus 2025/2026 noch bis 30.06.2027 auf Papier oder als PDF (mit Zustimmung) abgerechnet werden.",
+      tl_de_title: "Deutschland (BMF-Stand Okt. & Dez. 2026)", tl_de_tag: "Nächste Frist: 01.01.2027",
+      tl_de_s1: "01.01.2025: Empfangspflicht für strukturierte EN-16931-E-Rechnungen für alle inländischen B2B-Unternehmen.",
+      tl_de_s2: "01.01.2027: B2B-Ausstellungspflicht bei Vorjahres-Gesamtumsatz 2026 >800.000 € (BMF mahnte Anfang Dez. 2026 zügige Vorbereitung an).",
+      tl_de_s3: "01.01.2028: Allgemeine B2B-Ausstellungspflicht für alle Unternehmen (bei Umsatz ≤800.000 € in 2026 noch Papier/PDF mit Zustimmung bis 31.12.2027 zulässig).",
+      tl_de_note: "Dezentrales Modell (keine zentrale Meldeplattform); Ausnahmen für Kleinbetragsrechnungen ≤250 € (§ 33 UStDV) & Kleinunternehmer (§ 19 UStG). Gemäß BMF-Klarstellung (Dez. 2026) dürfen Leistungen aus 2025/2026 noch bis 30.06.2027 als sonstige Rechnung abgerechnet werden.",
       tl_de_ref: "Quelle: IHK München — Änderungen zum Jahreswechsel ↗",
       tl_fr_title: "Frankreich (impots.gouv.fr)", tl_fr_tag: "PA-Reform",
       tl_fr_s1: "01.09.2026: Empfangspflicht für alle + Ausstellungspflicht für Groß-/Mittelbetriebe.",
@@ -2150,9 +2199,9 @@
       insp_lbl_buyer: "Käufer",
       insp_lbl_total: "Gesamtbetrag / USt.",
       insp_vat_word: "USt.",
-      risk_kicker: "BMF-Schreiben (15.10.2026) · Vorsteuerabzug-Warnung",
-      risk_title: "Fehlende XML-USt-Pflichtangaben gefährden den Vorsteuerabzug",
-      risk_body: "Laut drittem BMF-Schreiben vom 15.10.2026 müssen alle gesetzlichen Umsatzsteuer-Pflichtangaben (§14 UStG) echt im strukturierten XML-Datensatz stehen – eine Darstellung nur im visuellen PDF-Teil reicht nicht aus und kann den Vorsteuerabzug des Käufers blockieren sowie zur Rechnungsablehnung führen.",
+      risk_kicker: "BMF-Stand (Okt. & Dez. 2026) · Vorsteuerabzug & Rechnungsprüfung",
+      risk_title: "Pflichtangaben sauber ins XML schreiben — Rechnungsabweisungen 2027 vermeiden",
+      risk_body: "Nach den aktuellen BMF-Vorgaben (Stand Okt. & Anfang Dez. 2026) gehören alle umsatzsteuerlichen Pflichtangaben (§ 14 Abs. 4 UStG) direkt in den strukturierten EN-16931-XML-Datensatz — eine Darstellung nur auf dem visuellen PDF reicht nicht aus. Wichtige Übergangs-Einordnung: Solange eine Rechnung inhaltlich vollständig ist und alle gesetzlichen Pflichtangaben enthält, bleibt der Vorsteuerabzug derzeit nicht allein wegen einer falschen Rechnungsform oder kleinerer technischer Validierungsfehler gefährdet. In der Praxis weisen jedoch immer mehr B2B-Einkaufsportale und DATEV-Workflows einfache PDFs oder fehlerhafte XML-Dateien automatisch ab und stoppen die Zahlung bis zur Korrektur.",
       risk_cta_inspect: "XML jetzt lokal im Browser prüfen",
       risk_cta_rules: "50 KoSIT- / EN-16931-Fehler-Guides durchsuchen",
       price_title: "Transparente Preise — Kostenloses Basis-Plugin + Pro Add-on",
@@ -2240,8 +2289,14 @@
       a3: "Ja. Beispielausgaben für Factur-X 1.09, ZUGFeRD 2.5 und XRechnung 3.0 werden mit offiziellen FACTUR-X-EN-16931-XSD-Schemata und Mustangproject-CLI-Schematron-Regeln validiert.",
       q4: "Unterstützt v1.0.0 bereits ZUGFeRD 2.6 / Factur-X 1.10 oder XRechnung 4.0?",
       a4: "Noch nicht – die aktuelle Version v1.0.0 (Free Core & Pro) ist für ZUGFeRD 2.5, Factur-X 1.09 und XRechnung 3.0.2 (gültig mindestens bis 31.07.2027) getestet und validiert. ZUGFeRD 2.6 / Factur-X 1.10 (veröffentlicht am 08.12.2026, gültig ab 04.01.2027 mit CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland vorerst nicht empfohlen) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für die Pro-v2.0-Roadmap eingeplant.",
-      q5: "Was besagt die BMF-Übergangsregelung vom 03.12.2026 für Leistungen aus 2025/2026?",
-      a5: "Auch wenn Unternehmen mit über 800.000 € Vorjahresumsatz ab dem 01.01.2027 grundsätzlich E-Rechnungen ausstellen müssen, stellte das BMF am 03.12.2026 klar: Für bereits 2025 oder 2026 ausgeführte Umsätze dürfen Rechnungen noch bis zum 30.06.2027 als Papier- oder (mit Zustimmung) einfache PDF-Rechnung nachgereicht werden. Für neue B2B-Umsätze ab 2027 gilt die E-Rechnungspflicht ab dem 01.01.2027.",
+      q5: "Dürfen Rechnungen für Leistungen aus 2025–2026 nach dem 1. Januar 2027 noch als PDF oder auf Papier ausgestellt werden?",
+      a5: "Ja, unter Bedingungen. Laut dem BMF-Schreiben vom 3. Dezember 2026 an den DStV dürfen inländische B2B-Lieferungen und -Leistungen, die 2025 oder 2026 erbracht wurden, noch bis zum 30. Juni 2027 als Papier- oder (mit Zustimmung des Empfängers) als PDF-Rechnung abgerechnet werden – auch wenn der Jahresumsatz über 800.000 € lag. Die gesetzliche 6-monatige Rechnungsstellungsfrist bleibt dabei verbindlich.",
+      q6: "Wie gehen Brutto-Webshops (z. B. WooCommerce) 2027 mit strukturierten Rechnungspositionen um?",
+      a6: "Bis zum 31. Dezember 2027 dürfen Händler mit Bruttopreisauszeichnung im strukturierten Datensatz lediglich nach Steuersätzen summierte Gesamtbeträge angeben, sofern eine lesbare Einzelaufstellung als Anhang eingebettet ist (etwa in einer hybriden ZUGFeRD-/Factur-X-PDF).",
+      q7: "Wer muss ab dem 1. Januar 2027 in Deutschland zwingend B2B-E-Rechnungen ausstellen?",
+      a7: "Ab dem 1. Januar 2027 müssen alle inländischen Unternehmen für B2B-Umsätze strukturierte EN-16931-E-Rechnungen (XRechnung oder ZUGFeRD/Factur-X) ausstellen, sofern ihr Gesamtumsatz (§ 19 Abs. 2 UStG) im Jahr 2026 über 800.000 € lag. Anfang Dezember 2026 erinnerte das BMF eindringlich an eine rechtzeitige Umstellung, bestätigte aber zwei praxiswichtige Übergangsregeln: Unternehmen mit einem Vorjahresumsatz bis 800.000 € dürfen noch bis zum 31. Dezember 2027 Papier- oder (mit Zustimmung) PDF-Rechnungen nutzen, und für Leistungen aus den Jahren 2025/2026 bleibt eine Abrechnung als sonstige Rechnung noch bis zum 30. Juni 2027 möglich.",
+      q8: "Ist der Vorsteuerabzug des Käufers sofort verloren, wenn keine fehlerfreie E-Rechnung vorliegt?",
+      a8: "Nein, nach aktuellem BMF-Stand (Okt. & Anfang Dez. 2026) bleibt der Vorsteuerabzug derzeit grundsätzlich unberührt, solange die Rechnung materiell richtig ist und sämtliche gesetzlichen Pflichtangaben nach § 14 Abs. 4 UStG enthält — auch bloße technische Formatwarnungen führen nicht automatisch zum Verlust. Da Geschäftskunden ab Eintritt der Ausstellungspflicht jedoch Anspruch auf eine normgerechte E-Rechnung haben, lehnen automatisierte Buchhaltungssysteme unzulässige PDFs oder KoSIT-fehlerhafte XML-Dateien regelmäßig ab und verzögern den Zahlungseingang.",
       rel_title: "Weitere 100-%-Offline-Tools & Plugins",
       footer_rights: "Alle Rechte vorbehalten.",
       footer_home: "Startseite",
@@ -2259,13 +2314,14 @@
       trust_1: "✓ 100 % PHP local (RGPD)", trust_2: "✓ Validé avec Mustangproject EN 16931", trust_3: "✓ Compatible WooCommerce HPOS", trust_4: "✓ Achat unique, sans abonnement",
       cd_kicker: "Échéance B2B Allemagne · 01/01/2027 00:00 CET",
       cd_title: "Compte à rebours avant l'émission B2B obligatoire en Allemagne (>800 k€)",
+      cd_sub: "Rappel du BMF (décembre 2026) : le ministère fédéral allemand des Finances a invité les entreprises début décembre 2026 à finaliser leurs flux de facturation électronique avant le 1er janvier 2027, date à laquelle l'émission B2B nationale devient obligatoire pour les sociétés dont le chiffre d'affaires total 2026 (Gesamtumsatz) dépassait 800 000 €.",
       cd_days: "Jours", cd_hours: "Heures", cd_mins: "Min.",
       cd_active: "Obligation d'émission B2B Allemagne (>800 k€) en vigueur",
-      tl_de_title: "Allemagne (BMF 15/10 & 03/12/2026)", tl_de_tag: "Prochaine : 01/01/2027",
-      tl_de_s1: "01/01/2025 : Réception obligatoire pour toutes les entreprises B2B.",
-      tl_de_s2: "01/01/2027 : Émission B2B obligatoire si CA année précédente >800 k€.",
-      tl_de_s3: "01/01/2028 : Émission B2B obligatoire pour toutes les entreprises domestiques.",
-      tl_de_note: "Modèle décentralisé (sans plateforme centrale) ; exonération petites factures ≤250 €. Selon la règle transitoire BMF du 03/12/2026, les opérations réalisées en 2025/2026 peuvent encore être facturées en papier ou PDF (avec accord) jusqu'au 30/06/2027.",
+      tl_de_title: "Allemagne (directives BMF d'octobre et décembre 2026)", tl_de_tag: "Prochaine : 01/01/2027",
+      tl_de_s1: "2025-01-01 : Toutes les entreprises B2B nationales doivent pouvoir recevoir des factures électroniques structurées conformes à la norme EN 16931.",
+      tl_de_s2: "2027-01-01 : Émission B2B obligatoire pour les entreprises ayant un chiffre d'affaires 2026 > 800 000 € (le BMF a rappelé la finalisation début décembre 2026).",
+      tl_de_s3: "2028-01-01 : Émission B2B obligatoire pour toutes les autres entreprises nationales (CA 2026 ≤ 800 000 € : papier/PDF autorisé avec accord du client jusqu'au 2027-12-31).",
+      tl_de_note: "Modèle décentralisé (sans portail central) ; exemptions d'émission pour les petites factures ≤ 250 € et le §19 UStG. Selon la précision du BMF de décembre 2026, les prestations réalisées en 2025/2026 peuvent encore être facturées sur papier/PDF (avec accord) jusqu'au 2027-06-30.",
       tl_de_ref: "Source : IHK München — Règles de transition 2026/2027 ↗",
       tl_fr_title: "France (impots.gouv.fr)", tl_fr_tag: "Réforme PA",
       tl_fr_s1: "01/09/2026 : Réception pour tous + émission obligatoire GE & ETI.",
@@ -2294,9 +2350,9 @@
       insp_lbl_buyer: "Acheteur",
       insp_lbl_total: "Total TTC / TVA",
       insp_vat_word: "TVA",
-      risk_kicker: "Circulaire BMF Allemagne (15/10/2026) · Alerte TVA déductible",
-      risk_title: "Mentions TVA absentes du XML : risque de rejet du Vorsteuerabzug",
-      risk_body: "Selon la troisième circulaire allemande du BMF (15/10/2026), les mentions TVA obligatoires doivent figurer dans les balises XML structurées — leur présence uniquement sur le PDF visuel ne suffit pas et peut bloquer la déduction de TVA (Vorsteuerabzug) de l'acheteur et entraîner un rejet.",
+      risk_kicker: "Directives BMF (oct. et déc. 2026) · Déduction de TVA (Vorsteuerabzug) & acceptation client",
+      risk_title: "Conservez les mentions TVA obligatoires dans le XML structuré — évitez les rejets en 2027",
+      risk_body: "Selon les directives du BMF allemand (mises à jour en octobre et début décembre 2026), les mentions légales obligatoires de TVA (§14(4) UStG) doivent figurer dans le XML structuré EN 16931 et non uniquement sur la couche PDF visuelle. Bonne nouvelle pour la transition : tant que la facture comporte toutes les mentions légales requises, le droit à déduction de la TVA en amont (Vorsteuerabzug) n'est pas automatiquement perdu du seul fait d'un problème de format ou d'un avertissement technique mineur. En pratique toutefois, les acheteurs professionnels et les portails DATEV/comptabilité fournisseurs rejettent de plus en plus les PDF simples ou XML invalides et bloquent le paiement jusqu'à réception d'un fichier XRechnung ou ZUGFeRD conforme.",
       risk_cta_inspect: "Valider votre XML localement",
       risk_cta_rules: "Consulter les 50 guides d'erreurs KoSIT / EN 16931",
       price_title: "Tarification simple — Plugin gratuit + Extension Pro optionnelle",
@@ -2384,8 +2440,14 @@
       a3: "Oui. Des échantillons pour Factur-X 1.09, ZUGFeRD 2.5 et XRechnung 3.0 sont vérifiés avec les schémas XSD officiels FACTUR-X EN 16931 et les règles Schematron Mustangproject CLI.",
       q4: "La version v1.0.0 prend-elle déjà en charge ZUGFeRD 2.6 / Factur-X 1.10 ou XRechnung 4.0 ?",
       a4: "Pas encore — la version actuelle v1.0.0 (Free Core & Pro) est testée et validée pour Factur-X 1.09, ZUGFeRD 2.5 et XRechnung 3.0.2 (valide au moins jusqu'au 31/07/2027). ZUGFeRD 2.6 / Factur-X 1.10 (publiés le 08/12/2026, applicables le 04/01/2027 en syntaxe CII D25A-1 ; prix unitaires TTC non recommandés en Allemagne) ainsi que XRechnung 4.0 (EN 16931-1:2026, prévu au printemps 2027) figurent sur la feuille de route Pro v2.0.",
-      q5: "Que prévoit la règle transitoire allemande BMF du 03/12/2026 pour les opérations 2025/2026 ?",
-      a5: "Même pour les entreprises allemandes (>800 k€ de CA) soumises à l'émission B2B obligatoire dès le 01/01/2027, le BMF a confirmé le 03/12/2026 que les livraisons ou prestations effectuées en 2025 ou 2026 peuvent encore être facturées sur papier ou en PDF simple (avec accord du client) jusqu'au 30/06/2027.",
+      q5: "Les factures pour des livraisons ou prestations de 2025–2026 peuvent-elles encore être envoyées en PDF ou sur papier après le 1er janvier 2027 ?",
+      a5: "Oui, sous conditions. Suite à la lettre du ministère fédéral allemand des Finances (BMF) du 3 décembre 2026 adressée au DStV, les livraisons et prestations B2B nationales achevées en 2025 ou 2026 peuvent encore être facturées sur papier ou en PDF (avec accord de l'acheteur) jusqu'au 30 juin 2027, même si le chiffre d'affaires annuel de l'émetteur dépassait 800 000 €. Les émetteurs doivent toutefois respecter le délai légal de facturation de 6 mois.",
+      q6: "Comment les boutiques WooCommerce affichant des prix TTC (bruts) doivent-elles gérer les lignes structurées en 2027 ?",
+      a6: "Jusqu'au 31 décembre 2027, les boutiques utilisant des prix TTC (bruts) peuvent saisir uniquement des totaux agrégés par taux de TVA dans les données structurées de la facture électronique, à condition qu'un détail lisible par l'humain soit intégré en pièce jointe (par exemple dans un PDF hybride ZUGFeRD/Factur-X).",
+      q7: "Qui doit émettre des factures électroniques B2B structurées en Allemagne à partir du 1er janvier 2027 ?",
+      a7: "À compter du 1er janvier 2027, les entreprises allemandes dont le chiffre d'affaires total (Gesamtumsatz selon le §19(2) UStG) dépassait 800 000 € en 2026 doivent émettre des factures électroniques conformes à EN 16931 (XRechnung ou ZUGFeRD/Factur-X) pour les opérations B2B nationales. Début décembre 2026, le BMF a exhorté les entreprises concernées à finaliser leurs préparatifs techniques tout en confirmant deux règles de transition : les entreprises à 800 000 € ou moins en 2026 peuvent continuer à utiliser le papier ou le PDF (avec accord de l'acheteur) jusqu'au 31 décembre 2027, et les factures relatives aux prestations de 2025/2026 peuvent encore être émises aux anciens formats jusqu'au 30 juin 2027.",
+      q8: "Une erreur de format ou un simple PDF invalide-t-il immédiatement la déduction de la TVA en amont (Vorsteuerabzug) pour l'acheteur ?",
+      a8: "Pas automatiquement selon les directives transitoires actuelles du BMF (oct. et déc. 2026) : tant que la facture est exacte sur le fond et contient toutes les mentions légales obligatoires prévues par le §14(4) UStG, la déduction de la TVA en amont (Vorsteuerabzug) de l'acheteur reste pour l'instant préservée, et des avertissements techniques mineurs ne l'annulent pas d'office. Néanmoins, les acheteurs B2B ayant droit à une facture électronique conforme dès l'entrée en vigueur de l'obligation, les ERP automatisés rejettent tout de même les fichiers non conformes et retardent le règlement — rendant indispensables une génération XML propre et une pré-validation locale.",
       rel_title: "Autres outils & plugins 100 % hors ligne",
       footer_rights: "Tous droits réservés.",
       footer_home: "Accueil",
@@ -2460,7 +2522,8 @@
     document.documentElement.lang = currentLang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
+      const val = dict[k] !== undefined ? dict[k] : I18N.en[k];
+      if (val !== undefined) el.textContent = val;
     });
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       const k = el.getAttribute("data-i18n-html");

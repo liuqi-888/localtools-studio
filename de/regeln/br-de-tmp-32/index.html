@@ -60,7 +60,7 @@
       "name": "Kann ein fehlendes Lieferdatum den Vorsteuerabzug gefährden, obwohl BR-DE-TMP-32 nur eine Warnung ist?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Der Leistungszeitpunkt ist nach §14 Abs. 4 Nr. 6 UStG eine gesetzliche Pflichtangabe und muss gemäß BMF-Schreiben im strukturierten XML-Teil stehen."
+        "text": "Obwohl KoSIT BR-DE-TMP-32 als Hinweis/Warnung einstuft und rein technische Validierungsmeldungen laut BMF (Stand Ende 2026) den Vorsteuerabzug bei vollständigen Pflichtangaben derzeit nicht automatisch ausschließen, gehört der Leistungszeitpunkt selbst zu den gesetzlichen Pflichtangaben nach § 14 Abs. 4 Nr. 6 UStG. Tragen Sie das Datum daher immer strukturiert in BT-72 oder BG-14 ein."
       }
     }
   ]
@@ -489,7 +489,7 @@ footer {
 
     <h2>Häufige Fragen zu BR-DE-TMP-32</h2>
     <div class="faq-list">
-      <article class="faq-card"><h3>Reicht der Hinweis &#x27;Leistungsdatum entspricht Rechnungsdatum&#x27; im Freitextfeld (BT-22)?</h3><p>Nein. Für eine saubere maschinelle Verarbeitung und zur Vermeidung von BR-DE-TMP-32 sollte das Datum strukturiert in BT-72 eingetragen werden.</p></article><article class="faq-card"><h3>Kann ein fehlendes Lieferdatum den Vorsteuerabzug gefährden, obwohl BR-DE-TMP-32 nur eine Warnung ist?</h3><p>Ja. Der Leistungszeitpunkt ist nach §14 Abs. 4 Nr. 6 UStG eine gesetzliche Pflichtangabe und muss gemäß BMF-Schreiben im strukturierten XML-Teil stehen.</p></article>
+      <article class="faq-card"><h3>Reicht der Hinweis &#x27;Leistungsdatum entspricht Rechnungsdatum&#x27; im Freitextfeld (BT-22)?</h3><p>Nein. Für eine saubere maschinelle Verarbeitung und zur Vermeidung von BR-DE-TMP-32 sollte das Datum strukturiert in BT-72 eingetragen werden.</p></article><article class="faq-card"><h3>Kann ein fehlendes Lieferdatum den Vorsteuerabzug gefährden, obwohl BR-DE-TMP-32 nur eine Warnung ist?</h3><p>Obwohl KoSIT BR-DE-TMP-32 als Hinweis/Warnung einstuft und rein technische Validierungsmeldungen laut BMF (Stand Ende 2026) den Vorsteuerabzug bei vollständigen Pflichtangaben derzeit nicht automatisch ausschließen, gehört der Leistungszeitpunkt selbst zu den gesetzlichen Pflichtangaben nach § 14 Abs. 4 Nr. 6 UStG. Tragen Sie das Datum daher immer strukturiert in BT-72 oder BG-14 ein.</p></article>
     </div>
 
     <h2>Verwandte Regeln in „XRechnung 3.0 / Deutscher CIUS (BR-DE)“</h2>

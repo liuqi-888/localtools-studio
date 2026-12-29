@@ -52,7 +52,7 @@
       "name": "What should I put in BT-10 for private B2B companies that do not have a Leitweg-ID?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Private companies do not have a Leitweg-ID. Enter the buyer's cost center, purchase order reference, department code, or a clean fallback such as 'WC-1042' or 'n/a' if nothing was supplied."
+        "text": "Private companies do not have a Leitweg-ID. Enter the buyer's cost center, purchase order reference, department code, or a clean fallback such as 'WC-1042' or 'n/a' if nothing was supplied. Note: BT-10 is an XRechnung routing field rather than a §14(4) UStG statutory VAT element, so a missing BT-10 does not by itself negate Vorsteuerabzug — but KoSIT treats BR-DE-15 as a fatal error and German B2G/enterprise portals will automatically bounce the invoice."
       }
     },
     {
@@ -492,7 +492,7 @@ footer {
 
     <h2>Frequently Asked Questions (BR-DE-15)</h2>
     <div class="faq-list">
-      <article class="faq-card"><h3>What should I put in BT-10 for private B2B companies that do not have a Leitweg-ID?</h3><p>Private companies do not have a Leitweg-ID. Enter the buyer&#x27;s cost center, purchase order reference, department code, or a clean fallback such as &#x27;WC-1042&#x27; or &#x27;n/a&#x27; if nothing was supplied.</p></article><article class="faq-card"><h3>Where must ram:BuyerReference appear in CII XML?</h3><p>It must be the very first child element inside ram:ApplicableHeaderTradeAgreement, directly before ram:SellerTradeParty.</p></article>
+      <article class="faq-card"><h3>What should I put in BT-10 for private B2B companies that do not have a Leitweg-ID?</h3><p>Private companies do not have a Leitweg-ID. Enter the buyer&#x27;s cost center, purchase order reference, department code, or a clean fallback such as &#x27;WC-1042&#x27; or &#x27;n/a&#x27; if nothing was supplied. Note: BT-10 is an XRechnung routing field rather than a §14(4) UStG statutory VAT element, so a missing BT-10 does not by itself negate Vorsteuerabzug — but KoSIT treats BR-DE-15 as a fatal error and German B2G/enterprise portals will automatically bounce the invoice.</p></article><article class="faq-card"><h3>Where must ram:BuyerReference appear in CII XML?</h3><p>It must be the very first child element inside ram:ApplicableHeaderTradeAgreement, directly before ram:SellerTradeParty.</p></article>
     </div>
 
     <h2>Related Rules in XRechnung 3.0 / German CIUS (BR-DE)</h2>

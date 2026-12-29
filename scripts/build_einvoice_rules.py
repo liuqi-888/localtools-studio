@@ -27,7 +27,7 @@ DATA_PATH = REPO_ROOT / "data" / "einvoice_rules.json"
 SITEMAP_PATH = REPO_ROOT / "sitemap.xml"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 PUBLISHED_ISO = "2026-12-19"
-INDEX_MODIFIED_ISO = "2026-12-25"
+INDEX_MODIFIED_ISO = "2026-12-29"
 TODAY_ISO = datetime.date.today().isoformat()
 
 
@@ -727,21 +727,23 @@ def render_index_page(rules: list[dict], lang: str) -> str:
                 "a": "Alle 50 Guides decken offizielle KoSIT-XRechnung-3.0.2-Regeln (BR-DE-*, gültig mindestens bis 31.07.2027) sowie europaweite CEN-EN-16931-Regeln (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) für ZUGFeRD 2.3–2.5 und Factur-X 1.07–1.09 (CII & UBL 2.1) ab. Die ab 04.01.2027 geltende Version ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1) sowie XRechnung 4.0 (EN 16931-1:2026, voraussichtlich Frühjahr 2027) sind für Pro v2.0 eingeplant.",
             },
             {
-                "q": "Warum gefährden XML-Validierungsfehler den Vorsteuerabzug?",
-                "a": "Gemäß BMF-Schreiben vom 15.10.2026 müssen gesetzliche USt-Pflichtangaben im strukturierten XML-Teil enthalten sein. Fehlerhafte oder unvollständige XML-Felder führen zur Rechnungsablehnung durch Empfänger und können den Vorsteuerabzug blockieren.",
+                "q": "Gefährden XML-Validierungsfehler automatisch den Vorsteuerabzug?",
+                "a": "Nach aktuellem BMF-Stand (Okt. & Anfang Dez. 2026) bleibt der Vorsteuerabzug derzeit grundsätzlich erhalten, solange die Rechnung alle gesetzlichen Pflichtangaben nach § 14 Abs. 4 UStG vollständig und richtig enthält – rein technische Formatwarnungen führen nicht automatisch zum Ausschluss. Fehlen jedoch echte gesetzliche Pflichtangaben (etwa Steuernummer/USt-IdNr. in BR-DE-16 oder Leistungsdatum in BR-DE-TMP-32) oder schlagen fatale KoSIT-Regeln fehl, weisen Empfängerportale die E-Rechnung dennoch ab und verzögern die Auszahlung.",
             },
             {
-                "q": "Was gilt ab 2027 für ZUGFeRD 2.6 (D25A-1) und die BMF-Frist 30.06.2027?",
-                "a": "ZUGFeRD 2.6 / Factur-X 1.10 wurde am 08.12.2026 veröffentlicht (gültig ab 04.01.2027, CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland derzeit nicht empfohlen) und ist Teil unserer Pro-v2.0-Roadmap (v1.0.0 bleibt für ZUGFeRD 2.5 / Factur-X 1.09 getestet). Laut BMF-Übergangsregelung vom 03.12.2026 dürfen zudem Umsätze aus 2025/2026 noch bis zum 30.06.2027 als Papier- oder einfache PDF-Rechnung (mit Zustimmung) nachfakturiert werden.",
+                "q": "Was gilt 2027 für ZUGFeRD 2.6 (D25A-1) und die BMF-Übergangsregeln vom 03.12.2026?",
+                "a": "ZUGFeRD 2.6 / Factur-X 1.10 wurde am 08.12.2026 veröffentlicht (gültig ab 04.01.2027, CII-Syntax D25A-1; neue Brutto-Einzelpreise werden in Deutschland derzeit nicht empfohlen) und ist Teil unserer Pro-v2.0-Roadmap (v1.0.0 bleibt für ZUGFeRD 2.5 / Factur-X 1.09 getestet). Zudem stellte das BMF im Schreiben vom 03.12.2026 an den DStV klar: (1) Leistungen aus 2025–2026 dürfen unter Wahrung der gesetzlichen 6-monatigen Rechnungsstellungsfrist noch bis 30.06.2027 per Papier oder (mit Zustimmung) PDF abgerechnet werden (auch bei >800.000 € Umsatz); (2) Unternehmen bis 800.000 € Vorjahresumsatz können noch bis 31.12.2027 Papier/PDF (mit Zustimmung) nutzen; und (3) Brutto-Webshops dürfen bis 31.12.2027 steuersatzweise Summen im strukturierten Datensatz angeben, sofern eine lesbare Einzelaufstellung als Anhang eingebettet ist.",
             },
         ]
         spec_notice_html = (
             '<aside class="spec-quote" aria-label="Hinweis zu Normversionen 2027">'
-            "<strong>Stand der Normen &amp; BMF-Übergang (Update 25.12.2026)</strong>"
+            "<strong>Stand der Normen &amp; BMF-Übergang (Update 29.12.2026)</strong>"
+            "Ab <strong>01.01.2027</strong> gilt die deutsche B2B-Ausstellungspflicht für Vorjahresumsätze <strong>&gt;800.000 €</strong> (bei <strong>≤800.000 €</strong> noch Papier/PDF mit Zustimmung bis <strong>31.12.2027</strong> zulässig). "
+            "Zwar bleibt der <strong>Vorsteuerabzug</strong> derzeit unberührt, solange sämtliche gesetzlichen Pflichtangaben (§ 14 Abs. 4 UStG) enthalten sind; fehlerhafte KoSIT- oder EN-16931-XML-Dateien führen im B2B-Alltag dennoch zu automatischen Rechnungsabweisungen und Zahlungsverzögerungen. "
             "Aktuell in v1.0.0 getestet: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> sowie <strong>XRechnung 3.0.2</strong> (mindestens bis <strong>31.07.2027</strong> gültig). "
             "<strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (08.12.2026 veröffentlicht, gültig ab <strong>04.01.2027</strong>, CII-Syntax <code>D25A-1</code>; neue Brutto-Einzelpreise in Deutschland derzeit nicht empfohlen) "
             "und <strong>XRechnung 4.0</strong> (EN 16931-1:2026, erwartet Frühjahr 2027) befinden sich auf der <strong>Pro-v2.0-Roadmap</strong>. "
-            "Für Leistungen aus 2025/2026 erlaubt das BMF (03.12.2026) noch bis <strong>30.06.2027</strong> Papier- oder PDF-Rechnungen. "
+            "Laut BMF-Schreiben vom <strong>03.12.2026</strong> an den DStV dürfen Leistungen aus 2025–2026 unter Wahrung der gesetzlichen 6-monatigen Rechnungsstellungsfrist noch bis <strong>30.06.2027</strong> per Papier oder (mit Zustimmung) PDF abgerechnet werden; Brutto-Webshops dürfen bis <strong>31.12.2027</strong> steuersatzweise Summen im strukturierten Datensatz mit lesbarer Einzelaufstellung als Anhang nutzen. "
             '<br /><span style="font-size:13px;color:var(--muted);">Quellen: '
             '<a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · '
             '<a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · '
@@ -765,21 +767,23 @@ def render_index_page(rules: list[dict], lang: str) -> str:
                 "a": "They cover Germany's KoSIT XRechnung 3.0.2 CIUS rules (BR-DE-*, valid at least through 2027-07-31) and pan-European EN 16931 Schematron rules (BR-CO, BR-S, BR-AE, BR-E, BR-IC, BR-CL, BR-DEC) across ZUGFeRD 2.3–2.5 and Factur-X 1.07–1.09 (CII & UBL 2.1). ZUGFeRD 2.6 / Factur-X 1.10 (CII D25A-1, effective 2027-01-04) and XRechnung 4.0 (EN 16931-1:2026, expected Spring 2027) are tracked on the Pro v2.0 roadmap.",
             },
             {
-                "q": "Why do XML Schematron errors put German buyer VAT deduction (Vorsteuerabzug) at risk?",
-                "a": "Per Germany's BMF circular (Oct 15, 2026), statutory VAT elements must reside in the structured XML payload — showing them only on the visual PDF layer is invalid and causes buyers to reject non-compliant invoices.",
+                "q": "Do XML Schematron errors automatically block German input VAT deduction (Vorsteuerabzug)?",
+                "a": "Under Germany's BMF guidance (Oct & early Dec 2026), input VAT deduction (Vorsteuerabzug) currently remains unaffected as long as the invoice contains all statutory mandatory VAT details (§14(4) UStG) — minor technical format warnings alone do not automatically void it. However, missing statutory fields (such as Seller Tax/VAT ID in BR-DE-16 or supply date in BR-DE-TMP-32) or fatal KoSIT errors still trigger automated buyer AP rejections and payment holds, so fixing XML rules before 2027-01-01 is critical.",
             },
             {
-                "q": "What changes with ZUGFeRD 2.6 / Factur-X 1.10 and Germany's 2027-06-30 grace period?",
-                "a": "Published 2026-12-08 and effective 2027-01-04, ZUGFeRD 2.6 / Factur-X 1.10 upgrades CII syntax to D25A-1 with updated validation rules (Germany currently advises against enabling the new gross unit price field) — planned for Pro v2.0, while v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09. Separately, under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be invoiced via paper or plain PDF (with consent) until 2027-06-30.",
+                "q": "What changes in 2027 for ZUGFeRD 2.6 (D25A-1) and Germany's BMF Dec 3, 2026 transition rules?",
+                "a": "Published 2026-12-08 and effective 2027-01-04, ZUGFeRD 2.6 / Factur-X 1.10 upgrades CII syntax to D25A-1 with updated validation rules (Germany currently advises against enabling the new gross unit price field) — planned for Pro v2.0, while v1.0.0 remains tested on ZUGFeRD 2.5 / Factur-X 1.09. Separately, under Germany's BMF letter of Dec 3, 2026 to the DStV: (1) 2025–2026 supplies may still be invoiced via paper or consented PDF until 2027-06-30 within the statutory 6-month invoicing deadline (even above €800k turnover); (2) businesses at or below €800k 2026 turnover may use paper/PDF (with consent) through 2027-12-31; and (3) gross-pricing shops may use tax-rate-aggregated structured totals through 2027-12-31 if a readable itemized attachment is embedded.",
             },
         ]
         spec_notice_html = (
             '<aside class="spec-quote" aria-label="2027 Specification &amp; BMF Transition Update">'
-            "<strong>2027 Specification &amp; BMF Transition Status (Updated 2026-12-25)</strong>"
+            "<strong>2027 Specification &amp; BMF Transition Status (Updated 2026-12-29)</strong>"
+            "Starting <strong>2027-01-01</strong>, German B2B issuance becomes mandatory for prior-year turnover <strong>&gt;€800k</strong> (businesses at <strong>≤€800k</strong> may keep using paper/PDF with consent through <strong>2027-12-31</strong>). "
+            "While input VAT deduction (<em>Vorsteuerabzug</em>) currently remains unaffected if an invoice contains all statutory mandatory VAT elements (§14(4) UStG), failing KoSIT / EN 16931 rules still causes automated buyer ERP rejections and payment delays. "
             "Tested &amp; supported in v1.0.0: <strong>ZUGFeRD 2.5 / Factur-X 1.09</strong> and <strong>XRechnung 3.0.2</strong> (valid at least through <strong>2027-07-31</strong>). "
             "<strong>ZUGFeRD 2.6 / Factur-X 1.10</strong> (published 2026-12-08, effective <strong>2027-01-04</strong>, CII syntax <code>D25A-1</code>; new gross unit price field not recommended in Germany) "
             "and <strong>XRechnung 4.0</strong> (EN 16931-1:2026, expected Spring 2027) are <strong>Roadmap / Planned for Pro v2.0</strong>. "
-            "Under Germany's BMF Dec 3, 2026 transition rule, 2025/2026 supplies may still be billed on paper or PDF until <strong>2027-06-30</strong>. "
+            "Per the BMF letter of <strong>2026-12-03</strong> to the DStV, 2025–2026 supplies may still be billed on paper or consented PDF until <strong>2027-06-30</strong> within the statutory 6-month invoicing deadline, and gross-pricing shops may enter tax-rate-aggregated structured totals through <strong>2027-12-31</strong> when a readable itemized breakdown is embedded as an attachment. "
             '<br /><span style="font-size:13px;color:var(--muted);">References: '
             '<a href="https://fnfe-mpe.org/factur-x/factur-x_en/" target="_blank" rel="noopener noreferrer">FNFE-MPE Factur-X ↗</a> · '
             '<a href="https://drpeppol.com/news/germany/ferd-publishes-zugferd-2-6-effective-4-january-2027" target="_blank" rel="noopener noreferrer">FeRD ZUGFeRD 2.6 ↗</a> · '

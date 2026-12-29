@@ -488,7 +488,7 @@ footer {
 
     <h2>Step-by-Step Fix (WooCommerce &amp; ERP)</h2>
     <ol class="steps-list">
-      <li>Open WooCommerce → Settings → EU E-Invoice and enter your Seller VAT ID (BT-31, e.g., DE123456789) and/or German Steuernummer (BT-32).</li><li>In CII XML, verify schemeID=&#x27;VA&#x27; is set for VAT ID and schemeID=&#x27;FC&#x27; is set for national tax registration numbers.</li><li>Remember: under Germany&#x27;s BMF circular (Oct 15, 2026), displaying the VAT ID only on the PDF visual layer without writing BT-31/BT-32 into XML is invalid.</li>
+      <li>Open WooCommerce → Settings → EU E-Invoice and enter your Seller VAT ID (BT-31, e.g., DE123456789) and/or German Steuernummer (BT-32).</li><li>In CII XML, verify schemeID=&#x27;VA&#x27; is set for VAT ID and schemeID=&#x27;FC&#x27; is set for national tax registration numbers.</li><li>Remember: Seller VAT ID or Tax Number is a statutory mandatory VAT element under §14(4) UStG. Per Germany&#x27;s BMF guidance (Oct &amp; Dec 2026), while minor technical format warnings do not automatically void Vorsteuerabzug if all mandatory elements are present, omitting BT-31/BT-32 from the structured XML means a statutory requirement is missing and will trigger KoSIT/ERP rejection.</li>
     </ol>
 
     <section class="cta-box" aria-label="Local XML Inspector CTA">

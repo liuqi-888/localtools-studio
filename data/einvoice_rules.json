@@ -583,7 +583,7 @@
       "faqs_en": [
         {
           "q": "What should I put in BT-10 for private B2B companies that do not have a Leitweg-ID?",
-          "a": "Private companies do not have a Leitweg-ID. Enter the buyer's cost center, purchase order reference, department code, or a clean fallback such as 'WC-1042' or 'n/a' if nothing was supplied."
+          "a": "Private companies do not have a Leitweg-ID. Enter the buyer's cost center, purchase order reference, department code, or a clean fallback such as 'WC-1042' or 'n/a' if nothing was supplied. Note: BT-10 is an XRechnung routing field rather than a §14(4) UStG statutory VAT element, so a missing BT-10 does not by itself negate Vorsteuerabzug — but KoSIT treats BR-DE-15 as a fatal error and German B2G/enterprise portals will automatically bounce the invoice."
         },
         {
           "q": "Where must ram:BuyerReference appear in CII XML?",
@@ -593,7 +593,7 @@
       "faqs_de": [
         {
           "q": "Was gehört in BT-10, wenn ein privates B2B-Unternehmen keine Leitweg-ID besitzt?",
-          "a": "Private Unternehmen haben keine Leitweg-ID. Tragen Sie eine vereinbarte Kundenreferenz, Kostenstelle, Bestellnummer oder einen Fallback wie 'WC-1042' ein."
+          "a": "Private Unternehmen haben keine Leitweg-ID. Tragen Sie eine vereinbarte Kundenreferenz, Kostenstelle, Bestellnummer oder einen Fallback wie 'WC-1042' ein. Hinweis: BT-10 ist ein technisches Routing-Feld der XRechnung und keine steuerliche Pflichtangabe nach § 14 Abs. 4 UStG – der Vorsteuerabzug hängt daran allein nicht, doch KoSIT stuft BR-DE-15 als fatalen Fehler ein, sodass B2G- und Enterprise-Portale die Rechnung abweisen."
         },
         {
           "q": "An welcher Stelle im CII-XML muss ram:BuyerReference stehen?",
@@ -628,12 +628,12 @@
       "steps_en": [
         "Open WooCommerce → Settings → EU E-Invoice and enter your Seller VAT ID (BT-31, e.g., DE123456789) and/or German Steuernummer (BT-32).",
         "In CII XML, verify schemeID='VA' is set for VAT ID and schemeID='FC' is set for national tax registration numbers.",
-        "Remember: under Germany's BMF circular (Oct 15, 2026), displaying the VAT ID only on the PDF visual layer without writing BT-31/BT-32 into XML is invalid."
+        "Remember: Seller VAT ID or Tax Number is a statutory mandatory VAT element under §14(4) UStG. Per Germany's BMF guidance (Oct & Dec 2026), while minor technical format warnings do not automatically void Vorsteuerabzug if all mandatory elements are present, omitting BT-31/BT-32 from the structured XML means a statutory requirement is missing and will trigger KoSIT/ERP rejection."
       ],
       "steps_de": [
         "Hinterlegen Sie in WooCommerce → Einstellungen → EU E-Invoice Ihre USt-IdNr. (BT-31, z. B. DE123456789) und/oder Steuernummer (BT-32).",
         "Prüfen Sie in CII das Attribut schemeID='VA' für die USt-IdNr. und schemeID='FC' für die nationale Steuernummer.",
-        "Beachten Sie das BMF-Schreiben vom 15.10.2026: Die Angabe darf nicht nur im PDF stehen, sondern muss zwingend im XML-Datensatz enthalten sein."
+        "Beachten Sie den BMF-Stand (Okt. & Dez. 2026): Zwar gefährden rein technische Formatabweichungen den Vorsteuerabzug derzeit nicht automatisch, solange alle Pflichtangaben vorhanden sind – die Steuernummer bzw. USt-IdNr. ist jedoch selbst eine gesetzliche Pflichtangabe nach § 14 Abs. 4 Nr. 2 UStG und muss daher zwingend im XML-Datensatz (BT-31/BT-32) stehen."
       ],
       "faqs_en": [
         {
@@ -1077,7 +1077,7 @@
       "faqs_en": [
         {
           "q": "Is BR-DE-TMP-32 a fatal error or a warning in KoSIT Validator?",
-          "a": "It was introduced as an informative/warning rule, but omitting the delivery/service date violates German §14 Abs. 4 Nr. 6 UStG and can endanger the buyer's Vorsteuerabzug. Always populate BT-72 or BG-14."
+          "a": "KoSIT classifies BR-DE-TMP-32 as an informative warning rather than a fatal abort. Under BMF's late-2026 guidance, minor technical validation warnings do not automatically block Vorsteuerabzug when all statutory §14(4) UStG elements are complete — however, the delivery or service date itself IS a statutory mandatory field (§14(4) No. 6 UStG), so always write it into structured field BT-72 or BG-14 to keep both tax audits and buyer ERP imports clean."
         },
         {
           "q": "Can I just write 'Leistungsdatum entspricht Rechnungsdatum' in a text note (BT-22)?",
@@ -1091,7 +1091,7 @@
         },
         {
           "q": "Kann ein fehlendes Lieferdatum den Vorsteuerabzug gefährden, obwohl BR-DE-TMP-32 nur eine Warnung ist?",
-          "a": "Ja. Der Leistungszeitpunkt ist nach §14 Abs. 4 Nr. 6 UStG eine gesetzliche Pflichtangabe und muss gemäß BMF-Schreiben im strukturierten XML-Teil stehen."
+          "a": "Obwohl KoSIT BR-DE-TMP-32 als Hinweis/Warnung einstuft und rein technische Validierungsmeldungen laut BMF (Stand Ende 2026) den Vorsteuerabzug bei vollständigen Pflichtangaben derzeit nicht automatisch ausschließen, gehört der Leistungszeitpunkt selbst zu den gesetzlichen Pflichtangaben nach § 14 Abs. 4 Nr. 6 UStG. Tragen Sie das Datum daher immer strukturiert in BT-72 oder BG-14 ein."
         }
       ]
     },
